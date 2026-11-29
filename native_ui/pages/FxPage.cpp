@@ -34,8 +34,8 @@ static int fxFilterShape (int mode)
 
         juce::Colour fxColour (int type)
         {
-            static const juce::uint32 c[] = { 0xff4e5157, 0xffe0803a, 0xffd860a8, 0xffe0507a, 0xff30d0d8, 0xffe08c40, 0xffa060e0, 0xff80d060, 0xff30c090, 0xff40a0e0, 0xffe8e8e8, 0xffe8c030, 0xff58b8f0, 0xffc8a0f0, 0xfff07a50, 0xfff0a050, 0xff7adf9a, 0xffd8b860, 0xff9ac865, 0xffa0e057, 0xff50c0b0, 0xffd09040, 0xff7a8088, 0xff90c050, 0xffc0a070, 0xff6090d0, 0xffa5d075, 0xff80b0e0, 0xffe04a3c, 0xff7ad8c8, 0xffd87ae0, 0xff6ac0ff, 0xffd8a050, 0xffc08a58, 0xff90c8a0, 0xffd0a878, 0xffb88860, 0xff98a0d8, 0xff78d0c0 , 0xff7fd0a8, 0xff60e0c8, 0xff70b0f0};
-            return juce::Colour (c[juce::jlimit (0, 41, type)]);
+            static const juce::uint32 c[] = { 0xff4e5157, 0xffe0803a, 0xffd860a8, 0xffe0507a, 0xff30d0d8, 0xffe08c40, 0xffa060e0, 0xff80d060, 0xff30c090, 0xff40a0e0, 0xffe8e8e8, 0xffe8c030, 0xff58b8f0, 0xffc8a0f0, 0xfff07a50, 0xfff0a050, 0xff7adf9a, 0xffd8b860, 0xff9ac865, 0xffa0e057, 0xff50c0b0, 0xffd09040, 0xff7a8088, 0xff90c050, 0xffc0a070, 0xff6090d0, 0xffa5d075, 0xff80b0e0, 0xffe04a3c, 0xff7ad8c8, 0xffd87ae0, 0xff6ac0ff, 0xffd8a050, 0xffc08a58, 0xff90c8a0, 0xffd0a878, 0xffb88860, 0xff98a0d8, 0xff78d0c0 , 0xff7fd0a8, 0xff60e0c8, 0xff70b0f0, 0xffe0a040};
+            return juce::Colour (c[juce::jlimit (0, 42, type)]);
         }
 
         class OnToggle : public ParamWidget
@@ -263,6 +263,125 @@ static int fxFilterShape (int mode)
             int hit (juce::Point<int> p) const { if (p.y < headH - 4) return -1; int n = (int) vis().size(); for (int i = 0; i < n; ++i) if (cell (i).contains (p)) return i; return -1; }
         };
 
+        // ---- Table EQ (FX-TEQ): 24 band strips; every band has its own table (preview, click = load), Amount / Frame / Tune bars and an On switch ----
+        static float teqId (int band, int k) { return (float) (14000 + 4 * band + k); }
+        static void teqFrame (const std::vector<float>* d, float pos, float* out)
+        {
+            const int fr = d ? juce::jlimit (0, 64, (int) d->size() / 512) : 0;
+            if (fr < 1) { for (int i = 0; i < 512; ++i) out[i] = 1.0f; return; }
+            const float fp = juce::jlimit (0.0f, 1.0f, pos) * (float) (fr - 1); const int f0 = (int) fp, f1 = juce::jmin (f0 + 1, fr - 1); const float ff = fp - (float) f0;
+            for (int i = 0; i < 512; ++i) out[i] = (*d)[(size_t) (f0 * 512 + i)] + ((*d)[(size_t) (f1 * 512 + i)] - (*d)[(size_t) (f0 * 512 + i)]) * ff;
+        }
+        struct TeqPanel : public juce::Component, public juce::FileDragAndDropTarget, private Ctx::Listener, private juce::ChangeListener
+        {
+            explicit TeqPanel (Impl& i) : im (i) { im.ctx.addListener (this); im.mem.addChangeListener (this); }
+            ~TeqPanel() override { im.mem.removeChangeListener (this); im.ctx.removeListener (this); }
+            void paramChanged (int num, float) override { if (num >= 14000 && num < 14096) repaint(); }
+            void changeListenerCallback (juce::ChangeBroadcaster*) override { repaint(); }
+            void setSlot (int g, int base) { slot = g; b0 = base; repaint(); }
+            Impl& im; int slot = 0, b0 = 0; std::shared_ptr<juce::FileChooser> chooser;
+            static constexpr int hdrH = 12, prevH = 26, footH = 12;
+            float colW() const { return (float) getWidth() / 24.0f; }
+            juce::Rectangle<float> col (int b) const { return { colW() * (float) b, 0.0f, colW(), (float) getHeight() }; }
+            juce::Rectangle<float> prevR (int b) const { auto c = col (b).reduced (2.0f, 0.0f); return c.withTop ((float) hdrH).withHeight ((float) prevH); }
+            juce::Rectangle<float> barsR (int b) const { auto c = col (b).reduced (2.0f, 0.0f); return c.withTop ((float) (hdrH + prevH + 3)).withBottom ((float) (getHeight() - footH - 2)); }
+            juce::Rectangle<float> barR (int b, int j) const { auto r = barsR (b); const float w = (r.getWidth() - 2.0f) / 3.0f; return { r.getX() + (float) j * (w + 1.0f), r.getY(), w, r.getHeight() }; }   // j: 0 Amount, 1 Frame, 2 Tune
+            juce::Rectangle<float> footR (int b) const { return col (b).reduced (2.0f, 0.0f).withTop ((float) (getHeight() - footH)); }
+            double centreHz (int b) const
+            {
+                const double lo = 20.0 * std::pow (100.0, (double) im.ctx.get (b0 + 4)), hi = 2000.0 * std::pow (10.0, (double) im.ctx.get (b0 + 5));
+                return std::exp (std::log (lo) + (std::log (hi) - std::log (lo)) * (double) b / 23.0 + (double) im.ctx.get ((int) teqId (b, 3)) * std::log (2.0));
+            }
+            void paint (juce::Graphics& g) override
+            {
+                for (int b = 0; b < 24; ++b)
+                {
+                    const bool on = im.ctx.get ((int) teqId (b, 0)) > 0.5f;
+                    auto c = col (b).reduced (1.0f, 0.0f);
+                    g.setColour (juce::Colour (on ? 0xff161719 : 0xff101112)); g.fillRoundedRectangle (c, 2.0f);
+                    const double hz = centreHz (b);
+                    g.setColour (dim); g.setFont (font (7.5f, true));
+                    g.drawText (hz >= 1000.0 ? (hz >= 9950.0 ? juce::String (juce::roundToInt (hz / 1000.0)) : juce::String (hz / 1000.0, 1)) + "k" : juce::String (juce::roundToInt (hz)), c.withHeight ((float) hdrH).toNearestInt(), juce::Justification::centred);
+                    // table preview: the frame of this band
+                    auto pr = prevR (b); g.setColour (juce::Colour (0xff0b0c0d)); g.fillRect (pr);
+                    auto* sl = im.mem.get (SoundMemory::EqTable, b);
+                    float fr[512]; teqFrame (sl ? &sl->data : nullptr, im.ctx.get ((int) teqId (b, 1)), fr);
+                    juce::Path p; for (int i = 0; i < 512; i += 4) { const float x = pr.getX() + pr.getWidth() * (float) i / 511.0f, y = pr.getCentreY() - juce::jlimit (-1.0f, 1.0f, fr[i]) * (pr.getHeight() * 0.45f); if (i == 0) p.startNewSubPath (x, y); else p.lineTo (x, y); }
+                    g.setColour (juce::Colours::white.withAlpha (0.10f)); g.drawHorizontalLine ((int) pr.getCentreY(), pr.getX(), pr.getRight());
+                    g.setColour (fxColour (42).brighter (0.3f).withAlpha (on ? 1.0f : 0.3f)); g.strokePath (p, juce::PathStrokeType (sl ? 1.6f : 1.2f));
+                    // bars: Amount (centre = 0), Frame (bottom = 0), Tune (centre = 0)
+                    for (int j = 0; j < 3; ++j)
+                    {
+                        auto r = barR (b, j); g.setColour (juce::Colour (0xff0b0c0d)); g.fillRect (r);
+                        const int k = j == 0 ? 2 : j == 1 ? 1 : 3; const float v = im.ctx.get ((int) teqId (b, k));
+                        g.setColour ((j == 0 ? fxColour (42) : j == 1 ? juce::Colour (0xffe8c030) : juce::Colour (0xff80d060)).withAlpha (on ? 0.95f : 0.3f));
+                        if (j == 1) g.fillRect (r.withTop (r.getBottom() - r.getHeight() * v));
+                        else { const float cy = r.getCentreY(), y = cy - v * r.getHeight() * 0.5f; g.fillRect (juce::Rectangle<float> (r.getX(), juce::jmin (cy, y), r.getWidth(), juce::jmax (1.0f, std::abs (cy - y)))); g.setColour (juce::Colours::white.withAlpha (0.2f)); g.drawHorizontalLine ((int) cy, r.getX(), r.getRight()); }
+                    }
+                    auto fr2 = footR (b); g.setColour (on ? fxColour (42) : dim.withAlpha (0.5f)); g.fillEllipse (fr2.getCentreX() - 3.0f, fr2.getCentreY() - 3.0f, 6.0f, 6.0f);
+                    if (sl) { g.setColour (dim); g.setFont (font (6.5f)); g.drawText (sl->name.substring (0, 5), fr2.withX (fr2.getX() + 0.0f).toNearestInt(), juce::Justification::centredRight); }
+                }
+            }
+            int bandAt (juce::Point<int> p) const { return juce::jlimit (0, 23, (int) ((float) p.x / colW())); }
+            int dragBand = -1, dragBar = -1;
+            void setBar (int b, int j, float y)
+            {
+                auto r = barR (b, j); const float t = juce::jlimit (0.0f, 1.0f, (r.getBottom() - y) / r.getHeight());
+                const int k = j == 0 ? 2 : j == 1 ? 1 : 3; im.ctx.set ((int) teqId (b, k), j == 1 ? t : t * 2.0f - 1.0f);
+            }
+            void mouseDown (const juce::MouseEvent& e) override
+            {
+                const int b = bandAt (e.getPosition()); const auto pt = e.position;
+                dragBand = -1; dragBar = -1;
+                if (e.mods.isPopupMenu() || footR (b).contains (pt)) { const int id = (int) teqId (b, 0); im.ctx.begin (id); im.ctx.set (id, im.ctx.get (id) > 0.5f ? 0.0f : 1.0f); im.ctx.end (id); return; }
+                if (prevR (b).contains (pt) || pt.y < (float) hdrH) { bandMenu (b); return; }
+                for (int j = 0; j < 3; ++j) if (barR (b, j).expanded (1.0f, 0.0f).contains (pt))
+                {
+                    dragBand = b; dragBar = j; const int k = j == 0 ? 2 : j == 1 ? 1 : 3; im.ctx.begin ((int) teqId (b, k));
+                    if (e.getNumberOfClicks() > 1) im.ctx.set ((int) teqId (b, k), 0.0f); else setBar (b, j, pt.y);
+                    return;
+                }
+            }
+            void mouseDrag (const juce::MouseEvent& e) override { if (dragBand >= 0 && e.getNumberOfClicks() < 2) setBar (dragBand, dragBar, e.position.y); }
+            void mouseUp (const juce::MouseEvent&) override { if (dragBand >= 0) im.ctx.end ((int) teqId (dragBand, dragBar == 0 ? 2 : dragBar == 1 ? 1 : 3)); dragBand = dragBar = -1; }
+            void mouseWheelMove (const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override
+            {
+                const int b = bandAt (e.getPosition()), id = (int) teqId (b, 2); im.ctx.begin (id); im.ctx.set (id, juce::jlimit (-1.0f, 1.0f, im.ctx.get (id) + w.deltaY * 0.5f)); im.ctx.end (id);
+            }
+            void bandMenu (int b)
+            {
+                juce::PopupMenu m; auto* sl = im.mem.get (SoundMemory::EqTable, b);
+                m.addSectionHeader ("BAND " + juce::String (b + 1) + (sl ? "  -  " + sl->name : juce::String ("  -  flat (bell)")));
+                m.addItem (1, "Load a table / wave file as a curve...");
+                m.addItem (2, "Load a wavetable as spectrum (Filter Table compatible)...");
+                m.addItem (3, "Back to flat (plain bell)", sl != nullptr);
+                m.addSeparator(); m.addItem (4, "Reset this band (Amount, Frame, Tune)"); m.addItem (5, "Reset all bands");
+                auto self = juce::Component::SafePointer<TeqPanel> (this);
+                m.showMenuAsync (juce::PopupMenu::Options(), [self, b] (int r)
+                {
+                    if (self == nullptr || r == 0) return;
+                    auto& im2 = self->im;
+                    if (r == 1 || r == 2)
+                    {
+                        const bool spec = r == 2;
+                        self->chooser = std::make_shared<juce::FileChooser> ("Load a table or wave file", juce::File(), SoundMemory::fileWildcard());
+                        self->chooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles, [self, b, spec] (const juce::FileChooser& fc)
+                        { auto f = fc.getResult(); if (self != nullptr && f.existsAsFile()) self->im.mem.load (SoundMemory::EqTable, b, f, {}, -1, spec); });
+                    }
+                    else if (r == 3) im2.mem.clear (SoundMemory::EqTable, b);
+                    else if (r == 4 || r == 5)
+                        for (int bb = r == 4 ? b : 0; bb < (r == 4 ? b + 1 : 24); ++bb) for (int k = 1; k < 4; ++k) { const int id = (int) teqId (bb, k); im2.ctx.begin (id); im2.ctx.set (id, 0.0f); im2.ctx.end (id); }
+                });
+            }
+            bool isInterestedInFileDrag (const juce::StringArray& f) override { for (auto& n : f) if (juce::File (n).hasFileExtension ("wav;aif;aiff;flac;ogg;mp3;vitaltable")) return true; return false; }
+            void filesDropped (const juce::StringArray& f, int x, int) override
+            {
+                if (f.size() < 1) return;
+                const int b = juce::jlimit (0, 23, (int) ((float) x / colW()));
+                im.mem.load (SoundMemory::EqTable, b, juce::File (f[0]), {}, -1, juce::ModifierKeys::currentModifiers.isShiftDown());
+            }
+        };
+
         // ---- display of the selected effect (schematic: follows the knobs, not the exact DSP) ----
         struct Display : public juce::Component, private Ctx::Listener, private juce::Timer
         {
@@ -461,6 +580,32 @@ static int fxFilterShape (int mode)
                     fill (p, 0.0); stroke (p);
                     g.setColour (col.withAlpha (0.35f)); g.drawVerticalLine ((int) X (std::log (20.0 * std::pow (1000.0, P (0)) / 20.0) / std::log (1000.0)), r.getY(), r.getBottom());
                     freqAxis(); label ("TABLE OSC " + juce::String (osc + 1) + "   (approximate response)");
+                }
+                else if (ty == 42)   // Table EQ (FX-TEQ): the sum of the 24 bands in dB
+                {
+                    const double lo = std::log2 (20.0 * std::pow (100.0, P (0))), hi = std::log2 (2000.0 * std::pow (10.0, P (1))), wid = 0.5 + 3.5 * P (2), rng = 3.0 + 21.0 * P (3), ex = std::pow (2.0, (P (4) - 0.5) * 3.0), og = (P (5) * 2.0 - 1.0) * 0.6 * 20.0;
+                    std::vector<std::array<float, 512>> fr (24); std::array<double, 24> fc {}, amt {};
+                    for (int b = 0; b < 24; ++b)
+                    {
+                        auto* sl = im.mem.get (SoundMemory::EqTable, b);
+                        teqFrame (sl ? &sl->data : nullptr, im.ctx.get ((int) teqId (b, 1)), fr[(size_t) b].data());
+                        fc[(size_t) b] = lo + (hi - lo) * b / 23.0 + im.ctx.get ((int) teqId (b, 3));
+                        amt[(size_t) b] = im.ctx.get ((int) teqId (b, 0)) > 0.5f ? im.ctx.get ((int) teqId (b, 2)) * rng : 0.0;
+                    }
+                    auto p = curve ([&] (double t)
+                    {
+                        const double lf = std::log2 (20.0 * std::pow (1000.0, t)); double dbs = og;
+                        for (int b = 0; b < 24; ++b)
+                        {
+                            const double u = (lf - fc[(size_t) b]) / wid + 0.5; if (u <= 0.0 || u >= 1.0 || amt[(size_t) b] == 0.0) continue;
+                            const double x = u * 511.0; const int i0 = (int) x, i1 = juce::jmin (i0 + 1, 511); double v = fr[(size_t) b][(size_t) i0] + (fr[(size_t) b][(size_t) i1] - fr[(size_t) b][(size_t) i0]) * (x - i0);
+                            if (std::abs (ex - 1.0) > 0.001) v = v < 0 ? -std::pow (-v, ex) : std::pow (v, ex);
+                            dbs += v * amt[(size_t) b] * (0.5 - 0.5 * std::cos (6.283185307 * u));
+                        }
+                        return (juce::jlimit (-24.0, 24.0, dbs) + 24.0) / 48.0;
+                    });
+                    g.setColour (juce::Colours::white.withAlpha (0.12f)); g.drawHorizontalLine ((int) Y (0.5), r.getX(), r.getRight());
+                    fill (p, 0.5); stroke (p); freqAxis (); label ("TABLE EQ   24 bands, each with its own filter table   (FFT filter, zero phase)   +-24 dB");
                 }
                 else if (ty == 41)   // Filter Table (FX-FTAB): the response of the frame of the chosen oscillator's filter table, as the FFT filter applies it
                 {
@@ -1082,7 +1227,7 @@ static int fxFilterShape (int mode)
         };
 
         // ====================================================================================================================
-        Impl (FxPage& o, Ctx& c, SoundMemory& m, int oscIdx) : owner (o), ctx (c), mem (m), osc (oscIdx), rkLo (oscIdx < 0 ? 0 : 3 + oscIdx), rkHi (oscIdx < 0 ? 3 : 4 + oscIdx), gLo (oscIdx < 0 ? 0 : kFxMain + oscIdx * 16), gHi (oscIdx < 0 ? kFxMain : kFxMain + oscIdx * 16 + 16), list (*this), chooser (*this), display (*this)
+        Impl (FxPage& o, Ctx& c, SoundMemory& m, int oscIdx) : owner (o), ctx (c), mem (m), osc (oscIdx), rkLo (oscIdx < 0 ? 0 : 3 + oscIdx), rkHi (oscIdx < 0 ? 3 : 4 + oscIdx), gLo (oscIdx < 0 ? 0 : kFxMain + oscIdx * 16), gHi (oscIdx < 0 ? kFxMain : kFxMain + oscIdx * 16 + 16), list (*this), chooser (*this), display (*this), teq (*this)
         {
             for (int g = gLo; g < gHi; ++g)
             {
@@ -1126,7 +1271,7 @@ static int fxFilterShape (int mode)
                 w->onModDropped = [this] (ParamWidget& p) { if (owner.onModDropped) owner.onModDropped (p); };
                 owner.addAndMakeVisible (*w); outs.add (w.release());
             }
-            listVp.setViewedComponent (&list, false); listVp.setScrollBarsShown (true, false); listVp.setScrollBarThickness (8); owner.addAndMakeVisible (listVp); owner.addChildComponent (chooser); owner.addChildComponent (display);
+            listVp.setViewedComponent (&list, false); listVp.setScrollBarsShown (true, false); listVp.setScrollBarThickness (8); owner.addAndMakeVisible (listVp); owner.addChildComponent (chooser); owner.addChildComponent (teq); owner.addChildComponent (display);
             eqEd = std::make_unique<EqEditor> (ctx, mem); owner.addChildComponent (*eqEd);
             shEd = std::make_unique<ShaperEditor> (ctx, mem); owner.addChildComponent (*shEd);
             addBtn.text = "+ ADD FX"; addBtn.click = [this] { adding = true; layoutCentre(); owner.repaint(); refreshList(); };
@@ -1306,7 +1451,7 @@ static int fxFilterShape (int mode)
             }
             int sl = sel[current];
             bool effectPage = ! adding && sl >= 0 && ctx.fxSlotTypes()[fxG (current, sl)] > 0;
-            chooser.setVisible (! effectPage); display.setVisible (false); eqEd->setVisible (false); shEd->setVisible (false); removeBtn.setVisible (effectPage); tblBtn.setVisible (false); tblPick.setVisible (false);
+            chooser.setVisible (! effectPage); teq.setVisible (false); display.setVisible (false); eqEd->setVisible (false); shEd->setVisible (false); removeBtn.setVisible (effectPage); tblBtn.setVisible (false); tblPick.setVisible (false);
             loadIr.setVisible (false); clearIr.setVisible (false); irRect = {};
             chooser.setBounds (centre);
             addBtn.setBounds (addRect);
@@ -1347,11 +1492,18 @@ static int fxFilterShape (int mode)
                 eqEd->setBounds (c); eqEd->setSlot (g, slotBase (g), ty == 38); eqEd->setVisible (true);
                 return;
             }
-            auto knobs2 = c.removeFromBottom (84);   // FX-EX: second row: the four effect specific knobs and the four wet knobs
-            c.removeFromBottom (4);
+            const bool isTeq = ty == 42;   // FX-TEQ: the second knob row gives way to the 24 band strips
+            auto knobs2 = isTeq ? juce::Rectangle<int>() : c.removeFromBottom (84);   // FX-EX: second row: the four effect specific knobs and the four wet knobs
+            if (! isTeq) c.removeFromBottom (4);
             auto knobs = c.removeFromBottom (84);
             c.removeFromBottom (6);
             if (ty == 15) { shEd->setBounds (c); shEd->setSlot (g, slotBase (g)); shEd->setVisible (true); }
+            else if (isTeq)
+            {
+                auto strips = c.removeFromBottom (juce::jmin (c.getHeight() - 60, 150)); c.removeFromBottom (4);
+                teq.setSlot (g, slotBase (g)); teq.setBounds (strips); teq.setVisible (true);
+                display.setVisible (true); display.setBounds (c);
+            }
             else { display.setVisible (true); display.setBounds (c); }
             int n = 1 + (int) t.params.size(), colW = juce::jmin (120, knobs.getWidth() / juce::jmax (1, n));
             int x0 = knobs.getX() + (knobs.getWidth() - colW * n) / 2;
@@ -1368,6 +1520,7 @@ static int fxFilterShape (int mode)
                 }
                 put (*pK[g][k], k + 1);
             }
+            if (! isTeq)
             {
                 const int n2 = 9, c2 = juce::jmin (120, knobs2.getWidth() / n2), x2 = knobs2.getX() + (knobs2.getWidth() - c2 * n2) / 2;
                 auto put2 = [&] (ParamWidget& w, int i) { w.setBounds (x2 + i * c2 + (c2 - 70) / 2, knobs2.getY() + 12, 70, 62); w.setVisible (true); };
@@ -1420,7 +1573,7 @@ static int fxFilterShape (int mode)
         FxPage& owner; Ctx& ctx; SoundMemory& mem;
         std::unique_ptr<EqEditor> eqEd; std::unique_ptr<ShaperEditor> shEd;
         FxButton loadIr, clearIr; juce::Rectangle<int> irRect; std::shared_ptr<juce::FileChooser> chooser2;
-        juce::Viewport listVp; ListComp list; Chooser chooser; Display display; FxButton addBtn, removeBtn, tblBtn; std::unique_ptr<TableEditor> tblEd[12];
+        juce::Viewport listVp; ListComp list; Chooser chooser; Display display; TeqPanel teq; FxButton addBtn, removeBtn, tblBtn; std::unique_ptr<TableEditor> tblEd[12];
         std::unique_ptr<OnToggle> onT[kFxTotal]; std::unique_ptr<ParamWidget> mixK[kFxTotal], modeS[kFxTotal], syncS[kFxTotal], envS[kFxTotal], envR[kFxTotal], pK[kFxTotal][6], wK[kFxTotal][4], exK[kFxTotal][4]; juce::Rectangle<int> syncRect;
         juce::OwnedArray<DotTab> tabs; juce::OwnedArray<ParamWidget> outs;
         juce::Rectangle<int> mainCard, outCard, listRect, addRect, centre, titleRect;

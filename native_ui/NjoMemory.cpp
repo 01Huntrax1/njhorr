@@ -14,16 +14,16 @@ namespace njo
         constexpr int kChunksPerTick = 6, kTickMs = 6, kStaggerMs = 150;
 
         constexpr int kTblFl = 512, kTblMaxFr = 64;   // Wavefilter / Wavedistortion tables: 512 points per frame, up to 64 frames
-        bool isTable (SoundMemory::Kind k) { return k == SoundMemory::FilterTable || k == SoundMemory::ShaperTable; }
+        bool isTable (SoundMemory::Kind k) { return k == SoundMemory::FilterTable || k == SoundMemory::ShaperTable || k == SoundMemory::EqTable; }
         juce::String keyFor (SoundMemory::Kind k, int o)
         {
-            static const char* ext[] = { ".wt", ".sm", ".ft", ".sh", ".ir", ".me", ".eq", ".sf" };
+            static const char* ext[] = { ".wt", ".sm", ".ft", ".sh", ".ir", ".me", ".eq", ".sf", ".et" };
             return "njo.mem.osc" + juce::String (o) + ext[(int) k];
         }
         const char* endpointFor (SoundMemory::Kind k) { return k == SoundMemory::SoundFont ? "sfBankLoad" : k == SoundMemory::EqBands ? "eqLoad" : k == SoundMemory::ModeEdit ? "modLoad" : k == SoundMemory::ImpulseResponse ? "irLoad" : isTable (k) ? "tblLoad" : k == SoundMemory::Wavetable ? "wtBankLoad" : "smpBankLoad"; }
         constexpr int kMaxIdx = 48;                  // slots per kind: 6 oscillators, 3 FX racks, 18 resonator mode sets (slot * 3 + set), 48 FX slots (Parametric EQ bands)
         constexpr float kModeScale = 8.0f;           // mode edit multipliers run 0..8, stored as pcm16 of value / 8
-        int bankFor (SoundMemory::Kind k, int o) { return k == SoundMemory::ShaperTable ? OSC_N + o : o; }
+        int bankFor (SoundMemory::Kind k, int o) { return k == SoundMemory::ShaperTable ? OSC_N + o : k == SoundMemory::EqTable ? 2 * OSC_N + o : o; }
 
         // a wavetable file cut into frames (4096 / 2048 samples; shorter files are one frame), every frame reduced to 512 points
         std::vector<float> tableFromMono (const std::vector<float>& mono)
@@ -337,8 +337,8 @@ namespace njo
         ~Impl() override { stopTimer(); }
 
         SoundMemory& owner; Backend& be;
-        std::unique_ptr<Slot> slots[8][kMaxIdx];      // for the impulse responses the index is the FX rack (0..2)
-        unsigned long long dspSig[8][kMaxIdx] = {};     // content signature of what the DSP bank holds (0 = nothing / unknown); outlives the editor window
+        std::unique_ptr<Slot> slots[9][kMaxIdx];      // for the impulse responses the index is the FX rack (0..2)
+        unsigned long long dspSig[9][kMaxIdx] = {};     // content signature of what the DSP bank holds (0 = nothing / unknown); outlives the editor window
         unsigned long long dspGen = 0;
         bool streaming (Kind k, int o) const { for (auto& s : streams) if (s.kind == k && s.osc == o) return true; return false; }
         std::vector<Stream> streams;
@@ -407,7 +407,7 @@ namespace njo
     SoundMemory::SoundMemory (Backend& b) : impl (new Impl (*this, b))
     {
         // the saved copies are available to the displays at once; restore() streams what the DSP is missing
-        for (int k = 0; k < 8; ++k)
+        for (int k = 0; k < 9; ++k)
             for (int o = 0; o < kMaxIdx; ++o)
             {
                 auto s = std::make_unique<Slot>();
@@ -440,7 +440,7 @@ namespace njo
 
     void SoundMemory::relabel (const juce::String& oldPath, const juce::String& newPath)
     {
-        for (int k = 0; k < 8; ++k)
+        for (int k = 0; k < 9; ++k)
             for (int o = 0; o < kMaxIdx; ++o)
             {
                 auto& s = impl->slots[k][o];
@@ -503,12 +503,12 @@ namespace njo
             return;
         }
         auto dec = decodeAny (f, k == Wavetable || isTable (k));
-        const bool spectrum = asSpectrum && k == FilterTable;       // Filter Table compatible: every frame is read as a spectrum
+        const bool spectrum = asSpectrum && (k == FilterTable || k == EqTable);       // Filter Table compatible: every frame is read as a spectrum
         if (dec.ok && spectrum)
         {
             const int n = (int) dec.mono.size();
             dec.mono = fts::tableToCurves (dec.mono, n % 4096 == 0 ? 4096 : (n >= 2048 ? 2048 : n), kTblMaxFr);
-            impl->be.setParam (1050 + 64 * o, fts::kRange);         // the Range the curves are made for
+            if (k == FilterTable) impl->be.setParam (1050 + 64 * o, fts::kRange);         // the Range the curves are made for
         }
         else if (dec.ok && isTable (k)) dec.mono = tableFromMono (dec.mono);
         if (! dec.ok)
@@ -545,7 +545,7 @@ namespace njo
         auto gen = impl->be.dspGeneration();
         if (gen != impl->dspGen) { std::memset (impl->dspSig, 0, sizeof (impl->dspSig)); impl->dspGen = gen; }
         int n = 0;
-        for (int k = 0; k < 8; ++k)
+        for (int k = 0; k < 9; ++k)
             for (int o = 0; o < kMaxIdx; ++o)
             {
                 auto& sl = impl->slots[k][o];
@@ -568,7 +568,7 @@ namespace njo
     void SoundMemory::reloadFromStored()
     {
         bool changed = false;
-        for (int k = 0; k < 8; ++k)
+        for (int k = 0; k < 9; ++k)
             for (int o = 0; o < kMaxIdx; ++o)
             {
                 auto s = std::make_unique<Slot>();
