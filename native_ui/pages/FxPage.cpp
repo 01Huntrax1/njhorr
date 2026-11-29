@@ -632,22 +632,21 @@ static int fxFilterShape (int mode)
                 }
                 else if (ty == 41)   // Filter Table (FX-FTAB): the response of the frame of the chosen oscillator's filter table, as the FFT filter applies it
                 {
-                    const int osc = juce::jlimit (0, 5, juce::roundToInt (P (3) * 5.0));
                     float tbl[512];
-                    auto* sl = im.mem.get (SoundMemory::FilterTable, osc);
+                    auto* sl = im.mem.get (SoundMemory::FtTable, gi);   // the own table of this slot
                     oscmodel::tblFrame (sl ? &sl->data : nullptr, true, (float) P (2), tbl);
-                    const double lfc = std::log2 (20.0 * std::pow (1000.0, P (0))), width = 2.0 + 12.0 * P (4), ex = std::pow (2.0, P (1) * 3.0), og = std::pow (10.0, (P (5) * 2.0 - 1.0) * 0.6);
+                    const double lfc = std::log2 (20.0 * std::pow (1000.0, P (0))), width = 2.0 + 12.0 * P (4), ex = std::pow (2.0, P (1) * 3.0), og = std::pow (10.0, (P (5) * 2.0 - 1.0) * 0.6), tilt = P (3) * 2.0 - 1.0;
                     auto p = curve ([&] (double t)
                     {
                         const double f = 20.0 * std::pow (1000.0, t), tt = juce::jlimit (0.0, 1.0, 0.5 + (std::log2 (f) - lfc) / width), x = tt * 511.0;
                         const int i0 = (int) x, i1 = juce::jmin (i0 + 1, 511); const double v = tbl[i0] + (tbl[i1] - tbl[i0]) * (x - i0);
                         double gain = mode == 0 ? v * 0.5 + 0.5 : std::pow (10.0, (v - 1.0) * 1.5);
-                        gain = std::pow (juce::jmax (0.0, gain), ex > 1.001 ? ex : 1.0) * og;
+                        gain = std::pow (juce::jmax (0.0, gain), ex > 1.001 ? ex : 1.0) * og * std::pow (2.0, tilt * (std::log2 (f) - lfc));
                         return (juce::jlimit (-48.0, 12.0, 20.0 * std::log10 (juce::jmax (1.0e-5, gain))) + 48.0) / 60.0;
                     });
                     fill (p, 0.0); stroke (p);
                     g.setColour (col.withAlpha (0.35f)); g.drawVerticalLine ((int) X (std::log (20.0 * std::pow (1000.0, P (0)) / 20.0) / std::log (1000.0)), r.getY(), r.getBottom());
-                    freqAxis (); label ("FILTER TABLE  OSC " + juce::String (osc + 1) + "   frame " + juce::String (P (2) * 100.0, 0) + " %   (FFT filter, zero phase)");
+                    freqAxis (); label ("FILTER TABLE  " + (sl ? sl->name : juce::String ("built-in")) + "   frame " + juce::String (juce::roundToInt (P (2) * 100.0)) + " %   (own table, FFT filter, zero phase)");
                 }
                 else if (ty == 40)   // Spectral (FFT effect, FX-SPEC): the frequency response of Tilt / Lo Cut / Hi Cut (bins of the 512 point FFT, 93.75 Hz each at 48 kHz), Shift as a marker, mode specific hints
                 {
@@ -1534,7 +1533,7 @@ static int fxFilterShape (int mode)
             put (*mixK[g], 0);
             for (int k = 0; k < (int) t.params.size(); ++k)
             {
-                if (((ty == 39 || ty == 41) && k == 3) || (ty == 34 && k == 2))   // the Table knob is a menu: which oscillator's table the effect reads
+                if ((ty == 39 && k == 3) || (ty == 34 && k == 2))   // the Table knob is a menu: which oscillator's table the effect reads
                 {
                     tblG = g; tblK = k; const int o = juce::jlimit (0, 5, juce::roundToInt (ctx.get (slotBase (g) + 4 + k) * 5.0f));
                     tblPick.text = "TABLE: OSC " + juce::String (o + 1) + "  v";
@@ -1572,10 +1571,10 @@ static int fxFilterShape (int mode)
         bool tableSlotSelected() const { const int sl = sel[current]; if (sl < 0) return false; const int ty = ctx.fxSlotTypes()[fxG (current, sl)]; return ty == 34 || ty == 39 || ty == 41 || ty == 42; }
         void dropOnTable (const juce::StringArray& f) { if (! tableSlotSelected()) return; const int dty = ctx.fxSlotTypes()[fxG (current, sel[current])];
             if (dty == 42) { teq.loadFiles (f, 0, juce::ModifierKeys::currentModifiers.isShiftDown()); return; }
-            if (dty == 41)   // Filter Table: a dropped wavetable is read as a spectrum (Filter Table style), with Shift as a plain curve; Range goes to 9 octaves
+            if (dty == 41)   // Filter Table: a dropped wavetable goes into the own table of the slot, read as a spectrum (Filter Table style), with Shift as a plain curve; Range goes to 9 octaves
             {
-                const int b = slotBase (fxG (current, sel[current])), o = juce::jlimit (0, 5, juce::roundToInt (ctx.get (b + 4 + 3) * 5.0f));
-                if (f.size() > 0) { mem.load (SoundMemory::FilterTable, o, juce::File (f[0]), {}, -1, ! juce::ModifierKeys::currentModifiers.isShiftDown()); ctx.begin (b + 8); ctx.set (b + 8, 7.0f / 12.0f); ctx.end (b + 8); }
+                const int gs = fxG (current, sel[current]), b = slotBase (gs);
+                if (f.size() > 0 && gs < 48) { mem.load (SoundMemory::FtTable, gs, juce::File (f[0]), {}, -1, ! juce::ModifierKeys::currentModifiers.isShiftDown()); ctx.begin (b + 8); ctx.set (b + 8, 7.0f / 12.0f); ctx.end (b + 8); }
                 return;
             }
             openTable(); for (auto& e : tblEd) if (e && e->isVisible()) { e->filesDropped (f, 0, 0); break; } }
@@ -1584,7 +1583,14 @@ static int fxFilterShape (int mode)
             const int sl = sel[current]; if (sl < 0) return;
             const int g = fxG (current, sl), ty = ctx.fxSlotTypes()[g];
             if (ty != 34 && ty != 39 && ty != 41) return;
-            const bool flt = ty == 39 || ty == 41;   // Wavefilter / Filter Table read the filter table of the oscillator
+            if (ty == 41)   // Filter Table: the own table of the slot (independent of the oscillators)
+            {
+                if (g >= 48) return;
+                auto& fe = ftEd[g];
+                if (! fe) { fe = std::make_unique<TableEditor> (ctx, mem, SoundMemory::FtTable, g, slotBase (g) + 4 + 2, slotBase (g) + 4 + 4, "Filter Table editor  -  slot " + juce::String (g + 1)); owner.addChildComponent (*fe); fe->onClose = [this] { layoutCentre(); owner.repaint(); }; }
+                fe->setBounds (owner.getLocalBounds()); fe->open(); return;
+            }
+            const bool flt = ty == 39;   // the Wavefilter reads the filter table of the oscillator
             const int osc = juce::jlimit (0, 5, juce::roundToInt (ctx.get (slotBase (g) + 4 + (flt ? 3 : 2)) * 5.0f));
             auto& e = tblEd[(flt ? 6 : 0) + osc];
             if (! e) { e = std::make_unique<TableEditor> (ctx, mem, osc, flt); owner.addChildComponent (*e); e->onClose = [this] { layoutCentre(); owner.repaint(); }; }
@@ -1605,7 +1611,7 @@ static int fxFilterShape (int mode)
         FxPage& owner; Ctx& ctx; SoundMemory& mem;
         std::unique_ptr<EqEditor> eqEd; std::unique_ptr<ShaperEditor> shEd;
         FxButton loadIr, clearIr; juce::Rectangle<int> irRect; std::shared_ptr<juce::FileChooser> chooser2;
-        juce::Viewport listVp; ListComp list; Chooser chooser; Display display; TeqPanel teq; FxButton addBtn, removeBtn, tblBtn; std::unique_ptr<TableEditor> tblEd[12];
+        juce::Viewport listVp; ListComp list; Chooser chooser; Display display; TeqPanel teq; FxButton addBtn, removeBtn, tblBtn; std::unique_ptr<TableEditor> tblEd[12], ftEd[48];
         std::unique_ptr<OnToggle> onT[kFxTotal]; std::unique_ptr<ParamWidget> mixK[kFxTotal], modeS[kFxTotal], syncS[kFxTotal], envS[kFxTotal], envR[kFxTotal], pK[kFxTotal][6], wK[kFxTotal][4], exK[kFxTotal][4]; juce::Rectangle<int> syncRect;
         juce::OwnedArray<DotTab> tabs; juce::OwnedArray<ParamWidget> outs;
         juce::Rectangle<int> mainCard, outCard, listRect, addRect, centre, titleRect;

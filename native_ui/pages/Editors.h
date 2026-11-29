@@ -10,6 +10,8 @@ namespace njo
     {
     public:
         TableEditor (Ctx&, SoundMemory&, int osc, bool filter);
+        // bound to the own table of a Filter Table effect slot (FX 41): memory kind / index, the Frame knob and the Range knob (both 0..1, Range = 2 + 12 x) of the slot
+        TableEditor (Ctx&, SoundMemory&, SoundMemory::Kind kind, int index, int framePid, int rangePid, const juce::String& title);
         ~TableEditor() override;
         void open();                                 // takes the table from the memory (or the built-in one), shows the editor
         void testApply (const juce::String& generator, int frame, int harmonic = 0, float harmonicValue = 0.0f);   // test hook: generator on a frame, then one Chebyshev term

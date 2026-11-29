@@ -19232,7 +19232,7 @@ processor Eisenpuls_Synth
             wfG.at (wb) = float (tan (float64 (30.0f * float (pow (2.0f, 0.4f * float (wb)))) * pi * processor.period));
         }
 
-        for (int tb = 0; tb < 36; ++tb)
+        for (int tb = 0; tb < 84; ++tb)
             tblDefault (tb);
 
         // slot defaults (the annotated parameter inits) and wavetable unison tables
@@ -20447,7 +20447,7 @@ processor Eisenpuls_Synth
             fxD.at (db)     = float (log (fxExpMap (p1, 20.0f, 20000.0f))) * 1.442695f;
             fxD.at (db + 1) = float (pow (2.0f, p2 * 3.0f));
             fxD.at (db + 2) = p3;
-            fxD.at (db + 3) = float (clamp (int (p4 * 5.0f + 0.5f), 0, 5));
+            fxD.at (db + 3) = (p4 * 2.0f - 1.0f);   // FX-FTAB2: tilt, the table is the own bank of the slot
             fxD.at (db + 4) = 2.0f + 12.0f * p5;
             fxD.at (db + 5) = float (pow (10.0f, (clamp (fxP.at (pb + 5), 0.0f, 1.0f) * 2.0f - 1.0f) * 0.6f));
         }
@@ -26147,7 +26147,8 @@ processor Eisenpuls_Synth
         float lfc   = fxD.at (db);
         float ex    = fxD.at (db + 1);
         float pos   = fxD.at (db + 2);
-        int   bank  = int (fxD.at (db + 3) + 0.5f);
+        int   bank  = 36 + s;   // FX-FTAB2: the table of the slot
+        float tilt  = fxD.at (db + 3);
         float width = fxD.at (db + 4);
         float og    = fxD.at (db + 5);
         int   law   = clamp (fxMode.at (s), 0, 1);
@@ -26163,6 +26164,9 @@ processor Eisenpuls_Synth
 
             if (ex > 1.001f)
                 g = float (pow (g, ex));
+
+            if (tilt != 0.0f)
+                g = g * float (pow (2.0f, tilt * (float (log (f)) * 1.442695f - lfc)));
 
             ftxG.at (k) = g * og;
         }
@@ -60905,8 +60909,8 @@ processor Eisenpuls_Synth
 
     // Wavefilter / Wavedistortion tables (per slot): 512 points per frame, up to 64 frames. Filter table: gain (value + 1) / 2 over
     // 8 octaves of frequency around the cutoff; shaper table: output over the input range -1..1. Defaults are built in.
-    float[1179648] tblBuf;         // bank * 32768 + frame * 512 + point; bank 0..5 filter, 6..11 shaper
-    int[64]       tblFr;  // padded to a power of two (cheap index wrap)
+    float[2752512] tblBuf;         // bank * 32768 + frame * 512 + point; bank 0..5 filter, 6..11 shaper
+    int[128]      tblFr;  // padded to a power of two (cheap index wrap)
     float[32]     wfG;            // tan() of the 24 band centres of the Wavefilter bank
     float[32]     wfL;            // log2 of the band centres
 
@@ -61712,7 +61716,7 @@ processor Eisenpuls_Synth
     {
         int base = b * 32768;
 
-        if (b >= 12)   // FX-TEQ: a flat table (+1 everywhere) = a plain bell band
+        if (b >= 12 && b < 36)   // FX-TEQ: a flat table (+1 everywhere) = a plain bell band
         {
             tblFr.at (b) = 1;
 
@@ -61731,7 +61735,7 @@ processor Eisenpuls_Synth
                 float u = float (i) / 511.0f;
                 float v = 0.0f;
 
-                if (b < 6)
+                if (b < 6 || b >= 36)   // 0..5 filter tables of the oscillators, 36.. filter tables of the Filter Table effect slots
                 {
                     float o = (u - 0.5f) * 8.0f;
                     float g = 1.0f;
@@ -61789,7 +61793,7 @@ processor Eisenpuls_Synth
 
     event tblLoad (BankChunk c)
     {
-        int b = clamp (c.bank, 0, 35);
+        int b = clamp (c.bank, 0, 83);
 
         if (c.total <= 0)
         {
@@ -71583,3 +71587,5 @@ processor Eisenpuls_Synth
 // FX-FTAB
 
 // FX-TEQ
+
+// FX-FTAB2

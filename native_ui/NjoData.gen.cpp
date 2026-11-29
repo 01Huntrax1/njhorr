@@ -21251,7 +21251,7 @@ static void fxTypes_20 (std::vector<FxType>& v)
 {
     v.insert (v.end(), {
         FxType { NJ_S("Spectral"), 1.0f, { NJ_S("Shape"), NJ_S("Freeze"), NJ_S("Gate"), NJ_S("Robot"), NJ_S("Whisper") }, {  }, { { NJ_S("Amount"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.5f }, { NJ_S("Tilt"), { "lin", -100.0, 100.0, 0, NJ_S("%") }, 0.5f }, { NJ_S("Shift"), { "lin", -12.0, 12.0, 0, NJ_S("st") }, 0.5f }, { NJ_S("Lo Cut"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Hi Cut"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Floor"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f } } },
-        FxType { NJ_S("Filter Table"), 1.0f, { NJ_S("Linear"), NJ_S("dB") }, {  }, { { NJ_S("Cutoff"), { "hz", 20.0, 20000.0, 0, NJ_S("") }, 0.5f }, { NJ_S("Reso"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Frame"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Table"), { "lin", 1.0, 6.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Range"), { "lin", 2.0, 14.0, 1, NJ_S("oct") }, 0.583f }, { NJ_S("Gain"), { "db", -12.0, 12.0, 0, NJ_S("") }, 0.5f } } },
+        FxType { NJ_S("Filter Table"), 1.0f, { NJ_S("Linear"), NJ_S("dB") }, {  }, { { NJ_S("Cutoff"), { "hz", 20.0, 20000.0, 0, NJ_S("") }, 0.5f }, { NJ_S("Reso"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Frame"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Tilt"), { "lin", -6.0, 6.0, 1, NJ_S("dB/oct") }, 0.5f }, { NJ_S("Range"), { "lin", 2.0, 14.0, 1, NJ_S("oct") }, 0.583f }, { NJ_S("Gain"), { "db", -12.0, 12.0, 0, NJ_S("") }, 0.5f } } },
     });
 }
 static void fxTypes_21 (std::vector<FxType>& v)

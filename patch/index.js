@@ -3347,7 +3347,7 @@ const FX_TYPES = [
       p: [["Amount", fxPct, 0.5], ["Tilt", fxLin(-100, 100, 0, "%"), 0.5], ["Shift", fxLin(-12, 12, 0, "st"), 0.5], ["Lo Cut", fxPct, 0], ["Hi Cut", fxPct, 0], ["Floor", fxPct, 0]] },
     // FX-FTAB: Filter Table as in the Kilohearts original: the spectrum of a table frame is the filter response (FFT filter, FX type 41)
     { n: "Filter Table", mix: 1, modes: ["Linear", "dB"],
-      p: [["Cutoff", fxHz(20, 20000), 0.5], ["Reso", fxPct, 0], ["Frame", fxPct, 0], ["Table", fxLin(1, 6, 0, ""), 0], ["Range", fxLin(2, 14, 1, "oct"), 0.583], ["Gain", fxDb(-12, 12), 0.5]] },
+      p: [["Cutoff", fxHz(20, 20000), 0.5], ["Reso", fxPct, 0], ["Frame", fxPct, 0], ["Tilt", fxLin(-6, 6, 1, "dB/oct"), 0.5], ["Range", fxLin(2, 14, 1, "oct"), 0.583], ["Gain", fxDb(-12, 12), 0.5]] },
     // FX-TEQ: Table EQ, 24 bands with one filter table each (band parameters 14000 + 4 * band)
     { n: "Table EQ", mix: 1, modes: [],
       p: [["Low", fxHz(20, 2000), 0.15], ["High", fxHz(2000, 20000), 0.903], ["Width", fxLin(0.5, 4, 1, "oct"), 0.2], ["Range", fxLin(3, 24, 0, "dB"), 0.43], ["Contrast", fxLin(-100, 100, 0, "%"), 0.5], ["Gain", fxDb(-12, 12), 0.5]] },

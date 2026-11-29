@@ -8,9 +8,10 @@ namespace njo
     class SoundMemory : public juce::ChangeBroadcaster
     {
     public:
-        enum Kind { Wavetable = 0, Sample = 1, FilterTable = 2, ShaperTable = 3, ImpulseResponse = 4, ModeEdit = 5, EqBands = 6, SoundFont = 7, EqTable = 8 };   // SoundFont: index = oscillator, data = zone table + audio of one preset (NjoSf2.h), stored as float32   // EqBands: index = global FX slot 0..29, 240 values (24 bands x 10, see NjoEq.h)   // ModeEdit: index = slot * 3 + set (Physical A / B / Resonator stage), 48 multipliers (16 modes x frequency, gain, decay)
+        enum Kind { Wavetable = 0, Sample = 1, FilterTable = 2, ShaperTable = 3, ImpulseResponse = 4, ModeEdit = 5, EqBands = 6, SoundFont = 7, EqTable = 8, FtTable = 9 };   // SoundFont: index = oscillator, data = zone table + audio of one preset (NjoSf2.h), stored as float32   // EqBands: index = global FX slot 0..29, 240 values (24 bands x 10, see NjoEq.h)   // ModeEdit: index = slot * 3 + set (Physical A / B / Resonator stage), 48 multipliers (16 modes x frequency, gain, decay)
         //   // impulse response: the index is the FX rack (0..2), up to 96000 samples (2 s) for the convolution reverb's User IR mode
         //   // the two tables: Wavefilter / Wavedistortion (512 points per frame, 64 frames max)
+        //   // FtTable: index = global effect slot 0..47 of a Filter Table effect (FX 41), its own table, DSP banks 36..83
         //   // EqTable: index = band 0..23 of the Table EQ effect (FX 42), the same table format (DSP banks 12..35)
         struct Slot { juce::String name; juce::String libId; std::vector<float> data, dataR; mutable unsigned long long sig = 0; juce::String srcPath; int preset = 0; };   // srcPath / preset: the .sf2 file and its preset (SoundFont only); dataR: the right channel of a stereo sample (data is then the left one), else empty
 

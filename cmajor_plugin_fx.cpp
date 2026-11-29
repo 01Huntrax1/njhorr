@@ -95719,8 +95719,8 @@ namespace performer
             int32_t wtBCtr = {};
             Array<float, 4096> wtTmpA;
             Array<float, 4096> wtTmpB;
-            Array<float, 1179648> tblBuf;
-            Array<int32_t, 64> tblFr;
+            Array<float, 2752512> tblBuf;
+            Array<int32_t, 128> tblFr;
             Array<float, 32> wfG;
             Array<float, 32> wfL;
             Array<bool, 8> smpHas;
@@ -223747,7 +223747,7 @@ namespace performer
             int32_t  i;
             int32_t  pos;
 
-            b = intrinsics::clamp (c.bank, int32_t {0}, int32_t {35});
+            b = intrinsics::clamp (c.bank, int32_t {0}, int32_t {83});
             if (c.total <= int32_t {0})
             {
                 _Eisenpuls_Synth__tblDefault (_state, b);
@@ -223766,7 +223766,7 @@ namespace performer
                     pos = intrinsics::add (c.offset, i);
                     if ((pos >= int32_t {0}) ? (pos < int32_t {32768}) : false)
                     {
-                        _state.tblBuf[std__intrinsics___wrap_1179648 (intrinsics::add (base, pos))] = intrinsics::clamp (c.data[std__intrinsics___wrap_256 (i)], -1.0f, 1.0f);
+                        _state.tblBuf[std__intrinsics___wrap_2752512 (intrinsics::add (base, pos))] = intrinsics::clamp (c.data[std__intrinsics___wrap_256 (i)], -1.0f, 1.0f);
                     }
                     {
                         intrinsics::addTo (i, 1);
@@ -223775,7 +223775,7 @@ namespace performer
             }
             if (intrinsics::add (c.offset, cnt) >= c.total)
             {
-                _state.tblFr[std__intrinsics___wrap_64 (b)] = intrinsics::clamp (c.total / int32_t {512}, int32_t {1}, int32_t {64});
+                _state.tblFr[std__intrinsics___wrap_128 (b)] = intrinsics::clamp (c.total / int32_t {512}, int32_t {1}, int32_t {64});
             }
         }
 
@@ -223792,9 +223792,9 @@ namespace performer
             float  x;
 
             base = intrinsics::multiply (b, int32_t {32768});
-            if (b >= int32_t {12})
+            if ((b >= int32_t {12}) ? (b < int32_t {36}) : false)
             {
-                _state.tblFr[std__intrinsics___wrap_64 (b)] = int32_t {1};
+                _state.tblFr[std__intrinsics___wrap_128 (b)] = int32_t {1};
                 {
                     i = int32_t {0};
                     for (;;)
@@ -223803,7 +223803,7 @@ namespace performer
                         {
                             break;
                         }
-                        _state.tblBuf[std__intrinsics___wrap_1179648 (intrinsics::add (base, i))] = 1.0f;
+                        _state.tblBuf[std__intrinsics___wrap_2752512 (intrinsics::add (base, i))] = 1.0f;
                         {
                             intrinsics::addTo (i, 1);
                         }
@@ -223811,7 +223811,7 @@ namespace performer
                 }
                 return;
             }
-            _state.tblFr[std__intrinsics___wrap_64 (b)] = int32_t {16};
+            _state.tblFr[std__intrinsics___wrap_128 (b)] = int32_t {16};
             {
                 f = int32_t {0};
                 for (;;)
@@ -223830,7 +223830,7 @@ namespace performer
                             }
                             u = static_cast<float> (i_0) / 511.0f;
                             v = 0.0f;
-                            if (b < int32_t {6})
+                            if ((b < int32_t {6}) ? true : (b >= int32_t {36}))
                             {
                                 o = (u - 0.5f) * 8.0f;
                                 g = 1.0f;
@@ -224052,7 +224052,7 @@ namespace performer
                                     }
                                 }
                             }
-                            _state.tblBuf[std__intrinsics___wrap_1179648 (intrinsics::add (intrinsics::add (base, intrinsics::multiply (f, int32_t {512})), i_0))] = intrinsics::clamp (v, -1.0f, 1.0f);
+                            _state.tblBuf[std__intrinsics___wrap_2752512 (intrinsics::add (intrinsics::add (base, intrinsics::multiply (f, int32_t {512})), i_0))] = intrinsics::clamp (v, -1.0f, 1.0f);
                             {
                                 intrinsics::addTo (i_0, 1);
                             }
@@ -224065,12 +224065,12 @@ namespace performer
             }
         }
 
-        int32_t std__intrinsics___wrap_1179648 (int32_t n) noexcept
+        int32_t std__intrinsics___wrap_2752512 (int32_t n) noexcept
         {
             int32_t  x;
 
-            x = intrinsics::modulo (n, int32_t {0x120000});
-            return (x < int32_t {0}) ? intrinsics::add (x, int32_t {0x120000}) : x;
+            x = intrinsics::modulo (n, int32_t {0x2a0000});
+            return (x < int32_t {0}) ? intrinsics::add (x, int32_t {0x2a0000}) : x;
         }
 
         float _Eisenpuls_Synth__tblSig (float z) noexcept
@@ -342607,7 +342607,7 @@ namespace performer
                 tb = int32_t {0};
                 for (;;)
                 {
-                    if  (! (tb < int32_t {36}))
+                    if  (! (tb < int32_t {84}))
                     {
                         break;
                     }
@@ -389862,7 +389862,7 @@ namespace performer
             float  a;
             float  c;
 
-            fr = _state.tblFr[std__intrinsics___wrap_64 (b)];
+            fr = _state.tblFr[std__intrinsics___wrap_128 (b)];
             fp = intrinsics::clamp (pos, 0.0f, 1.0f) * static_cast<float> (intrinsics::subtract (fr, int32_t {1}));
             f0 = static_cast<int32_t> (fp);
             f1 = intrinsics::min (intrinsics::add (f0, int32_t {1}), intrinsics::subtract (fr, int32_t {1}));
@@ -389873,8 +389873,8 @@ namespace performer
             xf = x - static_cast<float> (i0);
             ba = intrinsics::add (intrinsics::multiply (b, int32_t {32768}), intrinsics::multiply (f0, int32_t {512}));
             bb = intrinsics::add (intrinsics::multiply (b, int32_t {32768}), intrinsics::multiply (f1, int32_t {512}));
-            a = _state.tblBuf[std__intrinsics___wrap_1179648 (intrinsics::add (ba, i0))] + ((_state.tblBuf[std__intrinsics___wrap_1179648 (intrinsics::add (ba, i1))] - _state.tblBuf[std__intrinsics___wrap_1179648 (intrinsics::add (ba, i0))]) * xf);
-            c = _state.tblBuf[std__intrinsics___wrap_1179648 (intrinsics::add (bb, i0))] + ((_state.tblBuf[std__intrinsics___wrap_1179648 (intrinsics::add (bb, i1))] - _state.tblBuf[std__intrinsics___wrap_1179648 (intrinsics::add (bb, i0))]) * xf);
+            a = _state.tblBuf[std__intrinsics___wrap_2752512 (intrinsics::add (ba, i0))] + ((_state.tblBuf[std__intrinsics___wrap_2752512 (intrinsics::add (ba, i1))] - _state.tblBuf[std__intrinsics___wrap_2752512 (intrinsics::add (ba, i0))]) * xf);
+            c = _state.tblBuf[std__intrinsics___wrap_2752512 (intrinsics::add (bb, i0))] + ((_state.tblBuf[std__intrinsics___wrap_2752512 (intrinsics::add (bb, i1))] - _state.tblBuf[std__intrinsics___wrap_2752512 (intrinsics::add (bb, i0))]) * xf);
             return a + ((c - a) * ff);
         }
 
@@ -391377,7 +391377,7 @@ namespace performer
                                                             _state.fxD[std__intrinsics___wrap_16384 (db)] = (intrinsics::log (_Eisenpuls_Synth__fxExpMap (p1, 20.0f, 20000.0f)) * 1.442695f);
                                                             _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {1}))] = intrinsics::pow (2.0f, p2 * 3.0f);
                                                             _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {2}))] = p3;
-                                                            _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {3}))] = static_cast<float> (intrinsics::clamp (static_cast<int32_t> ((p4 * 5.0f) + 0.5f), int32_t {0}, int32_t {5}));
+                                                            _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {3}))] = ((p4 * 2.0f) - 1.0f);
                                                             _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {4}))] = (2.0f + (12.0f * p5));
                                                             _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {5}))] = intrinsics::pow (10.0f, ((intrinsics::clamp (_state.fxP[std__intrinsics___wrap_8192 (intrinsics::add (pb, int32_t {5}))], 0.0f, 1.0f) * 2.0f) - 1.0f) * 0.6f);
                                                         }
@@ -401326,6 +401326,7 @@ namespace performer
             float  ex;
             float  pos;
             int32_t  bank;
+            float  tilt;
             float  width;
             float  og;
             int32_t  law;
@@ -401340,7 +401341,8 @@ namespace performer
             lfc = _state.fxD[std__intrinsics___wrap_16384 (db)];
             ex = _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {1}))];
             pos = _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {2}))];
-            bank = static_cast<int32_t> (_state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {3}))] + 0.5f);
+            bank = intrinsics::add (int32_t {36}, s);
+            tilt = _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {3}))];
             width = _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {4}))];
             og = _state.fxD[std__intrinsics___wrap_16384 (intrinsics::add (db, int32_t {5}))];
             law = intrinsics::clamp (_state.fxMode[std__intrinsics___wrap_2048 (s)], int32_t {0}, int32_t {1});
@@ -401361,6 +401363,10 @@ namespace performer
                     if (ex > 1.001f)
                     {
                         g = intrinsics::pow (g, ex);
+                    }
+                    if (tilt != 0.0f)
+                    {
+                        g = (g * intrinsics::pow (2.0f, tilt * ((intrinsics::log (f) * 1.442695f) - lfc)));
                     }
                     _state.ftxG[std__intrinsics___wrap_520 (k)] = (g * og);
                     {

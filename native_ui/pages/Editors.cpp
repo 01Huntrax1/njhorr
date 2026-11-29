@@ -40,7 +40,7 @@ namespace njo
     // Wavefilter / Wavedistortion table: frames of 512 points.  Draw, Chebyshev harmonics, frame strip, undo, copy / paste, symmetry tools, generators, file drop.
     struct TableEditor::Impl
     {
-        Impl (TableEditor& o, Ctx& c, SoundMemory& m, int osc, bool f) : owner (o), ctx (c), mem (m), os (osc), filter (f)
+        Impl (TableEditor& o, Ctx& c, SoundMemory& m, int osc, bool f) : owner (o), ctx (c), mem (m), os (osc), filter (f), kind (f ? SoundMemory::FilterTable : SoundMemory::ShaperTable), posPid (oscId (osc, oscKey (f ? "wfpos" : "wdpos"))), rangePid (oscId (osc, oscKey ("wfrange")))
         {
             auto add = [this] (int row, const juce::String& t, std::function<void()> fn, bool accent = false)
             {
@@ -110,7 +110,7 @@ namespace njo
                      {
                          if (r == 1) chooseFile (false);
                          else if (r == 3) chooseFile (true);
-                         else if (r == 4) { const int id = oscId (os, oscKey ("wfrange")); ctx.begin (id); ctx.set (id, 9.0f); ctx.end (id); owner.repaint(); }
+                         else if (r == 4) { const int id = rangePid; ctx.begin (id); ctx.set (id, rangeNorm ? 7.0f / 12.0f : 9.0f); ctx.end (id); owner.repaint(); }
                          else if (r == 2) defaultTable();
                      });
         }
@@ -118,7 +118,7 @@ namespace njo
         // Wavefilter only: tools along the frequency axis (512 points over Range octaves, the cutoff in the middle) and on the gain (v = 2 g - 1)
         void filterTool (int r)
         {
-            const float range = juce::jmax (2.0f, ctx.get (oscId (os, oscKey ("wfrange")))), per = 511.0f / range;   // points per octave
+            const float range = juce::jmax (2.0f, rangeVal()), per = 511.0f / range;   // points per octave
             auto at = [] (const float* v, float x) { x = juce::jlimit (0.0f, 511.0f, x); const int i0 = (int) x, i1 = juce::jmin (i0 + 1, 511); return v[i0] + (v[i1] - v[i0]) * (x - (float) i0); };
             edit ([&] (float* v)
             {
@@ -212,7 +212,7 @@ namespace njo
         }
         void load()
         {
-            if (auto* sl = mem.get (filter ? SoundMemory::FilterTable : SoundMemory::ShaperTable, os); sl && sl->data.size() >= 512)
+            if (auto* sl = mem.get (kind, os); sl && sl->data.size() >= 512)
             {
                 d = sl->data; d.resize ((d.size() / 512) * 512); name = sl->name;
             }
@@ -226,11 +226,12 @@ namespace njo
             cur = juce::jlimit (0, frames() - 1, juce::roundToInt (pos * (float) (frames() - 1)));
             harmDirty = true;
         }
-        int posId() const { return oscId (os, oscKey (filter ? "wfpos" : "wdpos")); }
+        int posId() const { return posPid; }
+        float rangeVal() const { const float v = ctx.get (rangePid); return rangeNorm ? 2.0f + 12.0f * v : v; }
         void setPos() { ctx.begin (posId()); ctx.set (posId(), frames() <= 1 ? 0.0f : (float) cur / (float) (frames() - 1)); ctx.end (posId()); }
         void select (int f) { cur = juce::jlimit (0, frames() - 1, f); setPos(); harmDirty = true; owner.repaint(); }
         float* frame() { return d.data() + (size_t) cur * 512; }
-        void commit() { dirty = false; selfWrite = true; mem.set (filter ? SoundMemory::FilterTable : SoundMemory::ShaperTable, os, name, {}, d); selfWrite = false; }
+        void commit() { dirty = false; selfWrite = true; mem.set (kind, os, name, {}, d); selfWrite = false; }
         void flush() { if (dirty) commit(); owner.stopTimer(); }
         void touch() { dirty = true; harmDirty = true; owner.repaint(); if (! owner.isTimerRunning()) owner.startTimer (250); }
         void pushUndo() { undoStack.push_back (d); if (undoStack.size() > 30) undoStack.erase (undoStack.begin()); }
@@ -303,7 +304,7 @@ namespace njo
                 auto f = fc.getResult(); if (f.existsAsFile()) loadFile (f, spectrum);
             });
         }
-        void loadFile (const juce::File& f, bool spectrum = false) { pushUndo(); mem.load (filter ? SoundMemory::FilterTable : SoundMemory::ShaperTable, os, f, {}, -1, spectrum); }   // the change listener reloads the frames
+        void loadFile (const juce::File& f, bool spectrum = false) { pushUndo(); mem.load (kind, os, f, {}, -1, spectrum); }   // the change listener reloads the frames
         void harmonics()
         {
             if (! harmDirty) return;
@@ -315,7 +316,7 @@ namespace njo
         {
             auto all = owner.getLocalBounds();
             paintCard (g, all.toFloat());
-            header (g, all, juce::String (filter ? "Wavefilter editor" : "Wavedistortion editor") + "  -  OSC " + juce::String (os + 1) + "  -  " + name);
+            header (g, all, (title.isNotEmpty() ? title : juce::String (filter ? "Wavefilter editor" : "Wavedistortion editor") + "  -  OSC " + juce::String (os + 1)) + "  -  " + name);
             paintInset (g, canvas.toFloat(), 4.0f);
             auto r = canvas.toFloat().reduced (10.0f, 8.0f);
             auto X = [&] (float t) { return r.getX() + t * r.getWidth(); };
@@ -356,7 +357,7 @@ namespace njo
             g.setColour (dim); g.setFont (mono (8.5f, false));
             if (filter)
             {
-                const float range = ctx.get (oscId (os, oscKey ("wfrange")));
+                const float range = rangeVal();
                 // octave grid with the harmonic number of the frame (Filter Table: harmonic 24 = cutoff), zero line
                 g.setColour (juce::Colours::white.withAlpha (0.07f)); g.drawHorizontalLine ((int) Y (0.0f), canvas.getX() + 1.0f, canvas.getRight() - 1.0f);
                 for (int o = -(int) std::floor (range * 0.5f); o <= (int) std::floor (range * 0.5f); ++o)
@@ -427,7 +428,7 @@ namespace njo
             const int nb = buttons.size() - 1, gap = 6; const int bw = juce::jmin (118, (tools.getWidth() - (nb - 1) * gap) / juce::jmax (1, nb));
             for (int i = 1; i < buttons.size(); ++i) buttons[i]->setBounds (tools.getX() + (i - 1) * (bw + gap), tools.getY() + 4, bw, 26);
         }
-        TableEditor& owner; Ctx& ctx; SoundMemory& mem; int os; bool filter;
+        TableEditor& owner; Ctx& ctx; SoundMemory& mem; int os; bool filter; SoundMemory::Kind kind; int posPid = 0, rangePid = 0; bool rangeNorm = false; juce::String title;
         std::vector<float> d; juce::String name; int cur = 0; bool dirty = false, fromBuiltIn = false, allFrames = false, harmDirty = true, selfWrite = false, dropOver = false;
         juce::OwnedArray<Btn> buttons; std::vector<int> rowOf; Btn* closeBtn = nullptr; Btn* rastBtn = nullptr; Btn* razBtn = nullptr; Btn* presBtn = nullptr; tblops::Razor rz; bool rzAll = false; int rast = 0; int allBtn = 0; int lastIdx = -1; float lastV = 0.0f;
         std::vector<std::vector<float>> undoStack; std::vector<float> clip; std::array<float, tblops::NH> hv {}; int mode = 0;   // mode: 1 draw, 2 harmonics, 3 strip
@@ -435,6 +436,11 @@ namespace njo
     };
 
     TableEditor::TableEditor (Ctx& c, SoundMemory& m, int osc, bool f) : impl (new Impl (*this, c, m, osc, f)) { c.addListener (this); m.addChangeListener (this); setVisible (false); setName ("tableEditor"); }
+    TableEditor::TableEditor (Ctx& c, SoundMemory& m, SoundMemory::Kind kind, int index, int framePid, int rangePid, const juce::String& title) : impl (new Impl (*this, c, m, index, true))
+    {
+        impl->kind = kind; impl->posPid = framePid; impl->rangePid = rangePid; impl->rangeNorm = true; impl->title = title;
+        c.addListener (this); m.addChangeListener (this); setVisible (false); setName ("tableEditor");
+    }
     TableEditor::~TableEditor() { impl->mem.removeChangeListener (this); impl->ctx.removeListener (this); }
     void TableEditor::open() { impl->fromBuiltIn = false; impl->undoStack.clear(); impl->load(); setVisible (true); toFront (false); resized(); repaint(); }
     void TableEditor::testApply (const juce::String& n, int f, int k, float v)
@@ -449,7 +455,7 @@ namespace njo
     void TableEditor::changeListenerCallback (juce::ChangeBroadcaster*)
     {
         if (! isVisible() || impl->dirty || impl->selfWrite || impl->mode != 0) return;
-        auto* sl = impl->mem.get (impl->filter ? SoundMemory::FilterTable : SoundMemory::ShaperTable, impl->os);
+        auto* sl = impl->mem.get (impl->kind, impl->os);
         if (sl != nullptr && sl->data.size() >= 512 && sl->data != impl->d) { impl->fromBuiltIn = false; impl->load(); repaint(); }
     }
     void TableEditor::paramChanged (int num, float v)

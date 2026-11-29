@@ -11,7 +11,7 @@ def check(n, ok, x=""):
 def base(slot): return 541 + 10 * slot + (10 if slot >= 10 else 0) + (10 if slot >= 20 else 0)
 def render(tag, p=None, fxon=True, mode=0, mix=1.0):
     sc = os.path.join(TMP, tag + ".txt"); out = os.path.join(TMP, tag + ".f32"); b = base(0)
-    vals = [(p or {}).get(i, d) for i, d in enumerate([0.55, 0.0, 0.0, 0.0, 0.583, 0.5])]
+    vals = [(p or {}).get(i, d) for i, d in enumerate([0.55, 0.0, 0.0, 0.5, 0.583, 0.5])]
     with open(sc, "w") as f:
         f.write("wt 0 saw\np %d 0\n" % L.pid(0, L.K["fon"]))
         if fxon:
@@ -46,6 +46,8 @@ cc = np.correlate(b[int(0.5 * RATE):int(0.9 * RATE)], a[int(0.5 * RATE) - 1300:i
 check("latency about 1024 samples", abs(abs(lag) - 1024) <= 4, "lag %d" % lag)
 st = seg(lp)
 check("stereo: both channels carry the signal", np.abs(st[:, 1]).max() > 0.01 and np.corrcoef(st[:, 0], st[:, 1])[0, 1] > 0.95)
+tu, td = render("tu", {3: 1.0}), render("td", {3: 0.0})
+check("Tilt: + gives more highs than -", db(band(tu, 4000, 12000), band(td, 4000, 12000)) > 6, "%.1f dB" % db(band(tu, 4000, 12000), band(td, 4000, 12000)))
 dbm = render("dbm", mode=1)
 check("dB law finite and audible", np.isfinite(dbm).all() and np.abs(seg(dbm)).max() > 0.005)
 ex = render("ex", dict(zip(range(6), [1.0, 1.0, 1.0, 1.0, 1.0, 1.0])))
