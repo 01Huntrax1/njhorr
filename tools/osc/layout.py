@@ -12,7 +12,7 @@ FILTER_TYPES = ["LP24", "LP12", "HP12", "BP12", "LP6", "LP18", "HP6", "HP18", "H
     "Peak", "LowShelf", "HighShelf", "Allpass", "Ladder", "Diode", "Acid", "Dirty LP", "Comb+", "Comb-", "Phaser", "Vowel",
     "MG Low 6", "MG Low 12", "MG Low 18", "MG Low 24", "Flange+", "Flange-"]
 DIST_TYPES = ["Off", "Soft", "Tube", "Hard", "Fold", "Sine", "Crunch", "Wavedistortion"]
-SRC_TYPES = ["Wavetable", "Sampler", "Wave Terrain", "Physical", "Alpha Juno", "Kick", "Waveguide", "JP-8080", "Granular", "Additive", "Modal Drum", "Spectral", "SoundFont", "Bagpipe"]
+SRC_TYPES = ["Wavetable", "Sampler", "Wave Terrain", "Physical", "Alpha Juno", "Kick", "Waveguide", "JP-8080", "Granular", "Additive", "Modal Drum", "Spectral", "SoundFont", "Bagpipe", "Swarm"]
 TERRAINS = ["Sine Product", "Ripples", "Saddle", "Chebyshev", "Checker", "Spiral", "Diamond", "Interference", "Lattice", "Bumps", "Fractal", "Twist"]
 WF_LAWS = ["Linear", "Bipolar", "dB"]
 PHY_MODELS = ["String", "Beam", "Squared", "Membrane", "Plate", "Drumhead", "Marimba", "Open Tube", "Closed Tube"]
@@ -22,7 +22,7 @@ OUTS = ["Main", "Bus 1", "Bus 2"]
 # k, key, label, short, min, max, init, unit, kind(sld/btn/sel/stp), step
 # kind: sld = continuous, stp = integer stepper, btn = buttons, sel = dropdown
 PARAMS = [
- (0,  "type",   "Source",        "Source",    0, 13, 0, "", "sel", SRC_TYPES),
+ (0,  "type",   "Source",        "Source",    0, 14, 0, "", "sel", SRC_TYPES),
  (1,  "level",  "Level",         "Level",     0, 1, 0.0, "", "sld", None),
  (2,  "pan",    "Pan",           "Pan",      -1, 1, 0, "", "sld", None),
  (3,  "out",    "Output",        "Output",    0, 2, 0, "", "btn", OUTS),
@@ -437,3 +437,19 @@ BP = [
 def bp_id(o, j): return BP_BASE + BP_STRIDE * o + j
 def bpdst(o, j): return BP_DST_BASE + BP_STRIDE * o + j
 N_DST_TOTAL = BP_DST_BASE + BP_STRIDE * OSC_COUNT   # 1584
+# Swarm source (tools/osc/build_sw.py, own design): ids SW_BASE + 16 * o + j.  No mod matrix destinations (dest numbers 1584.. are taken by Warp 3 and the range is already stretched to 5667).
+SW_BASE = 4800
+SW_STRIDE = 16
+SW = [
+ (0, "swn",     "Swarm Partials", "Partials", 2, 16, 12, "", "stp", None),     # number of swarm members (the first one is the anchored fundamental)
+ (1, "sworder", "Swarm Order",    "Order",    0, 1, 0.7, "", "sld", None),     # pull of every member towards its place in the harmonic series
+ (2, "swrep",   "Swarm Repel",    "Repel",    0, 1, 0.3, "", "sld", None),     # neighbours push each other away (inverse square)
+ (3, "swwand",  "Swarm Wander",   "Wander",   0, 1, 0.25, "", "sld", None),    # random turbulence that stirs the swarm
+ (4, "swspd",   "Swarm Speed",    "Speed",    0, 1, 0.4, "", "sld", None),     # time scale of the movement
+ (5, "swspr",   "Swarm Spread",   "Spread",   0, 1, 0.5, "", "sld", None),     # how far a member may leave its place (also the scatter at note on)
+ (6, "swtilt",  "Swarm Tilt",     "Tilt",    -1, 1, 0.0, "", "sld", None),     # amplitude slope of the members
+ (7, "swstr",   "Swarm Stretch",  "Stretch", -1, 1, 0.0, "", "sld", None),     # the series the swarm is attracted to: compressed ... stretched (piano-like)
+ (8, "swshim",  "Swarm Shimmer",  "Shimmer",  0, 1, 0.3, "", "sld", None),     # members get louder while they move
+ (9, "swwid",   "Swarm Width",    "Width",    0, 1, 0.6, "", "sld", None),     # fixed stereo position of every member
+]
+def sw_id(o, j): return SW_BASE + SW_STRIDE * o + j

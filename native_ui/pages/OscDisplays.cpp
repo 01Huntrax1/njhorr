@@ -10,6 +10,7 @@
 #include "../NjoDk.h"
 #include "../NjoSp.h"
 #include "../NjoBp.h"
+#include "../NjoSw.h"
 #include "../NjoSf.h"
 #include "../NjoSf2.h"
 #include <cmath>
@@ -249,7 +250,7 @@ namespace njo
                 g.drawLine (0, H / 2, W, H / 2, 1.0f);
             }
 
-            const int type = juce::jlimit (0, 13, juce::roundToInt (pv ("type")));
+            const int type = juce::jlimit (0, 14, juce::roundToInt (pv ("type")));
             auto traceOf = [&] (const std::vector<float>& arr)
             {
                 juce::Path p;
@@ -355,6 +356,25 @@ namespace njo
                     }
                     info = s->name + " / " + juce::String ((double) n / 48000.0, 2) + " S" + (pv ("sloop") > 0.5f ? " / LOOP" : "");
                 }
+            }
+            else if (type == 14)
+            {
+                // Swarm: the places in the (stretched) harmonic series with the range every member may stray in, height = amplitude
+                auto V = [&] (const char* key) { return ctx.get (sw::swId (o, sw::key (key))); };
+                const int n = juce::jlimit (2, 16, juce::roundToInt (V ("swn")));
+                const float ord = V ("sworder"), spr = V ("swspr"), tilt = V ("swtilt"), str = V ("swstr");
+                const float bound = 0.15f + 1.35f * spr, expo = 1.0f + 0.2f * str, e = 1.0f - 0.8f * tilt;
+                const float xmax = std::pow ((float) n, expo) + 1.0f;
+                auto X = [&] (float r) { return 8.0f + (W - 16.0f) * r / xmax; };
+                float norm = 0.0f; for (int k = 1; k <= n; ++k) norm = juce::jmax (norm, std::pow ((float) k, -e));
+                for (int k = 1; k <= n; ++k)
+                {
+                    const float t = std::pow ((float) k, expo), a = std::pow ((float) k, -e) / norm, yy = H - 6 - a * (H - 16);
+                    const float reach = k == 1 ? 0.0f : bound * (1.0f - 0.6f * ord);
+                    g.setColour (juce::Colour (0xffff3e30).withAlpha (0.35f)); g.fillRect (X (t - reach), yy, juce::jmax (2.0f, X (t + reach) - X (t - reach)), 3.0f);
+                    g.setColour (juce::Colour (0xffff3e30)); g.drawLine (X (t), H - 6, X (t), yy, 1.5f); g.fillEllipse (X (t) - 3, yy - 3, 6, 6);
+                }
+                info = "SWARM / " + juce::String (n) + " MEMBERS / ORDER " + juce::String (juce::roundToInt (ord * 100.0f)) + " %";
             }
             else if (type == 13)
             {

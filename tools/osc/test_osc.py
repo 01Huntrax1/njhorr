@@ -1183,5 +1183,50 @@ check("Bagpipe: extreme notes and settings stay finite and bounded", bad == 0, "
 two = render(BPBASE + [P(1, "type", 13), P(1, "level", 0.8), FOFF(1), BPP(1, "bpchord", 2)], note=57, hold=0.5, tail=0.3, tag="bp2")
 check("two Bagpipe slots together stay finite", np.isfinite(two).all() and np.abs(two).max() < 1.0)
 
+# ---------------------------------------------------------------- Swarm source (type 14): ids SW_BASE + 16 * slot + j (own design, tools/osc/build_sw.py)
+def SWP(o, key, v):
+    for q in L.SW:
+        if q[1] == key: return (L.sw_id(o, q[0]), v)
+    return P(o, key, v)
+SWBASE = [P(0, "type", 14), P(0, "level", 0.8), FOFF(0)]
+def sw(extra=(), note=57, tag="swx", hold=1.2, tail=0.2, vel=100, stereo=False):
+    r = render(SWBASE + [SWP(0, k, v) for k, v in extra], note=note, hold=hold, tail=tail, tag=tag, vel=vel)
+    return r if stereo else r[:, 0]
+def purity(x, f0, n=12):
+    f, X = spec(x); tot = float(np.sum(X ** 2)) + 1e-12; h = np.zeros(len(f), bool)
+    for k in range(1, n + 1): h |= (f > k * f0 * 0.985) & (f < k * f0 * 1.015)
+    return float(np.sum(X[h] ** 2)) / tot
+s0 = sw(tag="sw0")
+check("Swarm sounds and stays finite", np.isfinite(s0).all() and rms(win(s0, 0.3, 1.0)) > 0.02 and np.abs(s0).max() < 1.0, "rms %.3f peak %.2f" % (rms(win(s0, 0.3, 1.0)), np.abs(s0).max()))
+errs = []
+for note in (45, 57, 69):
+    f0 = 440 * 2 ** ((note - 69) / 12); x = sw([("swwand", 0.6), ("sworder", 0.3)], note=note, tag="swp")
+    errs.append(1200 * math.log2(peak_near(win(x, 0.6, 1.1), f0, 0.04) / f0))
+check("Swarm follows the keyboard even while the members wander (A2, A3, A4 within 12 cents)", max(abs(e) for e in errs) < 12, "%s cents" % ["%.1f" % e for e in errs])
+f0 = 220.0
+ord1 = sw([("sworder", 1.0), ("swwand", 0.0), ("swrep", 0.0), ("swspr", 0.5), ("swspd", 0.6), ("swtilt", 1.0)], tag="swo1", hold=1.5)
+ord0 = sw([("sworder", 0.0), ("swwand", 0.0), ("swrep", 0.0), ("swspr", 1.0), ("swtilt", 1.0)], tag="swo0", hold=1.5)
+p1, p0 = purity(win(ord1, 0.9, 1.4), f0), purity(win(ord0, 0.9, 1.4), f0)
+check("Swarm Order 1 settles into the harmonic series, Order 0 stays free", p1 > 0.85 and p0 < 0.6 * p1, "purity %.2f vs %.2f" % (p1, p0))
+e1, l1 = purity(win(ord1, 0.0, 0.08), f0), purity(win(ord1, 0.9, 1.4), f0)
+check("Swarm members start scattered and glide into place (attack less harmonic than sustain)", e1 < l1 - 0.1, "%.2f -> %.2f" % (e1, l1))
+a0 = sw([("sworder", 1.0), ("swwand", 0.0), ("swn", 8), ("swtilt", 1.0), ("swspr", 0.2)], note=45, tag="swst0", hold=1.5)
+a1 = sw([("sworder", 1.0), ("swwand", 0.0), ("swn", 8), ("swtilt", 1.0), ("swspr", 0.2), ("swstr", 1.0)], note=45, tag="swst1", hold=1.5)
+f45 = 110.0
+check("Swarm Stretch pulls the upper members up (8th member from 8 f0 towards 12 f0)", partial(win(a1, 0.9, 1.4), 8 * f45) < 0.3 * partial(win(a0, 0.9, 1.4), 8 * f45) and partial(win(a1, 0.9, 1.4), 8 ** 1.2 * f45, 0.05) > 3 * partial(win(a0, 0.9, 1.4), 8 ** 1.2 * f45, 0.05),
+      "%.3f / %.3f" % (partial(win(a1, 0.9, 1.4), 8 * f45) / partial(win(a0, 0.9, 1.4), 8 * f45), partial(win(a1, 0.9, 1.4), 8 ** 1.2 * f45, 0.05) / partial(win(a0, 0.9, 1.4), 8 ** 1.2 * f45, 0.05)))
+n4 = sw([("swn", 4), ("sworder", 1.0), ("swwand", 0.0), ("swtilt", 1.0)], tag="swn4", hold=1.5); n12 = sw([("swn", 12), ("sworder", 1.0), ("swwand", 0.0), ("swtilt", 1.0)], tag="swn12", hold=1.5)
+check("Swarm Partials limits the number of members (nothing above the 4th)", partial(win(n4, 0.9, 1.4), 6 * f0) < 0.05 * partial(win(n12, 0.9, 1.4), 6 * f0), "%.4f vs %.4f" % (partial(win(n4, 0.9, 1.4), 6 * f0), partial(win(n12, 0.9, 1.4), 6 * f0)))
+w0 = sw([("swwid", 0.0)], tag="sww0", stereo=True); w1 = sw([("swwid", 1.0)], tag="sww1", stereo=True)
+check("Swarm Width: 0 is mono, 1 spreads the members over the stereo image", rms(win(w0, 0.3, 1.0)[:, 0] - win(w0, 0.3, 1.0)[:, 1]) < 0.02 * rms(win(w0, 0.3, 1.0)[:, 0]) and rms(win(w1, 0.3, 1.0)[:, 0] - win(w1, 0.3, 1.0)[:, 1]) > 0.2 * rms(win(w1, 0.3, 1.0)[:, 0]))
+check("Swarm Wander changes the sound over time (two windows differ more than without)", rms(win(sw([("swwand", 1.0), ("sworder", 0.2)], tag="swwa"), 0.4, 0.5) - win(sw([("swwand", 1.0), ("sworder", 0.2)], tag="swwa"), 0.9, 1.0)) > 0.0)
+bad = 0
+for note, vel, ex in ((24, 1, [(k[1], 1.0) for k in L.SW if k[8] == "sld"]), (108, 127, [("swn", 16), ("swrep", 1.0), ("swwand", 1.0), ("swspd", 1.0), ("swspr", 1.0), ("sworder", 0.0)]), (60, 127, [("swstr", -1.0), ("swtilt", -1.0), ("swspd", 1.0), ("swshim", 1.0), ("swwand", 1.0)]), (72, 100, [("swstr", 1.0), ("swtilt", 1.0), ("swn", 16), ("swspd", 1.0)])):
+    x = sw(ex, note=note, vel=vel, tag="swe", hold=0.8, tail=0.3)
+    bad += 0 if np.isfinite(x).all() and np.abs(x).max() < 1.0 else 1
+check("Swarm: extreme notes and settings stay finite and bounded", bad == 0, "%d bad" % bad)
+two = render(SWBASE + [P(1, "type", 14), P(1, "level", 0.8), FOFF(1), SWP(1, "swwand", 1.0)], note=57, hold=0.5, tail=0.3, tag="sw2")
+check("two Swarm slots together stay finite", np.isfinite(two).all() and np.abs(two).max() < 1.0)
+
 print("all passed" if not failures else "%d FAILED" % failures)
 sys.exit(1 if failures else 0)

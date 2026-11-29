@@ -572,7 +572,7 @@ processor Eisenpuls_Synth
     // ---------------- SAMPLE MEMORY (AUTOSAVE) ENDPOINTS ----------------
 
     // ---------------- VOICE ----------------
-    input event float param1000 [[ name: "OSC 1 Source", min: 0.0, max: 13.0, init: 0.0, step: 1.0 ]];
+    input event float param1000 [[ name: "OSC 1 Source", min: 0.0, max: 14.0, init: 0.0, step: 1.0 ]];
     input event float param1001 [[ name: "OSC 1 Level", min: 0.0, max: 1.0, init: 0.8 ]];
     input event float param1002 [[ name: "OSC 1 Pan", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1003 [[ name: "OSC 1 Output", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
@@ -626,7 +626,7 @@ processor Eisenpuls_Synth
     input event float param1053 [[ name: "OSC 1 Wavefilter Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1054 [[ name: "OSC 1 Wavefilter Stereo Spread", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1055 [[ name: "OSC 1 Wavefilter Gain Law", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
-    input event float param1064 [[ name: "OSC 2 Source", min: 0.0, max: 13.0, init: 0.0, step: 1.0 ]];
+    input event float param1064 [[ name: "OSC 2 Source", min: 0.0, max: 14.0, init: 0.0, step: 1.0 ]];
     input event float param1065 [[ name: "OSC 2 Level", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1066 [[ name: "OSC 2 Pan", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1067 [[ name: "OSC 2 Output", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
@@ -680,7 +680,7 @@ processor Eisenpuls_Synth
     input event float param1117 [[ name: "OSC 2 Wavefilter Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1118 [[ name: "OSC 2 Wavefilter Stereo Spread", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1119 [[ name: "OSC 2 Wavefilter Gain Law", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
-    input event float param1128 [[ name: "OSC 3 Source", min: 0.0, max: 13.0, init: 0.0, step: 1.0 ]];
+    input event float param1128 [[ name: "OSC 3 Source", min: 0.0, max: 14.0, init: 0.0, step: 1.0 ]];
     input event float param1129 [[ name: "OSC 3 Level", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1130 [[ name: "OSC 3 Pan", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1131 [[ name: "OSC 3 Output", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
@@ -734,7 +734,7 @@ processor Eisenpuls_Synth
     input event float param1181 [[ name: "OSC 3 Wavefilter Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1182 [[ name: "OSC 3 Wavefilter Stereo Spread", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1183 [[ name: "OSC 3 Wavefilter Gain Law", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
-    input event float param1192 [[ name: "OSC 4 Source", min: 0.0, max: 13.0, init: 0.0, step: 1.0 ]];
+    input event float param1192 [[ name: "OSC 4 Source", min: 0.0, max: 14.0, init: 0.0, step: 1.0 ]];
     input event float param1193 [[ name: "OSC 4 Level", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1194 [[ name: "OSC 4 Pan", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1195 [[ name: "OSC 4 Output", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
@@ -788,7 +788,7 @@ processor Eisenpuls_Synth
     input event float param1245 [[ name: "OSC 4 Wavefilter Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1246 [[ name: "OSC 4 Wavefilter Stereo Spread", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1247 [[ name: "OSC 4 Wavefilter Gain Law", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
-    input event float param1256 [[ name: "OSC 5 Source", min: 0.0, max: 13.0, init: 0.0, step: 1.0 ]];
+    input event float param1256 [[ name: "OSC 5 Source", min: 0.0, max: 14.0, init: 0.0, step: 1.0 ]];
     input event float param1257 [[ name: "OSC 5 Level", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1258 [[ name: "OSC 5 Pan", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1259 [[ name: "OSC 5 Output", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
@@ -842,7 +842,7 @@ processor Eisenpuls_Synth
     input event float param1309 [[ name: "OSC 5 Wavefilter Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1310 [[ name: "OSC 5 Wavefilter Stereo Spread", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1311 [[ name: "OSC 5 Wavefilter Gain Law", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
-    input event float param1320 [[ name: "OSC 6 Source", min: 0.0, max: 13.0, init: 0.0, step: 1.0 ]];
+    input event float param1320 [[ name: "OSC 6 Source", min: 0.0, max: 14.0, init: 0.0, step: 1.0 ]];
     input event float param1321 [[ name: "OSC 6 Level", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1322 [[ name: "OSC 6 Pan", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1323 [[ name: "OSC 6 Output", min: 0.0, max: 2.0, init: 0.0, step: 1.0 ]];
@@ -6692,6 +6692,68 @@ processor Eisenpuls_Synth
     input event float param13152 [[ name: "LFO 10 Table Pos", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param13153 [[ name: "LFO 10 Interp", min: 0.0, max: 1.0, init: 1.0, step: 1.0 ]];
     // LFO2-DECL-END
+    // SW-DECL-BEGIN
+    input event float param4800 [[ name: "OSC 1 Swarm Partials", min: 2.0, max: 16.0, init: 12.0 ]];
+    input event float param4801 [[ name: "OSC 1 Swarm Order", min: 0.0, max: 1.0, init: 0.7 ]];
+    input event float param4802 [[ name: "OSC 1 Swarm Repel", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4803 [[ name: "OSC 1 Swarm Wander", min: 0.0, max: 1.0, init: 0.25 ]];
+    input event float param4804 [[ name: "OSC 1 Swarm Speed", min: 0.0, max: 1.0, init: 0.4 ]];
+    input event float param4805 [[ name: "OSC 1 Swarm Spread", min: 0.0, max: 1.0, init: 0.5 ]];
+    input event float param4806 [[ name: "OSC 1 Swarm Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4807 [[ name: "OSC 1 Swarm Stretch", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4808 [[ name: "OSC 1 Swarm Shimmer", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4809 [[ name: "OSC 1 Swarm Width", min: 0.0, max: 1.0, init: 0.6 ]];
+    input event float param4816 [[ name: "OSC 2 Swarm Partials", min: 2.0, max: 16.0, init: 12.0 ]];
+    input event float param4817 [[ name: "OSC 2 Swarm Order", min: 0.0, max: 1.0, init: 0.7 ]];
+    input event float param4818 [[ name: "OSC 2 Swarm Repel", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4819 [[ name: "OSC 2 Swarm Wander", min: 0.0, max: 1.0, init: 0.25 ]];
+    input event float param4820 [[ name: "OSC 2 Swarm Speed", min: 0.0, max: 1.0, init: 0.4 ]];
+    input event float param4821 [[ name: "OSC 2 Swarm Spread", min: 0.0, max: 1.0, init: 0.5 ]];
+    input event float param4822 [[ name: "OSC 2 Swarm Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4823 [[ name: "OSC 2 Swarm Stretch", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4824 [[ name: "OSC 2 Swarm Shimmer", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4825 [[ name: "OSC 2 Swarm Width", min: 0.0, max: 1.0, init: 0.6 ]];
+    input event float param4832 [[ name: "OSC 3 Swarm Partials", min: 2.0, max: 16.0, init: 12.0 ]];
+    input event float param4833 [[ name: "OSC 3 Swarm Order", min: 0.0, max: 1.0, init: 0.7 ]];
+    input event float param4834 [[ name: "OSC 3 Swarm Repel", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4835 [[ name: "OSC 3 Swarm Wander", min: 0.0, max: 1.0, init: 0.25 ]];
+    input event float param4836 [[ name: "OSC 3 Swarm Speed", min: 0.0, max: 1.0, init: 0.4 ]];
+    input event float param4837 [[ name: "OSC 3 Swarm Spread", min: 0.0, max: 1.0, init: 0.5 ]];
+    input event float param4838 [[ name: "OSC 3 Swarm Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4839 [[ name: "OSC 3 Swarm Stretch", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4840 [[ name: "OSC 3 Swarm Shimmer", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4841 [[ name: "OSC 3 Swarm Width", min: 0.0, max: 1.0, init: 0.6 ]];
+    input event float param4848 [[ name: "OSC 4 Swarm Partials", min: 2.0, max: 16.0, init: 12.0 ]];
+    input event float param4849 [[ name: "OSC 4 Swarm Order", min: 0.0, max: 1.0, init: 0.7 ]];
+    input event float param4850 [[ name: "OSC 4 Swarm Repel", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4851 [[ name: "OSC 4 Swarm Wander", min: 0.0, max: 1.0, init: 0.25 ]];
+    input event float param4852 [[ name: "OSC 4 Swarm Speed", min: 0.0, max: 1.0, init: 0.4 ]];
+    input event float param4853 [[ name: "OSC 4 Swarm Spread", min: 0.0, max: 1.0, init: 0.5 ]];
+    input event float param4854 [[ name: "OSC 4 Swarm Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4855 [[ name: "OSC 4 Swarm Stretch", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4856 [[ name: "OSC 4 Swarm Shimmer", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4857 [[ name: "OSC 4 Swarm Width", min: 0.0, max: 1.0, init: 0.6 ]];
+    input event float param4864 [[ name: "OSC 5 Swarm Partials", min: 2.0, max: 16.0, init: 12.0 ]];
+    input event float param4865 [[ name: "OSC 5 Swarm Order", min: 0.0, max: 1.0, init: 0.7 ]];
+    input event float param4866 [[ name: "OSC 5 Swarm Repel", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4867 [[ name: "OSC 5 Swarm Wander", min: 0.0, max: 1.0, init: 0.25 ]];
+    input event float param4868 [[ name: "OSC 5 Swarm Speed", min: 0.0, max: 1.0, init: 0.4 ]];
+    input event float param4869 [[ name: "OSC 5 Swarm Spread", min: 0.0, max: 1.0, init: 0.5 ]];
+    input event float param4870 [[ name: "OSC 5 Swarm Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4871 [[ name: "OSC 5 Swarm Stretch", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4872 [[ name: "OSC 5 Swarm Shimmer", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4873 [[ name: "OSC 5 Swarm Width", min: 0.0, max: 1.0, init: 0.6 ]];
+    input event float param4880 [[ name: "OSC 6 Swarm Partials", min: 2.0, max: 16.0, init: 12.0 ]];
+    input event float param4881 [[ name: "OSC 6 Swarm Order", min: 0.0, max: 1.0, init: 0.7 ]];
+    input event float param4882 [[ name: "OSC 6 Swarm Repel", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4883 [[ name: "OSC 6 Swarm Wander", min: 0.0, max: 1.0, init: 0.25 ]];
+    input event float param4884 [[ name: "OSC 6 Swarm Speed", min: 0.0, max: 1.0, init: 0.4 ]];
+    input event float param4885 [[ name: "OSC 6 Swarm Spread", min: 0.0, max: 1.0, init: 0.5 ]];
+    input event float param4886 [[ name: "OSC 6 Swarm Tilt", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4887 [[ name: "OSC 6 Swarm Stretch", min: -1.0, max: 1.0, init: 0.0 ]];
+    input event float param4888 [[ name: "OSC 6 Swarm Shimmer", min: 0.0, max: 1.0, init: 0.3 ]];
+    input event float param4889 [[ name: "OSC 6 Swarm Width", min: 0.0, max: 1.0, init: 0.6 ]];
+    // SW-DECL-END
     input event float param1600 [[ name: "Freq Mod 1 Rate (ms)", min: 5.0, max: 10000.0, init: 300.0 ]];
     input event float param1601 [[ name: "Freq Mod 1 Transpose (semitones)", min: -48.0, max: 48.0, init: 0.0 ]];
     input event float param1602 [[ name: "Freq Mod 1 Retrig", min: 0.0, max: 1.0, init: 1.0, step: 1.0 ]];
@@ -17623,6 +17685,68 @@ processor Eisenpuls_Synth
     event param13152 (float v) { genBase.at (3941) = v; genSet.at (3941) = 1; modp3941 (clamp (v + genNorm.at (3941) * 0.5f, 0.0f, 1.0f)); }
     event param13153 (float v) { mLfoCubic.at (9) = v; }
     // LFO2-HAND-END
+    // SW-HAND-BEGIN
+    event param4800 (float v) { swSet (0, 0, v); }
+    event param4801 (float v) { swSet (0, 1, v); }
+    event param4802 (float v) { swSet (0, 2, v); }
+    event param4803 (float v) { swSet (0, 3, v); }
+    event param4804 (float v) { swSet (0, 4, v); }
+    event param4805 (float v) { swSet (0, 5, v); }
+    event param4806 (float v) { swSet (0, 6, v); }
+    event param4807 (float v) { swSet (0, 7, v); }
+    event param4808 (float v) { swSet (0, 8, v); }
+    event param4809 (float v) { swSet (0, 9, v); }
+    event param4816 (float v) { swSet (1, 0, v); }
+    event param4817 (float v) { swSet (1, 1, v); }
+    event param4818 (float v) { swSet (1, 2, v); }
+    event param4819 (float v) { swSet (1, 3, v); }
+    event param4820 (float v) { swSet (1, 4, v); }
+    event param4821 (float v) { swSet (1, 5, v); }
+    event param4822 (float v) { swSet (1, 6, v); }
+    event param4823 (float v) { swSet (1, 7, v); }
+    event param4824 (float v) { swSet (1, 8, v); }
+    event param4825 (float v) { swSet (1, 9, v); }
+    event param4832 (float v) { swSet (2, 0, v); }
+    event param4833 (float v) { swSet (2, 1, v); }
+    event param4834 (float v) { swSet (2, 2, v); }
+    event param4835 (float v) { swSet (2, 3, v); }
+    event param4836 (float v) { swSet (2, 4, v); }
+    event param4837 (float v) { swSet (2, 5, v); }
+    event param4838 (float v) { swSet (2, 6, v); }
+    event param4839 (float v) { swSet (2, 7, v); }
+    event param4840 (float v) { swSet (2, 8, v); }
+    event param4841 (float v) { swSet (2, 9, v); }
+    event param4848 (float v) { swSet (3, 0, v); }
+    event param4849 (float v) { swSet (3, 1, v); }
+    event param4850 (float v) { swSet (3, 2, v); }
+    event param4851 (float v) { swSet (3, 3, v); }
+    event param4852 (float v) { swSet (3, 4, v); }
+    event param4853 (float v) { swSet (3, 5, v); }
+    event param4854 (float v) { swSet (3, 6, v); }
+    event param4855 (float v) { swSet (3, 7, v); }
+    event param4856 (float v) { swSet (3, 8, v); }
+    event param4857 (float v) { swSet (3, 9, v); }
+    event param4864 (float v) { swSet (4, 0, v); }
+    event param4865 (float v) { swSet (4, 1, v); }
+    event param4866 (float v) { swSet (4, 2, v); }
+    event param4867 (float v) { swSet (4, 3, v); }
+    event param4868 (float v) { swSet (4, 4, v); }
+    event param4869 (float v) { swSet (4, 5, v); }
+    event param4870 (float v) { swSet (4, 6, v); }
+    event param4871 (float v) { swSet (4, 7, v); }
+    event param4872 (float v) { swSet (4, 8, v); }
+    event param4873 (float v) { swSet (4, 9, v); }
+    event param4880 (float v) { swSet (5, 0, v); }
+    event param4881 (float v) { swSet (5, 1, v); }
+    event param4882 (float v) { swSet (5, 2, v); }
+    event param4883 (float v) { swSet (5, 3, v); }
+    event param4884 (float v) { swSet (5, 4, v); }
+    event param4885 (float v) { swSet (5, 5, v); }
+    event param4886 (float v) { swSet (5, 6, v); }
+    event param4887 (float v) { swSet (5, 7, v); }
+    event param4888 (float v) { swSet (5, 8, v); }
+    event param4889 (float v) { swSet (5, 9, v); }
+    // SW-HAND-END
     event param1600 (float v) { genBase.at (323) = v; genSet.at (323) = 1; modp323 (clamp (v + genNorm.at (323) * 4997.5f, 5.0f, 10000.0f)); }
     event param1601 (float v) { genBase.at (324) = v; genSet.at (324) = 1; modp324 (clamp (v + genNorm.at (324) * 48.0f, -48.0f, 48.0f)); }
     event param1602 (float v) { frqRetrig.at (0) = v; }
@@ -18605,6 +18729,9 @@ processor Eisenpuls_Synth
         float[2048]   bps;    // Bagpipe source: state, slot * 192
         float[131072] bpd;    // Bagpipe source: delay lines, slot * 18432
         // BP-VOICE-END
+        // SW-VOICE-BEGIN
+        float[1024]   sws;    // Swarm source: state, slot * 128
+        // SW-VOICE-END
         int     fdlW;         // comb delay write position
         bool    active;
     }
@@ -19475,6 +19602,18 @@ processor Eisenpuls_Synth
             wtP.at (io * 16 + 2) = 0.0f;
             wtP.at (io * 16 + 3) = 1.0f;
             // WT2-INIT-END
+            // SW-INIT-BEGIN
+            swP.at (io * 16 + 0) = 12.0f;
+            swP.at (io * 16 + 1) = 0.7f;
+            swP.at (io * 16 + 2) = 0.3f;
+            swP.at (io * 16 + 3) = 0.25f;
+            swP.at (io * 16 + 4) = 0.4f;
+            swP.at (io * 16 + 5) = 0.5f;
+            swP.at (io * 16 + 6) = 0.0f;
+            swP.at (io * 16 + 7) = 0.0f;
+            swP.at (io * 16 + 8) = 0.3f;
+            swP.at (io * 16 + 9) = 0.6f;
+            // SW-INIT-END
             op.at (io * 64 + 11) = 3.0f;
             op.at (io * 64 + 12) = 60.0f;
             op.at (io * 64 + 13) = 1.0f;
@@ -64889,6 +65028,160 @@ processor Eisenpuls_Synth
     }
 
     // SM-DSP-END
+    // SW-DSP-BEGIN
+    // ---------------- Swarm source (tools/osc/build_sw.py) ----------------
+    float[96] swP;        // slot * 16 + parameter
+    const float[16] swLo = (2.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    const float[16] swHi = (16.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    const float[16] swPan = (0.0f, 0.6f, -0.6f, 0.9f, -0.3f, 0.3f, -0.9f, 0.5f, -0.5f, 0.8f, -0.8f, 0.2f, -0.2f, 0.7f, -0.7f, 0.4f);
+
+    void swSet (int o, int j, float v)
+    {
+        swP.at (o * 16 + j) = v;
+    }
+
+    float swq (int o, int j)
+    {
+        return swP.at (o * 16 + j);
+    }
+
+    float swGet (int vi, int i)
+    {
+        return voices.at (vi).sws.at (i);
+    }
+
+    void swPut (int vi, int i, float v)
+    {
+        voices.at (vi).sws.at (i) = v;
+    }
+
+    void swNoteOn (int vi, int o)
+    {
+        if (int (op.at (o * 64) + 0.5f) != 14)
+            return;
+
+        int   sb    = o * 128;
+        float bound = 0.15f + 1.35f * swq (o, 5);
+
+        for (int i = 0; i < 128; ++i)
+            voices.at (vi).sws.at (sb + i) = 0.0f;
+
+        // the members start scattered around their places (the fundamental stays), then the forces take over
+        for (int k = 1; k < 16; ++k)
+            voices.at (vi).sws.at (sb + k) = bound * 0.8f * nextNoise();
+    }
+
+    // one control step (every 16 samples): forces -> velocities -> positions, then ratios and gains
+    void swControl (int vi, int o, int n)
+    {
+        int   sb    = o * 128;
+        float sr    = float (processor.frequency);
+        float ord   = swq (o, 1);
+        float rep   = swq (o, 2);
+        float wan   = swq (o, 3);
+        float spd   = swq (o, 4);
+        float spr   = swq (o, 5);
+        float tilt  = swq (o, 6);
+        float str   = swq (o, 7);
+        float shim  = swq (o, 8);
+        float wid   = swq (o, 9);
+        float ts    = 1.0f + 24.0f * spd;
+        float dtau  = 16.0f / sr * ts;
+        float bound = 0.15f + 1.35f * spr;
+        float damp  = max (0.0f, 1.0f - 4.0f * float (sqrt (max (ord, 0.05f))) * dtau);
+        float expo  = 1.0f + 0.2f * str;
+        float e     = 1.0f - 0.8f * tilt;
+        float kick  = 1.2f * wan * float (sqrt (dtau));
+        float K     = 4.0f * ord;
+        float sumsq = 0.0f;
+        float rPrev = 1.0f;
+
+        for (int k = 0; k < n; ++k)
+        {
+            float tk = float (pow (float (k + 1), expo));
+            float xk = swGet (vi, sb + k);
+            float vk = swGet (vi, sb + 16 + k);
+
+            if (k > 0)
+            {
+                float rk = tk + xk;
+                float tn = k + 1 < n ? float (pow (float (k + 2), expo)) + swGet (vi, sb + k + 1) : rk + 3.0f;
+                float gdn = max (rk - rPrev, 0.2f);
+                float gup = max (tn - rk, 0.2f);
+                float a   = -K * xk + rep * 3.0f * (1.0f / (gdn * gdn) - 1.0f / (gup * gup));
+                vk += clamp (a, -30.0f, 30.0f) * dtau + kick * nextNoise();
+                vk *= damp;
+                xk += vk * dtau;
+
+                if (xk > bound)               { xk = bound;  vk = 0.0f; }
+                else if (xk < -bound)         { xk = -bound; vk = 0.0f; }
+
+                if (tk + xk < 1.2f)           { xk = 1.2f - tk; vk = 0.0f; }
+            }
+            else
+            {
+                xk = 0.0f;
+                vk = 0.0f;
+            }
+
+            swPut (vi, sb + k, xk);
+            swPut (vi, sb + 16 + k, vk);
+            swPut (vi, sb + 48 + k, tk + xk);
+            rPrev = tk + xk;
+
+            float amp = float (pow (float (k + 1), -e)) * (1.0f + shim * clamp (vk * 0.4f, -0.9f, 0.9f));
+            swPut (vi, sb + 64 + k, amp);
+            sumsq += amp * amp;
+        }
+
+        float g = 0.55f / float (sqrt (max (sumsq, 0.000001f)));
+
+        for (int k = 0; k < n; ++k)
+        {
+            float amp = swGet (vi, sb + 64 + k) * g * 1.4142f;
+            float th  = (swPan.at (k) * wid + 1.0f) * 0.7853982f;
+            swPut (vi, sb + 64 + k, amp * float (cos (th)));
+            swPut (vi, sb + 80 + k, amp * float (sin (th)));
+        }
+    }
+
+    float<2> swStep (int vi, int o, float freq)
+    {
+        int   sb  = o * 128;
+        int   n   = clamp (int (swq (o, 0) + 0.5f), 2, 16);
+        int   cnt = int (swGet (vi, sb + 96));
+
+        if (cnt <= 0)
+        {
+            swControl (vi, o, n);
+            cnt = 16;
+        }
+
+        swPut (vi, sb + 96, float (cnt - 1));
+
+        float fn = freq / float (processor.frequency);
+        float yl = 0.0f;
+        float yr = 0.0f;
+
+        for (int k = 0; k < n; ++k)
+        {
+            float inc = fn * swGet (vi, sb + 48 + k);
+            float ph  = swGet (vi, sb + 32 + k) + inc;
+            ph -= floor (ph);
+            swPut (vi, sb + 32 + k, ph);
+
+            if (inc < 0.45f)
+            {
+                float s = float (sin (6.2831853f * ph));
+                yl += s * swGet (vi, sb + 64 + k);
+                yr += s * swGet (vi, sb + 80 + k);
+            }
+        }
+
+        return float<2> (clamp (yl, -2.0f, 2.0f), clamp (yr, -2.0f, 2.0f));
+    }
+
+    // SW-DSP-END
     // PHYS-DSP-BEGIN
     // ---------------- physical modelling source (modal resonators, tools/phys/build_phys.py) ----------------
     // two resonators A and B of 16 modes each (2-pole resonators per mode), excited by a mallet impulse and / or a noise burst.
@@ -65780,6 +66073,7 @@ processor Eisenpuls_Synth
                 spNoteOn (v, o);
                 sfNoteOn (v, o, vel);
                 bpNoteOn (v, o);
+                swNoteOn (v, o);
                 resNoteOn (v, o);
             }
         }
@@ -71236,6 +71530,14 @@ processor Eisenpuls_Synth
                         float<2> bw = bpStep (i, o, freq);
                         sL = bw[0];
                         sR = bw[1];
+                        stereo = true;
+                    }
+
+                    else if (ty == 14)
+                    {
+                        float<2> sw = swStep (i, o, freq);
+                        sL = sw[0];
+                        sR = sw[1];
                         stereo = true;
                     }
 

@@ -70,6 +70,7 @@ int main (int argc, char** argv)
     {
         auto& cx = ed.context();
         cx.set (njo::oscId (0, njo::oscKey ("type")), 13.0f); ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("bagpipe.png"), scale);
+        cx.set (njo::oscId (0, njo::oscKey ("type")), 14.0f); ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("swarm.png"), scale);
         cx.set (njo::oscId (0, njo::oscKey ("type")), 0.0f);
         ed.setSynthPage (9); pump(); save (ed, dir.getChildFile ("flt.png"), scale);
         cx.set (njo::oscId (0, njo::oscKey ("ftype")), 30.0f); cx.set (njo::oscId (0, njo::oscKey ("wfwarp")), 0.5f); cx.set (njo::oscId (0, njo::oscKey ("wfcont")), 0.4f); cx.set (njo::oscId (0, njo::oscKey ("wftilt")), -0.3f); ed.setSynthPage (9); pump(); save (ed, dir.getChildFile ("flt_wf.png"), scale);

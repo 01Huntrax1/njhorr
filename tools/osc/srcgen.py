@@ -8,7 +8,7 @@ def table(K, idx, n=16):
     for p in K: out[p[0]] = float(p[4]); hi[p[0]] = float(p[5])
     return ", ".join("%sf" % repr(x) for x in out), ", ".join("%sf" % repr(x) for x in hi)
 
-def install(patch, after, tag, K, idfn, dstbase, dsp, voice, noteon, stepcall, setfn, parr, header, hdrname, ns, base, stride, extras=()):
+def install(patch, after, tag, K, idfn, dstbase, dsp, voice, noteon, stepcall, setfn, parr, header, hdrname, ns, base, stride, extras=(), dmax=True):
     s = open(patch).read()
     decl = "".join('    input event float param%d [[ name: "OSC %d %s", min: %s, max: %s, init: %s%s ]];\n' % (
         idfn(o, p[0]), o + 1, p[2], repr(float(p[4])), repr(float(p[5])), repr(float(p[6])), ", step: 1.0" if p[8] == "sel" else "")
@@ -40,9 +40,10 @@ def install(patch, after, tag, K, idfn, dstbase, dsp, voice, noteon, stepcall, s
         if new not in s:
             assert s.count(old) == 1, (old[:60], s.count(old))
             s = s.replace(old, new)
-    DMAX = L.N_DST_TOTAL - 1
-    s = re.sub(r"(mmDstI\.at \(\d+\) = clamp \(int \(v \+ 0\.5f\), 0, )\d+\)", lambda m: m.group(1) + "%d)" % DMAX, s)
-    s = re.sub(r'(Mod Slot \d+ Dest \(0-)\d+(, see Dest list\)", min: 0\.0, max: )\d+(\.0)', lambda m: m.group(1) + "%d" % DMAX + m.group(2) + "%d" % DMAX + m.group(3), s)
+    if dmax:
+        DMAX = L.N_DST_TOTAL - 1
+        s = re.sub(r"(mmDstI\.at \(\d+\) = clamp \(int \(v \+ 0\.5f\), 0, )\d+\)", lambda m: m.group(1) + "%d)" % DMAX, s)
+        s = re.sub(r'(Mod Slot \d+ Dest \(0-)\d+(, see Dest list\)", min: 0\.0, max: )\d+(\.0)', lambda m: m.group(1) + "%d" % DMAX + m.group(2) + "%d" % DMAX + m.group(3), s)
     open(patch, "w").write(s)
     hdr = os.path.join(os.path.dirname(os.path.abspath(patch)), "..", "native_ui", hdrname)
     with open(hdr, "w") as f:
