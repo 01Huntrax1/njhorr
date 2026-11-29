@@ -193,37 +193,37 @@ static void allSpecs_4 (std::vector<Spec>& v)
         Spec { 1638, NJ_S("Freq 10 Retrig"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S(""), {  } },
         Spec { 1639, NJ_S("Freq 10 Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S(""), {  } },
         Spec { 307, NJ_S("Slot 1 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 308, NJ_S("Slot 1 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 308, NJ_S("Slot 1 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 309, NJ_S("Slot 1 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 310, NJ_S("Slot 2 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 311, NJ_S("Slot 2 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 311, NJ_S("Slot 2 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 312, NJ_S("Slot 2 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 313, NJ_S("Slot 3 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 314, NJ_S("Slot 3 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 314, NJ_S("Slot 3 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 315, NJ_S("Slot 3 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 316, NJ_S("Slot 4 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 317, NJ_S("Slot 4 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 317, NJ_S("Slot 4 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 318, NJ_S("Slot 4 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 319, NJ_S("Slot 5 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 320, NJ_S("Slot 5 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 320, NJ_S("Slot 5 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 321, NJ_S("Slot 5 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 322, NJ_S("Slot 6 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 323, NJ_S("Slot 6 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 323, NJ_S("Slot 6 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 324, NJ_S("Slot 6 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 325, NJ_S("Slot 7 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 326, NJ_S("Slot 7 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 326, NJ_S("Slot 7 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 327, NJ_S("Slot 7 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 328, NJ_S("Slot 8 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 329, NJ_S("Slot 8 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 329, NJ_S("Slot 8 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 330, NJ_S("Slot 8 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 331, NJ_S("Slot 9 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 332, NJ_S("Slot 9 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 332, NJ_S("Slot 9 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 333, NJ_S("Slot 9 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 334, NJ_S("Slot 10 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 335, NJ_S("Slot 10 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 335, NJ_S("Slot 10 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 336, NJ_S("Slot 10 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 472, NJ_S("Slot 11 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 473, NJ_S("Slot 11 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 473, NJ_S("Slot 11 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 474, NJ_S("Slot 11 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
     });
 }
@@ -231,43 +231,43 @@ static void allSpecs_5 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
         Spec { 475, NJ_S("Slot 12 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 476, NJ_S("Slot 12 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 476, NJ_S("Slot 12 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 477, NJ_S("Slot 12 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 478, NJ_S("Slot 13 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 479, NJ_S("Slot 13 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 479, NJ_S("Slot 13 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 480, NJ_S("Slot 13 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 481, NJ_S("Slot 14 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 482, NJ_S("Slot 14 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 482, NJ_S("Slot 14 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 483, NJ_S("Slot 14 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 484, NJ_S("Slot 15 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 485, NJ_S("Slot 15 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 485, NJ_S("Slot 15 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 486, NJ_S("Slot 15 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 487, NJ_S("Slot 16 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 488, NJ_S("Slot 16 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 488, NJ_S("Slot 16 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 489, NJ_S("Slot 16 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 490, NJ_S("Slot 17 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 491, NJ_S("Slot 17 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 491, NJ_S("Slot 17 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 492, NJ_S("Slot 17 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 493, NJ_S("Slot 18 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 494, NJ_S("Slot 18 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 494, NJ_S("Slot 18 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 495, NJ_S("Slot 18 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 496, NJ_S("Slot 19 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 497, NJ_S("Slot 19 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 497, NJ_S("Slot 19 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 498, NJ_S("Slot 19 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 499, NJ_S("Slot 20 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 500, NJ_S("Slot 20 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 500, NJ_S("Slot 20 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 501, NJ_S("Slot 20 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4000, NJ_S("Slot 21 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4001, NJ_S("Slot 21 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4001, NJ_S("Slot 21 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4002, NJ_S("Slot 21 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4003, NJ_S("Slot 22 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4004, NJ_S("Slot 22 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4004, NJ_S("Slot 22 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4005, NJ_S("Slot 22 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4006, NJ_S("Slot 23 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4007, NJ_S("Slot 23 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4007, NJ_S("Slot 23 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4008, NJ_S("Slot 23 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4009, NJ_S("Slot 24 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4010, NJ_S("Slot 24 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4010, NJ_S("Slot 24 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4011, NJ_S("Slot 24 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4012, NJ_S("Slot 25 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
     });
@@ -275,46 +275,46 @@ static void allSpecs_5 (std::vector<Spec>& v)
 static void allSpecs_6 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
-        Spec { 4013, NJ_S("Slot 25 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4013, NJ_S("Slot 25 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4014, NJ_S("Slot 25 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4015, NJ_S("Slot 26 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4016, NJ_S("Slot 26 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4016, NJ_S("Slot 26 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4017, NJ_S("Slot 26 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4018, NJ_S("Slot 27 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4019, NJ_S("Slot 27 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4019, NJ_S("Slot 27 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4020, NJ_S("Slot 27 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4021, NJ_S("Slot 28 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4022, NJ_S("Slot 28 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4022, NJ_S("Slot 28 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4023, NJ_S("Slot 28 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4024, NJ_S("Slot 29 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4025, NJ_S("Slot 29 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4025, NJ_S("Slot 29 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4026, NJ_S("Slot 29 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4027, NJ_S("Slot 30 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4028, NJ_S("Slot 30 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4028, NJ_S("Slot 30 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4029, NJ_S("Slot 30 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4030, NJ_S("Slot 31 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4031, NJ_S("Slot 31 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4031, NJ_S("Slot 31 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4032, NJ_S("Slot 31 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4033, NJ_S("Slot 32 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4034, NJ_S("Slot 32 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4034, NJ_S("Slot 32 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4035, NJ_S("Slot 32 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4036, NJ_S("Slot 33 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4037, NJ_S("Slot 33 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4037, NJ_S("Slot 33 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4038, NJ_S("Slot 33 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4039, NJ_S("Slot 34 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4040, NJ_S("Slot 34 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4040, NJ_S("Slot 34 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4041, NJ_S("Slot 34 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4042, NJ_S("Slot 35 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4043, NJ_S("Slot 35 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4043, NJ_S("Slot 35 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4044, NJ_S("Slot 35 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4045, NJ_S("Slot 36 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4046, NJ_S("Slot 36 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4046, NJ_S("Slot 36 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4047, NJ_S("Slot 36 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4048, NJ_S("Slot 37 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4049, NJ_S("Slot 37 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4049, NJ_S("Slot 37 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4050, NJ_S("Slot 37 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4051, NJ_S("Slot 38 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4052, NJ_S("Slot 38 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4052, NJ_S("Slot 38 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
     });
 }
 static void allSpecs_7 (std::vector<Spec>& v)
@@ -322,43 +322,43 @@ static void allSpecs_7 (std::vector<Spec>& v)
     v.insert (v.end(), {
         Spec { 4053, NJ_S("Slot 38 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4054, NJ_S("Slot 39 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4055, NJ_S("Slot 39 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4055, NJ_S("Slot 39 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4056, NJ_S("Slot 39 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4057, NJ_S("Slot 40 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4058, NJ_S("Slot 40 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4058, NJ_S("Slot 40 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4059, NJ_S("Slot 40 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4060, NJ_S("Slot 41 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4061, NJ_S("Slot 41 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4061, NJ_S("Slot 41 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4062, NJ_S("Slot 41 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4063, NJ_S("Slot 42 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4064, NJ_S("Slot 42 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4064, NJ_S("Slot 42 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4065, NJ_S("Slot 42 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4066, NJ_S("Slot 43 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4067, NJ_S("Slot 43 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4067, NJ_S("Slot 43 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4068, NJ_S("Slot 43 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4069, NJ_S("Slot 44 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4070, NJ_S("Slot 44 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4070, NJ_S("Slot 44 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4071, NJ_S("Slot 44 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4072, NJ_S("Slot 45 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4073, NJ_S("Slot 45 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4073, NJ_S("Slot 45 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4074, NJ_S("Slot 45 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4075, NJ_S("Slot 46 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4076, NJ_S("Slot 46 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4076, NJ_S("Slot 46 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4077, NJ_S("Slot 46 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4078, NJ_S("Slot 47 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4079, NJ_S("Slot 47 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4079, NJ_S("Slot 47 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4080, NJ_S("Slot 47 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4081, NJ_S("Slot 48 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4082, NJ_S("Slot 48 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4082, NJ_S("Slot 48 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4083, NJ_S("Slot 48 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4084, NJ_S("Slot 49 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4085, NJ_S("Slot 49 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4085, NJ_S("Slot 49 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4086, NJ_S("Slot 49 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4087, NJ_S("Slot 50 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4088, NJ_S("Slot 50 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4088, NJ_S("Slot 50 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4089, NJ_S("Slot 50 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4090, NJ_S("Slot 51 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4091, NJ_S("Slot 51 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4091, NJ_S("Slot 51 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4092, NJ_S("Slot 51 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
     });
 }
@@ -366,43 +366,43 @@ static void allSpecs_8 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
         Spec { 4093, NJ_S("Slot 52 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4094, NJ_S("Slot 52 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4094, NJ_S("Slot 52 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4095, NJ_S("Slot 52 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4096, NJ_S("Slot 53 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4097, NJ_S("Slot 53 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4097, NJ_S("Slot 53 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4098, NJ_S("Slot 53 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4099, NJ_S("Slot 54 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4100, NJ_S("Slot 54 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4100, NJ_S("Slot 54 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4101, NJ_S("Slot 54 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4102, NJ_S("Slot 55 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4103, NJ_S("Slot 55 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4103, NJ_S("Slot 55 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4104, NJ_S("Slot 55 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4105, NJ_S("Slot 56 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4106, NJ_S("Slot 56 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4106, NJ_S("Slot 56 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4107, NJ_S("Slot 56 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4108, NJ_S("Slot 57 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4109, NJ_S("Slot 57 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4109, NJ_S("Slot 57 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4110, NJ_S("Slot 57 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4111, NJ_S("Slot 58 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4112, NJ_S("Slot 58 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4112, NJ_S("Slot 58 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4113, NJ_S("Slot 58 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4114, NJ_S("Slot 59 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4115, NJ_S("Slot 59 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4115, NJ_S("Slot 59 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4116, NJ_S("Slot 59 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4117, NJ_S("Slot 60 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4118, NJ_S("Slot 60 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4118, NJ_S("Slot 60 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4119, NJ_S("Slot 60 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4120, NJ_S("Slot 61 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4121, NJ_S("Slot 61 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4121, NJ_S("Slot 61 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4122, NJ_S("Slot 61 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4123, NJ_S("Slot 62 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4124, NJ_S("Slot 62 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4124, NJ_S("Slot 62 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4125, NJ_S("Slot 62 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4126, NJ_S("Slot 63 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4127, NJ_S("Slot 63 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4127, NJ_S("Slot 63 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4128, NJ_S("Slot 63 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4129, NJ_S("Slot 64 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4130, NJ_S("Slot 64 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4130, NJ_S("Slot 64 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4131, NJ_S("Slot 64 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4132, NJ_S("Slot 65 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
     });
@@ -410,46 +410,46 @@ static void allSpecs_8 (std::vector<Spec>& v)
 static void allSpecs_9 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
-        Spec { 4133, NJ_S("Slot 65 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4133, NJ_S("Slot 65 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4134, NJ_S("Slot 65 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4135, NJ_S("Slot 66 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4136, NJ_S("Slot 66 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4136, NJ_S("Slot 66 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4137, NJ_S("Slot 66 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4138, NJ_S("Slot 67 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4139, NJ_S("Slot 67 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4139, NJ_S("Slot 67 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4140, NJ_S("Slot 67 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4141, NJ_S("Slot 68 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4142, NJ_S("Slot 68 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4142, NJ_S("Slot 68 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4143, NJ_S("Slot 68 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4144, NJ_S("Slot 69 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4145, NJ_S("Slot 69 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4145, NJ_S("Slot 69 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4146, NJ_S("Slot 69 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4147, NJ_S("Slot 70 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4148, NJ_S("Slot 70 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4148, NJ_S("Slot 70 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4149, NJ_S("Slot 70 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4150, NJ_S("Slot 71 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4151, NJ_S("Slot 71 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4151, NJ_S("Slot 71 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4152, NJ_S("Slot 71 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4153, NJ_S("Slot 72 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4154, NJ_S("Slot 72 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4154, NJ_S("Slot 72 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4155, NJ_S("Slot 72 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4156, NJ_S("Slot 73 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4157, NJ_S("Slot 73 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4157, NJ_S("Slot 73 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4158, NJ_S("Slot 73 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4159, NJ_S("Slot 74 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4160, NJ_S("Slot 74 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4160, NJ_S("Slot 74 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4161, NJ_S("Slot 74 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4162, NJ_S("Slot 75 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4163, NJ_S("Slot 75 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4163, NJ_S("Slot 75 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4164, NJ_S("Slot 75 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4165, NJ_S("Slot 76 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4166, NJ_S("Slot 76 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4166, NJ_S("Slot 76 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4167, NJ_S("Slot 76 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4168, NJ_S("Slot 77 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4169, NJ_S("Slot 77 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4169, NJ_S("Slot 77 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4170, NJ_S("Slot 77 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4171, NJ_S("Slot 78 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4172, NJ_S("Slot 78 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4172, NJ_S("Slot 78 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
     });
 }
 static void allSpecs_10 (std::vector<Spec>& v)
@@ -457,43 +457,43 @@ static void allSpecs_10 (std::vector<Spec>& v)
     v.insert (v.end(), {
         Spec { 4173, NJ_S("Slot 78 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4174, NJ_S("Slot 79 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4175, NJ_S("Slot 79 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4175, NJ_S("Slot 79 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4176, NJ_S("Slot 79 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4177, NJ_S("Slot 80 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4178, NJ_S("Slot 80 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4178, NJ_S("Slot 80 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4179, NJ_S("Slot 80 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4180, NJ_S("Slot 81 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4181, NJ_S("Slot 81 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4181, NJ_S("Slot 81 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4182, NJ_S("Slot 81 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4183, NJ_S("Slot 82 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4184, NJ_S("Slot 82 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4184, NJ_S("Slot 82 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4185, NJ_S("Slot 82 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4186, NJ_S("Slot 83 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4187, NJ_S("Slot 83 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4187, NJ_S("Slot 83 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4188, NJ_S("Slot 83 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4189, NJ_S("Slot 84 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4190, NJ_S("Slot 84 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4190, NJ_S("Slot 84 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4191, NJ_S("Slot 84 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4192, NJ_S("Slot 85 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4193, NJ_S("Slot 85 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4193, NJ_S("Slot 85 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4194, NJ_S("Slot 85 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4195, NJ_S("Slot 86 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4196, NJ_S("Slot 86 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4196, NJ_S("Slot 86 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4197, NJ_S("Slot 86 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4198, NJ_S("Slot 87 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4199, NJ_S("Slot 87 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4199, NJ_S("Slot 87 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4200, NJ_S("Slot 87 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4201, NJ_S("Slot 88 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4202, NJ_S("Slot 88 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4202, NJ_S("Slot 88 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4203, NJ_S("Slot 88 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4204, NJ_S("Slot 89 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4205, NJ_S("Slot 89 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4205, NJ_S("Slot 89 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4206, NJ_S("Slot 89 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4207, NJ_S("Slot 90 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4208, NJ_S("Slot 90 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4208, NJ_S("Slot 90 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4209, NJ_S("Slot 90 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4210, NJ_S("Slot 91 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4211, NJ_S("Slot 91 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4211, NJ_S("Slot 91 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4212, NJ_S("Slot 91 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
     });
 }
@@ -501,43 +501,43 @@ static void allSpecs_11 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
         Spec { 4213, NJ_S("Slot 92 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4214, NJ_S("Slot 92 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4214, NJ_S("Slot 92 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4215, NJ_S("Slot 92 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4216, NJ_S("Slot 93 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4217, NJ_S("Slot 93 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4217, NJ_S("Slot 93 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4218, NJ_S("Slot 93 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4219, NJ_S("Slot 94 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4220, NJ_S("Slot 94 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4220, NJ_S("Slot 94 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4221, NJ_S("Slot 94 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4222, NJ_S("Slot 95 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4223, NJ_S("Slot 95 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4223, NJ_S("Slot 95 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4224, NJ_S("Slot 95 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4225, NJ_S("Slot 96 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4226, NJ_S("Slot 96 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4226, NJ_S("Slot 96 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4227, NJ_S("Slot 96 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4228, NJ_S("Slot 97 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4229, NJ_S("Slot 97 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4229, NJ_S("Slot 97 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4230, NJ_S("Slot 97 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4231, NJ_S("Slot 98 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4232, NJ_S("Slot 98 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4232, NJ_S("Slot 98 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4233, NJ_S("Slot 98 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4234, NJ_S("Slot 99 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4235, NJ_S("Slot 99 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4235, NJ_S("Slot 99 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4236, NJ_S("Slot 99 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4237, NJ_S("Slot 100 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4238, NJ_S("Slot 100 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4238, NJ_S("Slot 100 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4239, NJ_S("Slot 100 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4240, NJ_S("Slot 101 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4241, NJ_S("Slot 101 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4241, NJ_S("Slot 101 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4242, NJ_S("Slot 101 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4243, NJ_S("Slot 102 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4244, NJ_S("Slot 102 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4244, NJ_S("Slot 102 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4245, NJ_S("Slot 102 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4246, NJ_S("Slot 103 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4247, NJ_S("Slot 103 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4247, NJ_S("Slot 103 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4248, NJ_S("Slot 103 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4249, NJ_S("Slot 104 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4250, NJ_S("Slot 104 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4250, NJ_S("Slot 104 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4251, NJ_S("Slot 104 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4252, NJ_S("Slot 105 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
     });
@@ -545,46 +545,46 @@ static void allSpecs_11 (std::vector<Spec>& v)
 static void allSpecs_12 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
-        Spec { 4253, NJ_S("Slot 105 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4253, NJ_S("Slot 105 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4254, NJ_S("Slot 105 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4255, NJ_S("Slot 106 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4256, NJ_S("Slot 106 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4256, NJ_S("Slot 106 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4257, NJ_S("Slot 106 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4258, NJ_S("Slot 107 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4259, NJ_S("Slot 107 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4259, NJ_S("Slot 107 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4260, NJ_S("Slot 107 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4261, NJ_S("Slot 108 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4262, NJ_S("Slot 108 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4262, NJ_S("Slot 108 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4263, NJ_S("Slot 108 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4264, NJ_S("Slot 109 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4265, NJ_S("Slot 109 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4265, NJ_S("Slot 109 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4266, NJ_S("Slot 109 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4267, NJ_S("Slot 110 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4268, NJ_S("Slot 110 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4268, NJ_S("Slot 110 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4269, NJ_S("Slot 110 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4270, NJ_S("Slot 111 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4271, NJ_S("Slot 111 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4271, NJ_S("Slot 111 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4272, NJ_S("Slot 111 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4273, NJ_S("Slot 112 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4274, NJ_S("Slot 112 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4274, NJ_S("Slot 112 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4275, NJ_S("Slot 112 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4276, NJ_S("Slot 113 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4277, NJ_S("Slot 113 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4277, NJ_S("Slot 113 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4278, NJ_S("Slot 113 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4279, NJ_S("Slot 114 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4280, NJ_S("Slot 114 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4280, NJ_S("Slot 114 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4281, NJ_S("Slot 114 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4282, NJ_S("Slot 115 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4283, NJ_S("Slot 115 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4283, NJ_S("Slot 115 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4284, NJ_S("Slot 115 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4285, NJ_S("Slot 116 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4286, NJ_S("Slot 116 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4286, NJ_S("Slot 116 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4287, NJ_S("Slot 116 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4288, NJ_S("Slot 117 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4289, NJ_S("Slot 117 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4289, NJ_S("Slot 117 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4290, NJ_S("Slot 117 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4291, NJ_S("Slot 118 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4292, NJ_S("Slot 118 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4292, NJ_S("Slot 118 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
     });
 }
 static void allSpecs_13 (std::vector<Spec>& v)
@@ -592,43 +592,43 @@ static void allSpecs_13 (std::vector<Spec>& v)
     v.insert (v.end(), {
         Spec { 4293, NJ_S("Slot 118 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4294, NJ_S("Slot 119 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4295, NJ_S("Slot 119 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4295, NJ_S("Slot 119 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4296, NJ_S("Slot 119 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4297, NJ_S("Slot 120 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4298, NJ_S("Slot 120 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4298, NJ_S("Slot 120 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4299, NJ_S("Slot 120 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4300, NJ_S("Slot 121 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4301, NJ_S("Slot 121 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4301, NJ_S("Slot 121 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4302, NJ_S("Slot 121 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4303, NJ_S("Slot 122 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4304, NJ_S("Slot 122 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4304, NJ_S("Slot 122 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4305, NJ_S("Slot 122 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4306, NJ_S("Slot 123 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4307, NJ_S("Slot 123 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4307, NJ_S("Slot 123 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4308, NJ_S("Slot 123 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4309, NJ_S("Slot 124 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4310, NJ_S("Slot 124 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4310, NJ_S("Slot 124 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4311, NJ_S("Slot 124 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4312, NJ_S("Slot 125 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4313, NJ_S("Slot 125 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4313, NJ_S("Slot 125 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4314, NJ_S("Slot 125 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4315, NJ_S("Slot 126 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4316, NJ_S("Slot 126 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4316, NJ_S("Slot 126 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4317, NJ_S("Slot 126 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4318, NJ_S("Slot 127 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4319, NJ_S("Slot 127 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4319, NJ_S("Slot 127 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4320, NJ_S("Slot 127 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4321, NJ_S("Slot 128 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4322, NJ_S("Slot 128 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4322, NJ_S("Slot 128 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4323, NJ_S("Slot 128 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4324, NJ_S("Slot 129 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4325, NJ_S("Slot 129 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4325, NJ_S("Slot 129 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4326, NJ_S("Slot 129 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4327, NJ_S("Slot 130 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4328, NJ_S("Slot 130 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4328, NJ_S("Slot 130 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4329, NJ_S("Slot 130 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4330, NJ_S("Slot 131 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4331, NJ_S("Slot 131 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4331, NJ_S("Slot 131 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4332, NJ_S("Slot 131 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
     });
 }
@@ -636,43 +636,43 @@ static void allSpecs_14 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
         Spec { 4333, NJ_S("Slot 132 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4334, NJ_S("Slot 132 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4334, NJ_S("Slot 132 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4335, NJ_S("Slot 132 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4336, NJ_S("Slot 133 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4337, NJ_S("Slot 133 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4337, NJ_S("Slot 133 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4338, NJ_S("Slot 133 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4339, NJ_S("Slot 134 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4340, NJ_S("Slot 134 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4340, NJ_S("Slot 134 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4341, NJ_S("Slot 134 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4342, NJ_S("Slot 135 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4343, NJ_S("Slot 135 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4343, NJ_S("Slot 135 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4344, NJ_S("Slot 135 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4345, NJ_S("Slot 136 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4346, NJ_S("Slot 136 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4346, NJ_S("Slot 136 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4347, NJ_S("Slot 136 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4348, NJ_S("Slot 137 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4349, NJ_S("Slot 137 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4349, NJ_S("Slot 137 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4350, NJ_S("Slot 137 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4351, NJ_S("Slot 138 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4352, NJ_S("Slot 138 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4352, NJ_S("Slot 138 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4353, NJ_S("Slot 138 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4354, NJ_S("Slot 139 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4355, NJ_S("Slot 139 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4355, NJ_S("Slot 139 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4356, NJ_S("Slot 139 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4357, NJ_S("Slot 140 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4358, NJ_S("Slot 140 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4358, NJ_S("Slot 140 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4359, NJ_S("Slot 140 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4360, NJ_S("Slot 141 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4361, NJ_S("Slot 141 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4361, NJ_S("Slot 141 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4362, NJ_S("Slot 141 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4363, NJ_S("Slot 142 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4364, NJ_S("Slot 142 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4364, NJ_S("Slot 142 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4365, NJ_S("Slot 142 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4366, NJ_S("Slot 143 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4367, NJ_S("Slot 143 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4367, NJ_S("Slot 143 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4368, NJ_S("Slot 143 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4369, NJ_S("Slot 144 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4370, NJ_S("Slot 144 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4370, NJ_S("Slot 144 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4371, NJ_S("Slot 144 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4372, NJ_S("Slot 145 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
     });
@@ -680,46 +680,46 @@ static void allSpecs_14 (std::vector<Spec>& v)
 static void allSpecs_15 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
-        Spec { 4373, NJ_S("Slot 145 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4373, NJ_S("Slot 145 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4374, NJ_S("Slot 145 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4375, NJ_S("Slot 146 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4376, NJ_S("Slot 146 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4376, NJ_S("Slot 146 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4377, NJ_S("Slot 146 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4378, NJ_S("Slot 147 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4379, NJ_S("Slot 147 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4379, NJ_S("Slot 147 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4380, NJ_S("Slot 147 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4381, NJ_S("Slot 148 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4382, NJ_S("Slot 148 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4382, NJ_S("Slot 148 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4383, NJ_S("Slot 148 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4384, NJ_S("Slot 149 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4385, NJ_S("Slot 149 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4385, NJ_S("Slot 149 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4386, NJ_S("Slot 149 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4387, NJ_S("Slot 150 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4388, NJ_S("Slot 150 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4388, NJ_S("Slot 150 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4389, NJ_S("Slot 150 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4390, NJ_S("Slot 151 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4391, NJ_S("Slot 151 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4391, NJ_S("Slot 151 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4392, NJ_S("Slot 151 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4393, NJ_S("Slot 152 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4394, NJ_S("Slot 152 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4394, NJ_S("Slot 152 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4395, NJ_S("Slot 152 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4396, NJ_S("Slot 153 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4397, NJ_S("Slot 153 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4397, NJ_S("Slot 153 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4398, NJ_S("Slot 153 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4399, NJ_S("Slot 154 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4400, NJ_S("Slot 154 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4400, NJ_S("Slot 154 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4401, NJ_S("Slot 154 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4402, NJ_S("Slot 155 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4403, NJ_S("Slot 155 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4403, NJ_S("Slot 155 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4404, NJ_S("Slot 155 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4405, NJ_S("Slot 156 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4406, NJ_S("Slot 156 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4406, NJ_S("Slot 156 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4407, NJ_S("Slot 156 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4408, NJ_S("Slot 157 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4409, NJ_S("Slot 157 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4409, NJ_S("Slot 157 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4410, NJ_S("Slot 157 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4411, NJ_S("Slot 158 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4412, NJ_S("Slot 158 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4412, NJ_S("Slot 158 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
     });
 }
 static void allSpecs_16 (std::vector<Spec>& v)
@@ -727,43 +727,43 @@ static void allSpecs_16 (std::vector<Spec>& v)
     v.insert (v.end(), {
         Spec { 4413, NJ_S("Slot 158 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4414, NJ_S("Slot 159 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4415, NJ_S("Slot 159 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4415, NJ_S("Slot 159 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4416, NJ_S("Slot 159 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4417, NJ_S("Slot 160 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4418, NJ_S("Slot 160 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4418, NJ_S("Slot 160 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4419, NJ_S("Slot 160 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4420, NJ_S("Slot 161 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4421, NJ_S("Slot 161 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4421, NJ_S("Slot 161 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4422, NJ_S("Slot 161 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4423, NJ_S("Slot 162 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4424, NJ_S("Slot 162 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4424, NJ_S("Slot 162 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4425, NJ_S("Slot 162 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4426, NJ_S("Slot 163 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4427, NJ_S("Slot 163 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4427, NJ_S("Slot 163 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4428, NJ_S("Slot 163 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4429, NJ_S("Slot 164 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4430, NJ_S("Slot 164 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4430, NJ_S("Slot 164 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4431, NJ_S("Slot 164 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4432, NJ_S("Slot 165 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4433, NJ_S("Slot 165 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4433, NJ_S("Slot 165 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4434, NJ_S("Slot 165 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4435, NJ_S("Slot 166 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4436, NJ_S("Slot 166 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4436, NJ_S("Slot 166 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4437, NJ_S("Slot 166 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4438, NJ_S("Slot 167 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4439, NJ_S("Slot 167 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4439, NJ_S("Slot 167 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4440, NJ_S("Slot 167 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4441, NJ_S("Slot 168 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4442, NJ_S("Slot 168 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4442, NJ_S("Slot 168 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4443, NJ_S("Slot 168 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4444, NJ_S("Slot 169 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4445, NJ_S("Slot 169 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4445, NJ_S("Slot 169 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4446, NJ_S("Slot 169 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4447, NJ_S("Slot 170 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4448, NJ_S("Slot 170 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4448, NJ_S("Slot 170 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4449, NJ_S("Slot 170 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4450, NJ_S("Slot 171 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4451, NJ_S("Slot 171 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4451, NJ_S("Slot 171 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4452, NJ_S("Slot 171 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
     });
 }
@@ -771,43 +771,43 @@ static void allSpecs_17 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
         Spec { 4453, NJ_S("Slot 172 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4454, NJ_S("Slot 172 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4454, NJ_S("Slot 172 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4455, NJ_S("Slot 172 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4456, NJ_S("Slot 173 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4457, NJ_S("Slot 173 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4457, NJ_S("Slot 173 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4458, NJ_S("Slot 173 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4459, NJ_S("Slot 174 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4460, NJ_S("Slot 174 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4460, NJ_S("Slot 174 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4461, NJ_S("Slot 174 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4462, NJ_S("Slot 175 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4463, NJ_S("Slot 175 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4463, NJ_S("Slot 175 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4464, NJ_S("Slot 175 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4465, NJ_S("Slot 176 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4466, NJ_S("Slot 176 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4466, NJ_S("Slot 176 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4467, NJ_S("Slot 176 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4468, NJ_S("Slot 177 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4469, NJ_S("Slot 177 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4469, NJ_S("Slot 177 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4470, NJ_S("Slot 177 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4471, NJ_S("Slot 178 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4472, NJ_S("Slot 178 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4472, NJ_S("Slot 178 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4473, NJ_S("Slot 178 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4474, NJ_S("Slot 179 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4475, NJ_S("Slot 179 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4475, NJ_S("Slot 179 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4476, NJ_S("Slot 179 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4477, NJ_S("Slot 180 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4478, NJ_S("Slot 180 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4478, NJ_S("Slot 180 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4479, NJ_S("Slot 180 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4480, NJ_S("Slot 181 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4481, NJ_S("Slot 181 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4481, NJ_S("Slot 181 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4482, NJ_S("Slot 181 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4483, NJ_S("Slot 182 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4484, NJ_S("Slot 182 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4484, NJ_S("Slot 182 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4485, NJ_S("Slot 182 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4486, NJ_S("Slot 183 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4487, NJ_S("Slot 183 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4487, NJ_S("Slot 183 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4488, NJ_S("Slot 183 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4489, NJ_S("Slot 184 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4490, NJ_S("Slot 184 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4490, NJ_S("Slot 184 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4491, NJ_S("Slot 184 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4492, NJ_S("Slot 185 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
     });
@@ -815,46 +815,46 @@ static void allSpecs_17 (std::vector<Spec>& v)
 static void allSpecs_18 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
-        Spec { 4493, NJ_S("Slot 185 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4493, NJ_S("Slot 185 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4494, NJ_S("Slot 185 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4495, NJ_S("Slot 186 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4496, NJ_S("Slot 186 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4496, NJ_S("Slot 186 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4497, NJ_S("Slot 186 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4498, NJ_S("Slot 187 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4499, NJ_S("Slot 187 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4499, NJ_S("Slot 187 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4500, NJ_S("Slot 187 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4501, NJ_S("Slot 188 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4502, NJ_S("Slot 188 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4502, NJ_S("Slot 188 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4503, NJ_S("Slot 188 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4504, NJ_S("Slot 189 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4505, NJ_S("Slot 189 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4505, NJ_S("Slot 189 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4506, NJ_S("Slot 189 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4507, NJ_S("Slot 190 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4508, NJ_S("Slot 190 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4508, NJ_S("Slot 190 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4509, NJ_S("Slot 190 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4510, NJ_S("Slot 191 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4511, NJ_S("Slot 191 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4511, NJ_S("Slot 191 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4512, NJ_S("Slot 191 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4513, NJ_S("Slot 192 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4514, NJ_S("Slot 192 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4514, NJ_S("Slot 192 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4515, NJ_S("Slot 192 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4516, NJ_S("Slot 193 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4517, NJ_S("Slot 193 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4517, NJ_S("Slot 193 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4518, NJ_S("Slot 193 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4519, NJ_S("Slot 194 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4520, NJ_S("Slot 194 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4520, NJ_S("Slot 194 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4521, NJ_S("Slot 194 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4522, NJ_S("Slot 195 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4523, NJ_S("Slot 195 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4523, NJ_S("Slot 195 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4524, NJ_S("Slot 195 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4525, NJ_S("Slot 196 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4526, NJ_S("Slot 196 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4526, NJ_S("Slot 196 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4527, NJ_S("Slot 196 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4528, NJ_S("Slot 197 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4529, NJ_S("Slot 197 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4529, NJ_S("Slot 197 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4530, NJ_S("Slot 197 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4531, NJ_S("Slot 198 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4532, NJ_S("Slot 198 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4532, NJ_S("Slot 198 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
     });
 }
 static void allSpecs_19 (std::vector<Spec>& v)
@@ -862,43 +862,43 @@ static void allSpecs_19 (std::vector<Spec>& v)
     v.insert (v.end(), {
         Spec { 4533, NJ_S("Slot 198 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4534, NJ_S("Slot 199 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4535, NJ_S("Slot 199 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4535, NJ_S("Slot 199 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4536, NJ_S("Slot 199 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4537, NJ_S("Slot 200 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4538, NJ_S("Slot 200 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4538, NJ_S("Slot 200 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4539, NJ_S("Slot 200 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4540, NJ_S("Slot 201 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4541, NJ_S("Slot 201 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4541, NJ_S("Slot 201 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4542, NJ_S("Slot 201 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4543, NJ_S("Slot 202 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4544, NJ_S("Slot 202 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4544, NJ_S("Slot 202 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4545, NJ_S("Slot 202 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4546, NJ_S("Slot 203 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4547, NJ_S("Slot 203 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4547, NJ_S("Slot 203 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4548, NJ_S("Slot 203 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4549, NJ_S("Slot 204 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4550, NJ_S("Slot 204 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4550, NJ_S("Slot 204 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4551, NJ_S("Slot 204 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4552, NJ_S("Slot 205 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4553, NJ_S("Slot 205 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4553, NJ_S("Slot 205 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4554, NJ_S("Slot 205 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4555, NJ_S("Slot 206 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4556, NJ_S("Slot 206 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4556, NJ_S("Slot 206 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4557, NJ_S("Slot 206 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4558, NJ_S("Slot 207 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4559, NJ_S("Slot 207 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4559, NJ_S("Slot 207 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4560, NJ_S("Slot 207 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4561, NJ_S("Slot 208 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4562, NJ_S("Slot 208 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4562, NJ_S("Slot 208 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4563, NJ_S("Slot 208 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4564, NJ_S("Slot 209 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4565, NJ_S("Slot 209 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4565, NJ_S("Slot 209 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4566, NJ_S("Slot 209 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4567, NJ_S("Slot 210 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4568, NJ_S("Slot 210 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4568, NJ_S("Slot 210 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4569, NJ_S("Slot 210 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4570, NJ_S("Slot 211 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4571, NJ_S("Slot 211 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4571, NJ_S("Slot 211 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4572, NJ_S("Slot 211 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
     });
 }
@@ -906,43 +906,43 @@ static void allSpecs_20 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
         Spec { 4573, NJ_S("Slot 212 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4574, NJ_S("Slot 212 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4574, NJ_S("Slot 212 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4575, NJ_S("Slot 212 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4576, NJ_S("Slot 213 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4577, NJ_S("Slot 213 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4577, NJ_S("Slot 213 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4578, NJ_S("Slot 213 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4579, NJ_S("Slot 214 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4580, NJ_S("Slot 214 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4580, NJ_S("Slot 214 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4581, NJ_S("Slot 214 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4582, NJ_S("Slot 215 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4583, NJ_S("Slot 215 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4583, NJ_S("Slot 215 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4584, NJ_S("Slot 215 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4585, NJ_S("Slot 216 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4586, NJ_S("Slot 216 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4586, NJ_S("Slot 216 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4587, NJ_S("Slot 216 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4588, NJ_S("Slot 217 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4589, NJ_S("Slot 217 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4589, NJ_S("Slot 217 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4590, NJ_S("Slot 217 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4591, NJ_S("Slot 218 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4592, NJ_S("Slot 218 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4592, NJ_S("Slot 218 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4593, NJ_S("Slot 218 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4594, NJ_S("Slot 219 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4595, NJ_S("Slot 219 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4595, NJ_S("Slot 219 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4596, NJ_S("Slot 219 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4597, NJ_S("Slot 220 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4598, NJ_S("Slot 220 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4598, NJ_S("Slot 220 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4599, NJ_S("Slot 220 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4600, NJ_S("Slot 221 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4601, NJ_S("Slot 221 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4601, NJ_S("Slot 221 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4602, NJ_S("Slot 221 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4603, NJ_S("Slot 222 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4604, NJ_S("Slot 222 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4604, NJ_S("Slot 222 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4605, NJ_S("Slot 222 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4606, NJ_S("Slot 223 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4607, NJ_S("Slot 223 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4607, NJ_S("Slot 223 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4608, NJ_S("Slot 223 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4609, NJ_S("Slot 224 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4610, NJ_S("Slot 224 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4610, NJ_S("Slot 224 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4611, NJ_S("Slot 224 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4612, NJ_S("Slot 225 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
     });
@@ -950,46 +950,46 @@ static void allSpecs_20 (std::vector<Spec>& v)
 static void allSpecs_21 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
-        Spec { 4613, NJ_S("Slot 225 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4613, NJ_S("Slot 225 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4614, NJ_S("Slot 225 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4615, NJ_S("Slot 226 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4616, NJ_S("Slot 226 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4616, NJ_S("Slot 226 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4617, NJ_S("Slot 226 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4618, NJ_S("Slot 227 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4619, NJ_S("Slot 227 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4619, NJ_S("Slot 227 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4620, NJ_S("Slot 227 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4621, NJ_S("Slot 228 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4622, NJ_S("Slot 228 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4622, NJ_S("Slot 228 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4623, NJ_S("Slot 228 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4624, NJ_S("Slot 229 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4625, NJ_S("Slot 229 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4625, NJ_S("Slot 229 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4626, NJ_S("Slot 229 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4627, NJ_S("Slot 230 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4628, NJ_S("Slot 230 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4628, NJ_S("Slot 230 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4629, NJ_S("Slot 230 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4630, NJ_S("Slot 231 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4631, NJ_S("Slot 231 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4631, NJ_S("Slot 231 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4632, NJ_S("Slot 231 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4633, NJ_S("Slot 232 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4634, NJ_S("Slot 232 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4634, NJ_S("Slot 232 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4635, NJ_S("Slot 232 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4636, NJ_S("Slot 233 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4637, NJ_S("Slot 233 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4637, NJ_S("Slot 233 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4638, NJ_S("Slot 233 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4639, NJ_S("Slot 234 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4640, NJ_S("Slot 234 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4640, NJ_S("Slot 234 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4641, NJ_S("Slot 234 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4642, NJ_S("Slot 235 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4643, NJ_S("Slot 235 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4643, NJ_S("Slot 235 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4644, NJ_S("Slot 235 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4645, NJ_S("Slot 236 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4646, NJ_S("Slot 236 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4646, NJ_S("Slot 236 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4647, NJ_S("Slot 236 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4648, NJ_S("Slot 237 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4649, NJ_S("Slot 237 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4649, NJ_S("Slot 237 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4650, NJ_S("Slot 237 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4651, NJ_S("Slot 238 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4652, NJ_S("Slot 238 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4652, NJ_S("Slot 238 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
     });
 }
 static void allSpecs_22 (std::vector<Spec>& v)
@@ -997,43 +997,43 @@ static void allSpecs_22 (std::vector<Spec>& v)
     v.insert (v.end(), {
         Spec { 4653, NJ_S("Slot 238 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4654, NJ_S("Slot 239 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4655, NJ_S("Slot 239 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4655, NJ_S("Slot 239 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4656, NJ_S("Slot 239 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4657, NJ_S("Slot 240 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4658, NJ_S("Slot 240 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4658, NJ_S("Slot 240 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4659, NJ_S("Slot 240 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4660, NJ_S("Slot 241 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4661, NJ_S("Slot 241 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4661, NJ_S("Slot 241 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4662, NJ_S("Slot 241 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4663, NJ_S("Slot 242 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4664, NJ_S("Slot 242 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4664, NJ_S("Slot 242 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4665, NJ_S("Slot 242 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4666, NJ_S("Slot 243 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4667, NJ_S("Slot 243 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4667, NJ_S("Slot 243 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4668, NJ_S("Slot 243 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4669, NJ_S("Slot 244 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4670, NJ_S("Slot 244 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4670, NJ_S("Slot 244 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4671, NJ_S("Slot 244 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4672, NJ_S("Slot 245 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4673, NJ_S("Slot 245 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4673, NJ_S("Slot 245 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4674, NJ_S("Slot 245 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4675, NJ_S("Slot 246 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4676, NJ_S("Slot 246 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4676, NJ_S("Slot 246 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4677, NJ_S("Slot 246 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4678, NJ_S("Slot 247 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4679, NJ_S("Slot 247 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4679, NJ_S("Slot 247 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4680, NJ_S("Slot 247 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4681, NJ_S("Slot 248 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4682, NJ_S("Slot 248 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4682, NJ_S("Slot 248 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4683, NJ_S("Slot 248 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4684, NJ_S("Slot 249 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4685, NJ_S("Slot 249 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4685, NJ_S("Slot 249 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4686, NJ_S("Slot 249 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4687, NJ_S("Slot 250 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4688, NJ_S("Slot 250 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4688, NJ_S("Slot 250 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4689, NJ_S("Slot 250 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4690, NJ_S("Slot 251 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4691, NJ_S("Slot 251 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4691, NJ_S("Slot 251 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4692, NJ_S("Slot 251 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
     });
 }
@@ -1041,19 +1041,19 @@ static void allSpecs_23 (std::vector<Spec>& v)
 {
     v.insert (v.end(), {
         Spec { 4693, NJ_S("Slot 252 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4694, NJ_S("Slot 252 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4694, NJ_S("Slot 252 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4695, NJ_S("Slot 252 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4696, NJ_S("Slot 253 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4697, NJ_S("Slot 253 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4697, NJ_S("Slot 253 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4698, NJ_S("Slot 253 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4699, NJ_S("Slot 254 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4700, NJ_S("Slot 254 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4700, NJ_S("Slot 254 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4701, NJ_S("Slot 254 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4702, NJ_S("Slot 255 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4703, NJ_S("Slot 255 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4703, NJ_S("Slot 255 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4704, NJ_S("Slot 255 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 4705, NJ_S("Slot 256 Source"), 0.0, 52.0, 0.0, NJ_S(""), NJ_S("sel"), modSrc(), 10, NJ_S(""), modSrcGroups() },
-        Spec { 4706, NJ_S("Slot 256 Dest"), 0.0, 5667.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
+        Spec { 4706, NJ_S("Slot 256 Dest"), 0.0, 6003.0, 0.0, NJ_S(""), NJ_S("sel"), modDst(), 5, NJ_S(""), modDstGroups() },
         Spec { 4707, NJ_S("Slot 256 Amount"), -4.0, 4.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S(""), {  } },
         Spec { 502, NJ_S("LFO 1 Sync"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Free"), NJ_S("Sync") }, 1, NJ_S("Sync"), {  } },
         Spec { 503, NJ_S("LFO 1 Division"), 0.0, 17.0, 8.0, NJ_S(""), NJ_S("sel"), { NJ_S("8/1"), NJ_S("4/1"), NJ_S("2/1"), NJ_S("1/1"), NJ_S("1/2."), NJ_S("1/2"), NJ_S("1/2T"), NJ_S("1/4."), NJ_S("1/4"), NJ_S("1/4T"), NJ_S("1/8."), NJ_S("1/8"), NJ_S("1/8T"), NJ_S("1/16."), NJ_S("1/16"), NJ_S("1/16T"), NJ_S("1/32"), NJ_S("1/32T") }, 1, NJ_S("Division"), {  } },
@@ -16358,10 +16358,358 @@ static void modDst_56 (juce::StringArray& v)
     v.add (NJ_S("OSC 4 Warp 3 Amount"));
     v.add (NJ_S("OSC 5 Warp 3 Amount"));
     v.add (NJ_S("OSC 6 Warp 3 Amount"));
+    v.add (NJ_S("Main FX 1 Mix"));
+    v.add (NJ_S("Main FX 1 P1"));
+    v.add (NJ_S("Main FX 1 P2"));
+    v.add (NJ_S("Main FX 1 P3"));
+    v.add (NJ_S("Main FX 1 P4"));
+    v.add (NJ_S("Main FX 1 P5"));
+    v.add (NJ_S("Main FX 1 P6"));
+    v.add (NJ_S("Main FX 2 Mix"));
+    v.add (NJ_S("Main FX 2 P1"));
+    v.add (NJ_S("Main FX 2 P2"));
+    v.add (NJ_S("Main FX 2 P3"));
+    v.add (NJ_S("Main FX 2 P4"));
+    v.add (NJ_S("Main FX 2 P5"));
+    v.add (NJ_S("Main FX 2 P6"));
+    v.add (NJ_S("Main FX 3 Mix"));
+    v.add (NJ_S("Main FX 3 P1"));
+    v.add (NJ_S("Main FX 3 P2"));
+    v.add (NJ_S("Main FX 3 P3"));
+    v.add (NJ_S("Main FX 3 P4"));
+    v.add (NJ_S("Main FX 3 P5"));
+    v.add (NJ_S("Main FX 3 P6"));
+    v.add (NJ_S("Main FX 4 Mix"));
+    v.add (NJ_S("Main FX 4 P1"));
+    v.add (NJ_S("Main FX 4 P2"));
+    v.add (NJ_S("Main FX 4 P3"));
+    v.add (NJ_S("Main FX 4 P4"));
+    v.add (NJ_S("Main FX 4 P5"));
+    v.add (NJ_S("Main FX 4 P6"));
+    v.add (NJ_S("Main FX 5 Mix"));
+    v.add (NJ_S("Main FX 5 P1"));
+    v.add (NJ_S("Main FX 5 P2"));
+    v.add (NJ_S("Main FX 5 P3"));
+}
+static void modDst_57 (juce::StringArray& v)
+{
+    v.add (NJ_S("Main FX 5 P4"));
+    v.add (NJ_S("Main FX 5 P5"));
+    v.add (NJ_S("Main FX 5 P6"));
+    v.add (NJ_S("Main FX 6 Mix"));
+    v.add (NJ_S("Main FX 6 P1"));
+    v.add (NJ_S("Main FX 6 P2"));
+    v.add (NJ_S("Main FX 6 P3"));
+    v.add (NJ_S("Main FX 6 P4"));
+    v.add (NJ_S("Main FX 6 P5"));
+    v.add (NJ_S("Main FX 6 P6"));
+    v.add (NJ_S("Main FX 7 Mix"));
+    v.add (NJ_S("Main FX 7 P1"));
+    v.add (NJ_S("Main FX 7 P2"));
+    v.add (NJ_S("Main FX 7 P3"));
+    v.add (NJ_S("Main FX 7 P4"));
+    v.add (NJ_S("Main FX 7 P5"));
+    v.add (NJ_S("Main FX 7 P6"));
+    v.add (NJ_S("Main FX 8 Mix"));
+    v.add (NJ_S("Main FX 8 P1"));
+    v.add (NJ_S("Main FX 8 P2"));
+    v.add (NJ_S("Main FX 8 P3"));
+    v.add (NJ_S("Main FX 8 P4"));
+    v.add (NJ_S("Main FX 8 P5"));
+    v.add (NJ_S("Main FX 8 P6"));
+    v.add (NJ_S("Main FX 9 Mix"));
+    v.add (NJ_S("Main FX 9 P1"));
+    v.add (NJ_S("Main FX 9 P2"));
+    v.add (NJ_S("Main FX 9 P3"));
+    v.add (NJ_S("Main FX 9 P4"));
+    v.add (NJ_S("Main FX 9 P5"));
+    v.add (NJ_S("Main FX 9 P6"));
+    v.add (NJ_S("Main FX 10 Mix"));
+    v.add (NJ_S("Main FX 10 P1"));
+    v.add (NJ_S("Main FX 10 P2"));
+    v.add (NJ_S("Main FX 10 P3"));
+    v.add (NJ_S("Main FX 10 P4"));
+    v.add (NJ_S("Main FX 10 P5"));
+    v.add (NJ_S("Main FX 10 P6"));
+    v.add (NJ_S("Bus 1 FX 1 Mix"));
+    v.add (NJ_S("Bus 1 FX 1 P1"));
+    v.add (NJ_S("Bus 1 FX 1 P2"));
+    v.add (NJ_S("Bus 1 FX 1 P3"));
+    v.add (NJ_S("Bus 1 FX 1 P4"));
+    v.add (NJ_S("Bus 1 FX 1 P5"));
+    v.add (NJ_S("Bus 1 FX 1 P6"));
+    v.add (NJ_S("Bus 1 FX 2 Mix"));
+    v.add (NJ_S("Bus 1 FX 2 P1"));
+    v.add (NJ_S("Bus 1 FX 2 P2"));
+    v.add (NJ_S("Bus 1 FX 2 P3"));
+    v.add (NJ_S("Bus 1 FX 2 P4"));
+    v.add (NJ_S("Bus 1 FX 2 P5"));
+    v.add (NJ_S("Bus 1 FX 2 P6"));
+    v.add (NJ_S("Bus 1 FX 3 Mix"));
+    v.add (NJ_S("Bus 1 FX 3 P1"));
+    v.add (NJ_S("Bus 1 FX 3 P2"));
+    v.add (NJ_S("Bus 1 FX 3 P3"));
+    v.add (NJ_S("Bus 1 FX 3 P4"));
+    v.add (NJ_S("Bus 1 FX 3 P5"));
+    v.add (NJ_S("Bus 1 FX 3 P6"));
+    v.add (NJ_S("Bus 1 FX 4 Mix"));
+    v.add (NJ_S("Bus 1 FX 4 P1"));
+    v.add (NJ_S("Bus 1 FX 4 P2"));
+    v.add (NJ_S("Bus 1 FX 4 P3"));
+    v.add (NJ_S("Bus 1 FX 4 P4"));
+    v.add (NJ_S("Bus 1 FX 4 P5"));
+    v.add (NJ_S("Bus 1 FX 4 P6"));
+    v.add (NJ_S("Bus 1 FX 5 Mix"));
+    v.add (NJ_S("Bus 1 FX 5 P1"));
+    v.add (NJ_S("Bus 1 FX 5 P2"));
+    v.add (NJ_S("Bus 1 FX 5 P3"));
+    v.add (NJ_S("Bus 1 FX 5 P4"));
+    v.add (NJ_S("Bus 1 FX 5 P5"));
+    v.add (NJ_S("Bus 1 FX 5 P6"));
+    v.add (NJ_S("Bus 1 FX 6 Mix"));
+    v.add (NJ_S("Bus 1 FX 6 P1"));
+    v.add (NJ_S("Bus 1 FX 6 P2"));
+    v.add (NJ_S("Bus 1 FX 6 P3"));
+    v.add (NJ_S("Bus 1 FX 6 P4"));
+    v.add (NJ_S("Bus 1 FX 6 P5"));
+    v.add (NJ_S("Bus 1 FX 6 P6"));
+    v.add (NJ_S("Bus 1 FX 7 Mix"));
+    v.add (NJ_S("Bus 1 FX 7 P1"));
+    v.add (NJ_S("Bus 1 FX 7 P2"));
+    v.add (NJ_S("Bus 1 FX 7 P3"));
+    v.add (NJ_S("Bus 1 FX 7 P4"));
+    v.add (NJ_S("Bus 1 FX 7 P5"));
+    v.add (NJ_S("Bus 1 FX 7 P6"));
+    v.add (NJ_S("Bus 1 FX 8 Mix"));
+    v.add (NJ_S("Bus 1 FX 8 P1"));
+    v.add (NJ_S("Bus 1 FX 8 P2"));
+    v.add (NJ_S("Bus 1 FX 8 P3"));
+    v.add (NJ_S("Bus 1 FX 8 P4"));
+    v.add (NJ_S("Bus 1 FX 8 P5"));
+    v.add (NJ_S("Bus 1 FX 8 P6"));
+    v.add (NJ_S("Bus 1 FX 9 Mix"));
+    v.add (NJ_S("Bus 1 FX 9 P1"));
+    v.add (NJ_S("Bus 1 FX 9 P2"));
+    v.add (NJ_S("Bus 1 FX 9 P3"));
+    v.add (NJ_S("Bus 1 FX 9 P4"));
+    v.add (NJ_S("Bus 1 FX 9 P5"));
+}
+static void modDst_58 (juce::StringArray& v)
+{
+    v.add (NJ_S("Bus 1 FX 9 P6"));
+    v.add (NJ_S("Bus 1 FX 10 Mix"));
+    v.add (NJ_S("Bus 1 FX 10 P1"));
+    v.add (NJ_S("Bus 1 FX 10 P2"));
+    v.add (NJ_S("Bus 1 FX 10 P3"));
+    v.add (NJ_S("Bus 1 FX 10 P4"));
+    v.add (NJ_S("Bus 1 FX 10 P5"));
+    v.add (NJ_S("Bus 1 FX 10 P6"));
+    v.add (NJ_S("Bus 2 FX 1 Mix"));
+    v.add (NJ_S("Bus 2 FX 1 P1"));
+    v.add (NJ_S("Bus 2 FX 1 P2"));
+    v.add (NJ_S("Bus 2 FX 1 P3"));
+    v.add (NJ_S("Bus 2 FX 1 P4"));
+    v.add (NJ_S("Bus 2 FX 1 P5"));
+    v.add (NJ_S("Bus 2 FX 1 P6"));
+    v.add (NJ_S("Bus 2 FX 2 Mix"));
+    v.add (NJ_S("Bus 2 FX 2 P1"));
+    v.add (NJ_S("Bus 2 FX 2 P2"));
+    v.add (NJ_S("Bus 2 FX 2 P3"));
+    v.add (NJ_S("Bus 2 FX 2 P4"));
+    v.add (NJ_S("Bus 2 FX 2 P5"));
+    v.add (NJ_S("Bus 2 FX 2 P6"));
+    v.add (NJ_S("Bus 2 FX 3 Mix"));
+    v.add (NJ_S("Bus 2 FX 3 P1"));
+    v.add (NJ_S("Bus 2 FX 3 P2"));
+    v.add (NJ_S("Bus 2 FX 3 P3"));
+    v.add (NJ_S("Bus 2 FX 3 P4"));
+    v.add (NJ_S("Bus 2 FX 3 P5"));
+    v.add (NJ_S("Bus 2 FX 3 P6"));
+    v.add (NJ_S("Bus 2 FX 4 Mix"));
+    v.add (NJ_S("Bus 2 FX 4 P1"));
+    v.add (NJ_S("Bus 2 FX 4 P2"));
+    v.add (NJ_S("Bus 2 FX 4 P3"));
+    v.add (NJ_S("Bus 2 FX 4 P4"));
+    v.add (NJ_S("Bus 2 FX 4 P5"));
+    v.add (NJ_S("Bus 2 FX 4 P6"));
+    v.add (NJ_S("Bus 2 FX 5 Mix"));
+    v.add (NJ_S("Bus 2 FX 5 P1"));
+    v.add (NJ_S("Bus 2 FX 5 P2"));
+    v.add (NJ_S("Bus 2 FX 5 P3"));
+    v.add (NJ_S("Bus 2 FX 5 P4"));
+    v.add (NJ_S("Bus 2 FX 5 P5"));
+    v.add (NJ_S("Bus 2 FX 5 P6"));
+    v.add (NJ_S("Bus 2 FX 6 Mix"));
+    v.add (NJ_S("Bus 2 FX 6 P1"));
+    v.add (NJ_S("Bus 2 FX 6 P2"));
+    v.add (NJ_S("Bus 2 FX 6 P3"));
+    v.add (NJ_S("Bus 2 FX 6 P4"));
+    v.add (NJ_S("Bus 2 FX 6 P5"));
+    v.add (NJ_S("Bus 2 FX 6 P6"));
+    v.add (NJ_S("Bus 2 FX 7 Mix"));
+    v.add (NJ_S("Bus 2 FX 7 P1"));
+    v.add (NJ_S("Bus 2 FX 7 P2"));
+    v.add (NJ_S("Bus 2 FX 7 P3"));
+    v.add (NJ_S("Bus 2 FX 7 P4"));
+    v.add (NJ_S("Bus 2 FX 7 P5"));
+    v.add (NJ_S("Bus 2 FX 7 P6"));
+    v.add (NJ_S("Bus 2 FX 8 Mix"));
+    v.add (NJ_S("Bus 2 FX 8 P1"));
+    v.add (NJ_S("Bus 2 FX 8 P2"));
+    v.add (NJ_S("Bus 2 FX 8 P3"));
+    v.add (NJ_S("Bus 2 FX 8 P4"));
+    v.add (NJ_S("Bus 2 FX 8 P5"));
+    v.add (NJ_S("Bus 2 FX 8 P6"));
+    v.add (NJ_S("Bus 2 FX 9 Mix"));
+    v.add (NJ_S("Bus 2 FX 9 P1"));
+    v.add (NJ_S("Bus 2 FX 9 P2"));
+    v.add (NJ_S("Bus 2 FX 9 P3"));
+    v.add (NJ_S("Bus 2 FX 9 P4"));
+    v.add (NJ_S("Bus 2 FX 9 P5"));
+    v.add (NJ_S("Bus 2 FX 9 P6"));
+    v.add (NJ_S("Bus 2 FX 10 Mix"));
+    v.add (NJ_S("Bus 2 FX 10 P1"));
+    v.add (NJ_S("Bus 2 FX 10 P2"));
+    v.add (NJ_S("Bus 2 FX 10 P3"));
+    v.add (NJ_S("Bus 2 FX 10 P4"));
+    v.add (NJ_S("Bus 2 FX 10 P5"));
+    v.add (NJ_S("Bus 2 FX 10 P6"));
+    v.add (NJ_S("OSC 1 Swarm Order"));
+    v.add (NJ_S("OSC 1 Swarm Repel"));
+    v.add (NJ_S("OSC 1 Swarm Wander"));
+    v.add (NJ_S("OSC 1 Swarm Speed"));
+    v.add (NJ_S("OSC 1 Swarm Spread"));
+    v.add (NJ_S("OSC 1 Swarm Tilt"));
+    v.add (NJ_S("OSC 1 Swarm Stretch"));
+    v.add (NJ_S("OSC 1 Swarm Shimmer"));
+    v.add (NJ_S("OSC 1 Swarm Width"));
+    v.add (NJ_S("OSC 2 Swarm Order"));
+    v.add (NJ_S("OSC 2 Swarm Repel"));
+    v.add (NJ_S("OSC 2 Swarm Wander"));
+    v.add (NJ_S("OSC 2 Swarm Speed"));
+    v.add (NJ_S("OSC 2 Swarm Spread"));
+    v.add (NJ_S("OSC 2 Swarm Tilt"));
+    v.add (NJ_S("OSC 2 Swarm Stretch"));
+    v.add (NJ_S("OSC 2 Swarm Shimmer"));
+    v.add (NJ_S("OSC 2 Swarm Width"));
+    v.add (NJ_S("OSC 3 Swarm Order"));
+    v.add (NJ_S("OSC 3 Swarm Repel"));
+    v.add (NJ_S("OSC 3 Swarm Wander"));
+    v.add (NJ_S("OSC 3 Swarm Speed"));
+}
+static void modDst_59 (juce::StringArray& v)
+{
+    v.add (NJ_S("OSC 3 Swarm Spread"));
+    v.add (NJ_S("OSC 3 Swarm Tilt"));
+    v.add (NJ_S("OSC 3 Swarm Stretch"));
+    v.add (NJ_S("OSC 3 Swarm Shimmer"));
+    v.add (NJ_S("OSC 3 Swarm Width"));
+    v.add (NJ_S("OSC 4 Swarm Order"));
+    v.add (NJ_S("OSC 4 Swarm Repel"));
+    v.add (NJ_S("OSC 4 Swarm Wander"));
+    v.add (NJ_S("OSC 4 Swarm Speed"));
+    v.add (NJ_S("OSC 4 Swarm Spread"));
+    v.add (NJ_S("OSC 4 Swarm Tilt"));
+    v.add (NJ_S("OSC 4 Swarm Stretch"));
+    v.add (NJ_S("OSC 4 Swarm Shimmer"));
+    v.add (NJ_S("OSC 4 Swarm Width"));
+    v.add (NJ_S("OSC 5 Swarm Order"));
+    v.add (NJ_S("OSC 5 Swarm Repel"));
+    v.add (NJ_S("OSC 5 Swarm Wander"));
+    v.add (NJ_S("OSC 5 Swarm Speed"));
+    v.add (NJ_S("OSC 5 Swarm Spread"));
+    v.add (NJ_S("OSC 5 Swarm Tilt"));
+    v.add (NJ_S("OSC 5 Swarm Stretch"));
+    v.add (NJ_S("OSC 5 Swarm Shimmer"));
+    v.add (NJ_S("OSC 5 Swarm Width"));
+    v.add (NJ_S("OSC 6 Swarm Order"));
+    v.add (NJ_S("OSC 6 Swarm Repel"));
+    v.add (NJ_S("OSC 6 Swarm Wander"));
+    v.add (NJ_S("OSC 6 Swarm Speed"));
+    v.add (NJ_S("OSC 6 Swarm Spread"));
+    v.add (NJ_S("OSC 6 Swarm Tilt"));
+    v.add (NJ_S("OSC 6 Swarm Stretch"));
+    v.add (NJ_S("OSC 6 Swarm Shimmer"));
+    v.add (NJ_S("OSC 6 Swarm Width"));
+    v.add (NJ_S("Table EQ Band 1 Frame"));
+    v.add (NJ_S("Table EQ Band 1 Amount"));
+    v.add (NJ_S("Table EQ Band 1 Tune"));
+    v.add (NJ_S("Table EQ Band 2 Frame"));
+    v.add (NJ_S("Table EQ Band 2 Amount"));
+    v.add (NJ_S("Table EQ Band 2 Tune"));
+    v.add (NJ_S("Table EQ Band 3 Frame"));
+    v.add (NJ_S("Table EQ Band 3 Amount"));
+    v.add (NJ_S("Table EQ Band 3 Tune"));
+    v.add (NJ_S("Table EQ Band 4 Frame"));
+    v.add (NJ_S("Table EQ Band 4 Amount"));
+    v.add (NJ_S("Table EQ Band 4 Tune"));
+    v.add (NJ_S("Table EQ Band 5 Frame"));
+    v.add (NJ_S("Table EQ Band 5 Amount"));
+    v.add (NJ_S("Table EQ Band 5 Tune"));
+    v.add (NJ_S("Table EQ Band 6 Frame"));
+    v.add (NJ_S("Table EQ Band 6 Amount"));
+    v.add (NJ_S("Table EQ Band 6 Tune"));
+    v.add (NJ_S("Table EQ Band 7 Frame"));
+    v.add (NJ_S("Table EQ Band 7 Amount"));
+    v.add (NJ_S("Table EQ Band 7 Tune"));
+    v.add (NJ_S("Table EQ Band 8 Frame"));
+    v.add (NJ_S("Table EQ Band 8 Amount"));
+    v.add (NJ_S("Table EQ Band 8 Tune"));
+    v.add (NJ_S("Table EQ Band 9 Frame"));
+    v.add (NJ_S("Table EQ Band 9 Amount"));
+    v.add (NJ_S("Table EQ Band 9 Tune"));
+    v.add (NJ_S("Table EQ Band 10 Frame"));
+    v.add (NJ_S("Table EQ Band 10 Amount"));
+    v.add (NJ_S("Table EQ Band 10 Tune"));
+    v.add (NJ_S("Table EQ Band 11 Frame"));
+    v.add (NJ_S("Table EQ Band 11 Amount"));
+    v.add (NJ_S("Table EQ Band 11 Tune"));
+    v.add (NJ_S("Table EQ Band 12 Frame"));
+    v.add (NJ_S("Table EQ Band 12 Amount"));
+    v.add (NJ_S("Table EQ Band 12 Tune"));
+    v.add (NJ_S("Table EQ Band 13 Frame"));
+    v.add (NJ_S("Table EQ Band 13 Amount"));
+    v.add (NJ_S("Table EQ Band 13 Tune"));
+    v.add (NJ_S("Table EQ Band 14 Frame"));
+    v.add (NJ_S("Table EQ Band 14 Amount"));
+    v.add (NJ_S("Table EQ Band 14 Tune"));
+    v.add (NJ_S("Table EQ Band 15 Frame"));
+    v.add (NJ_S("Table EQ Band 15 Amount"));
+    v.add (NJ_S("Table EQ Band 15 Tune"));
+    v.add (NJ_S("Table EQ Band 16 Frame"));
+    v.add (NJ_S("Table EQ Band 16 Amount"));
+    v.add (NJ_S("Table EQ Band 16 Tune"));
+    v.add (NJ_S("Table EQ Band 17 Frame"));
+    v.add (NJ_S("Table EQ Band 17 Amount"));
+    v.add (NJ_S("Table EQ Band 17 Tune"));
+    v.add (NJ_S("Table EQ Band 18 Frame"));
+    v.add (NJ_S("Table EQ Band 18 Amount"));
+    v.add (NJ_S("Table EQ Band 18 Tune"));
+    v.add (NJ_S("Table EQ Band 19 Frame"));
+    v.add (NJ_S("Table EQ Band 19 Amount"));
+    v.add (NJ_S("Table EQ Band 19 Tune"));
+    v.add (NJ_S("Table EQ Band 20 Frame"));
+    v.add (NJ_S("Table EQ Band 20 Amount"));
+    v.add (NJ_S("Table EQ Band 20 Tune"));
+    v.add (NJ_S("Table EQ Band 21 Frame"));
+    v.add (NJ_S("Table EQ Band 21 Amount"));
+    v.add (NJ_S("Table EQ Band 21 Tune"));
+    v.add (NJ_S("Table EQ Band 22 Frame"));
+    v.add (NJ_S("Table EQ Band 22 Amount"));
+    v.add (NJ_S("Table EQ Band 22 Tune"));
+    v.add (NJ_S("Table EQ Band 23 Frame"));
+    v.add (NJ_S("Table EQ Band 23 Amount"));
+}
+static void modDst_60 (juce::StringArray& v)
+{
+    v.add (NJ_S("Table EQ Band 23 Tune"));
+    v.add (NJ_S("Table EQ Band 24 Frame"));
+    v.add (NJ_S("Table EQ Band 24 Amount"));
+    v.add (NJ_S("Table EQ Band 24 Tune"));
 }
 const juce::StringArray& modDst()
 {
-    static const juce::StringArray v = [] { juce::StringArray r; modDst_0 (r); modDst_1 (r); modDst_2 (r); modDst_3 (r); modDst_4 (r); modDst_5 (r); modDst_6 (r); modDst_7 (r); modDst_8 (r); modDst_9 (r); modDst_10 (r); modDst_11 (r); modDst_12 (r); modDst_13 (r); modDst_14 (r); modDst_15 (r); modDst_16 (r); modDst_17 (r); modDst_18 (r); modDst_19 (r); modDst_20 (r); modDst_21 (r); modDst_22 (r); modDst_23 (r); modDst_24 (r); modDst_25 (r); modDst_26 (r); modDst_27 (r); modDst_28 (r); modDst_29 (r); modDst_30 (r); modDst_31 (r); modDst_32 (r); modDst_33 (r); modDst_34 (r); modDst_35 (r); modDst_36 (r); modDst_37 (r); modDst_38 (r); modDst_39 (r); modDst_40 (r); modDst_41 (r); modDst_42 (r); modDst_43 (r); modDst_44 (r); modDst_45 (r); modDst_46 (r); modDst_47 (r); modDst_48 (r); modDst_49 (r); modDst_50 (r); modDst_51 (r); modDst_52 (r); modDst_53 (r); modDst_54 (r); modDst_55 (r); modDst_56 (r); return r; }();
+    static const juce::StringArray v = [] { juce::StringArray r; modDst_0 (r); modDst_1 (r); modDst_2 (r); modDst_3 (r); modDst_4 (r); modDst_5 (r); modDst_6 (r); modDst_7 (r); modDst_8 (r); modDst_9 (r); modDst_10 (r); modDst_11 (r); modDst_12 (r); modDst_13 (r); modDst_14 (r); modDst_15 (r); modDst_16 (r); modDst_17 (r); modDst_18 (r); modDst_19 (r); modDst_20 (r); modDst_21 (r); modDst_22 (r); modDst_23 (r); modDst_24 (r); modDst_25 (r); modDst_26 (r); modDst_27 (r); modDst_28 (r); modDst_29 (r); modDst_30 (r); modDst_31 (r); modDst_32 (r); modDst_33 (r); modDst_34 (r); modDst_35 (r); modDst_36 (r); modDst_37 (r); modDst_38 (r); modDst_39 (r); modDst_40 (r); modDst_41 (r); modDst_42 (r); modDst_43 (r); modDst_44 (r); modDst_45 (r); modDst_46 (r); modDst_47 (r); modDst_48 (r); modDst_49 (r); modDst_50 (r); modDst_51 (r); modDst_52 (r); modDst_53 (r); modDst_54 (r); modDst_55 (r); modDst_56 (r); modDst_57 (r); modDst_58 (r); modDst_59 (r); modDst_60 (r); return r; }();
     return v;
 }
 static void distTypes_0 (juce::StringArray& v)
@@ -16506,7 +16854,7 @@ const std::vector<std::pair<int, juce::String>>& modSrcGroups()
 }
 const std::vector<std::pair<int, juce::String>>& modDstGroups()
 {
-    static const std::vector<std::pair<int, juce::String>> v = { { 0, NJ_S("") }, { 1, NJ_S("Global") }, { 6, NJ_S("OSC 1") }, { 15, NJ_S("OSC 2") }, { 24, NJ_S("OSC 3") }, { 33, NJ_S("OSC 4") }, { 42, NJ_S("OSC 5") }, { 51, NJ_S("OSC 6") }, { 60, NJ_S("FM matrix (amount)") }, { 96, NJ_S("PM matrix (amount)") }, { 132, NJ_S("PD matrix (amount)") }, { 168, NJ_S("Tables") }, { 180, NJ_S("Frequency") }, { 186, NJ_S("RM matrix (amount)") }, { 222, NJ_S("AM matrix (amount)") }, { 258, NJ_S("OSC 1 Physical / Alpha Juno") }, { 289, NJ_S("OSC 2 Physical / Alpha Juno") }, { 320, NJ_S("OSC 3 Physical / Alpha Juno") }, { 351, NJ_S("OSC 4 Physical / Alpha Juno") }, { 382, NJ_S("OSC 5 Physical / Alpha Juno") }, { 413, NJ_S("OSC 6 Physical / Alpha Juno") }, { 444, NJ_S("OSC 1 Kick") }, { 460, NJ_S("OSC 2 Kick") }, { 476, NJ_S("OSC 3 Kick") }, { 492, NJ_S("OSC 4 Kick") }, { 508, NJ_S("OSC 5 Kick") }, { 524, NJ_S("OSC 6 Kick") }, { 540, NJ_S("OSC 1 Wave Terrain") }, { 556, NJ_S("OSC 2 Wave Terrain") }, { 572, NJ_S("OSC 3 Wave Terrain") }, { 588, NJ_S("OSC 4 Wave Terrain") }, { 604, NJ_S("OSC 5 Wave Terrain") }, { 620, NJ_S("OSC 6 Wave Terrain") }, { 636, NJ_S("OSC 1 Waveguide") }, { 652, NJ_S("OSC 2 Waveguide") }, { 668, NJ_S("OSC 3 Waveguide") }, { 684, NJ_S("OSC 4 Waveguide") }, { 700, NJ_S("OSC 5 Waveguide") }, { 716, NJ_S("OSC 6 Waveguide") }, { 732, NJ_S("OSC 1 JP-8080") }, { 748, NJ_S("OSC 2 JP-8080") }, { 764, NJ_S("OSC 3 JP-8080") }, { 780, NJ_S("OSC 4 JP-8080") }, { 796, NJ_S("OSC 5 JP-8080") }, { 812, NJ_S("OSC 6 JP-8080") }, { 828, NJ_S("OSC 1 Granular") }, { 844, NJ_S("OSC 2 Granular") }, { 860, NJ_S("OSC 3 Granular") }, { 876, NJ_S("OSC 4 Granular") }, { 892, NJ_S("OSC 5 Granular") }, { 908, NJ_S("OSC 6 Granular") }, { 924, NJ_S("OSC 1 Additive") }, { 940, NJ_S("OSC 2 Additive") }, { 956, NJ_S("OSC 3 Additive") }, { 972, NJ_S("OSC 4 Additive") }, { 988, NJ_S("OSC 5 Additive") }, { 1004, NJ_S("OSC 6 Additive") }, { 1020, NJ_S("OSC 1 Modal Drum") }, { 1036, NJ_S("OSC 2 Modal Drum") }, { 1052, NJ_S("OSC 3 Modal Drum") }, { 1068, NJ_S("OSC 4 Modal Drum") }, { 1084, NJ_S("OSC 5 Modal Drum") }, { 1100, NJ_S("OSC 6 Modal Drum") }, { 1116, NJ_S("OSC 1 Spectral") }, { 1132, NJ_S("OSC 2 Spectral") }, { 1148, NJ_S("OSC 3 Spectral") }, { 1164, NJ_S("OSC 4 Spectral") }, { 1180, NJ_S("OSC 5 Spectral") }, { 1196, NJ_S("OSC 6 Spectral") }, { 1212, NJ_S("OSC 1 SoundFont") }, { 1228, NJ_S("OSC 2 SoundFont") }, { 1244, NJ_S("OSC 3 SoundFont") }, { 1260, NJ_S("OSC 4 SoundFont") }, { 1276, NJ_S("OSC 5 SoundFont") }, { 1292, NJ_S("OSC 6 SoundFont") }, { 1308, NJ_S("TZFM matrix (amount)") }, { 1344, NJ_S("XF matrix (amount)") }, { 1380, NJ_S("FD matrix (amount)") }, { 1416, NJ_S("XR matrix (amount)") }, { 1452, NJ_S("CP matrix (amount)") }, { 1488, NJ_S("OSC 1 Bagpipe") }, { 1504, NJ_S("OSC 2 Bagpipe") }, { 1520, NJ_S("OSC 3 Bagpipe") }, { 1536, NJ_S("OSC 4 Bagpipe") }, { 1552, NJ_S("OSC 5 Bagpipe") }, { 1568, NJ_S("OSC 6 Bagpipe") }, { 1584, NJ_S("Param Attack") }, { 1585, NJ_S("Param Decay") }, { 1586, NJ_S("Param Sustain") }, { 1587, NJ_S("Param Release") }, { 1588, NJ_S("Param Velocity") }, { 1589, NJ_S("Param Synth") }, { 1590, NJ_S("Param Master") }, { 1591, NJ_S("Param Pitch") }, { 1592, NJ_S("Param P.EG") }, { 1593, NJ_S("Param Master") }, { 1594, NJ_S("Param Stereo") }, { 1595, NJ_S("Param Tone") }, { 1596, NJ_S("Param Out") }, { 1597, NJ_S("Param DC") }, { 1598, NJ_S("Param LFO 1") }, { 1599, NJ_S("Param LFO 2") }, { 1600, NJ_S("Param LFO 3") }, { 1601, NJ_S("Param LFO 4") }, { 1602, NJ_S("Param LFO 5") }, { 1603, NJ_S("Param LFO 6") }, { 1604, NJ_S("Param LFO 7") }, { 1605, NJ_S("Param LFO 8") }, { 1606, NJ_S("Param LFO 9") }, { 1607, NJ_S("Param LFO 10") }, { 1608, NJ_S("Param Env 1") }, { 1612, NJ_S("Param Env 2") }, { 1616, NJ_S("Param Env 3") }, { 1620, NJ_S("Param Env 4") }, { 1624, NJ_S("Param Env 5") }, { 1628, NJ_S("Param Env 6") }, { 1632, NJ_S("Param Env 7") }, { 1636, NJ_S("Param Env 8") }, { 1640, NJ_S("Param Env 9") }, { 1644, NJ_S("Param Env 10") }, { 1648, NJ_S("Param Sync") }, { 1649, NJ_S("Param OSC 1 Level") }, { 1650, NJ_S("Param OSC 1 Pan") }, { 1651, NJ_S("Param OSC 1 Fine") }, { 1652, NJ_S("Param OSC 1 Start") }, { 1653, NJ_S("Param OSC 1 WT") }, { 1654, NJ_S("Param OSC 1 Unison") }, { 1657, NJ_S("Param OSC 1 Warp") }, { 1659, NJ_S("Param OSC 1 Sample") }, { 1660, NJ_S("Param OSC 1 Terrain") }, { 1663, NJ_S("Param OSC 1 Unison") }, { 1665, NJ_S("Param OSC 1 Filter") }, { 1675, NJ_S("Param OSC 1 Distortion") }, { 1677, NJ_S("Param OSC 1 Wavefilter") }, { 1678, NJ_S("Param OSC 1 Wavedistortion") }, { 1679, NJ_S("Param OSC 1 Frequency") }, { 1680, NJ_S("Param OSC 1 Wavefilter") }, { 1686, NJ_S("Param OSC 1 Resonator") }, { 1692, NJ_S("Param OSC 2 Level") }, { 1693, NJ_S("Param OSC 2 Pan") }, { 1694, NJ_S("Param OSC 2 Fine") }, { 1695, NJ_S("Param OSC 2 Start") }, { 1696, NJ_S("Param OSC 2 WT") }, { 1697, NJ_S("Param OSC 2 Unison") }, { 1700, NJ_S("Param OSC 2 Warp") }, { 1702, NJ_S("Param OSC 2 Sample") }, { 1703, NJ_S("Param OSC 2 Terrain") }, { 1706, NJ_S("Param OSC 2 Unison") }, { 1708, NJ_S("Param OSC 2 Filter") }, { 1718, NJ_S("Param OSC 2 Distortion") }, { 1720, NJ_S("Param OSC 2 Wavefilter") }, { 1721, NJ_S("Param OSC 2 Wavedistortion") }, { 1722, NJ_S("Param OSC 2 Frequency") }, { 1723, NJ_S("Param OSC 2 Wavefilter") }, { 1729, NJ_S("Param OSC 2 Resonator") }, { 1735, NJ_S("Param OSC 3 Level") }, { 1736, NJ_S("Param OSC 3 Pan") }, { 1737, NJ_S("Param OSC 3 Fine") }, { 1738, NJ_S("Param OSC 3 Start") }, { 1739, NJ_S("Param OSC 3 WT") }, { 1740, NJ_S("Param OSC 3 Unison") }, { 1743, NJ_S("Param OSC 3 Warp") }, { 1745, NJ_S("Param OSC 3 Sample") }, { 1746, NJ_S("Param OSC 3 Terrain") }, { 1749, NJ_S("Param OSC 3 Unison") }, { 1751, NJ_S("Param OSC 3 Filter") }, { 1761, NJ_S("Param OSC 3 Distortion") }, { 1763, NJ_S("Param OSC 3 Wavefilter") }, { 1764, NJ_S("Param OSC 3 Wavedistortion") }, { 1765, NJ_S("Param OSC 3 Frequency") }, { 1766, NJ_S("Param OSC 3 Wavefilter") }, { 1772, NJ_S("Param OSC 3 Resonator") }, { 1778, NJ_S("Param OSC 4 Level") }, { 1779, NJ_S("Param OSC 4 Pan") }, { 1780, NJ_S("Param OSC 4 Fine") }, { 1781, NJ_S("Param OSC 4 Start") }, { 1782, NJ_S("Param OSC 4 WT") }, { 1783, NJ_S("Param OSC 4 Unison") }, { 1786, NJ_S("Param OSC 4 Warp") }, { 1788, NJ_S("Param OSC 4 Sample") }, { 1789, NJ_S("Param OSC 4 Terrain") }, { 1792, NJ_S("Param OSC 4 Unison") }, { 1794, NJ_S("Param OSC 4 Filter") }, { 1804, NJ_S("Param OSC 4 Distortion") }, { 1806, NJ_S("Param OSC 4 Wavefilter") }, { 1807, NJ_S("Param OSC 4 Wavedistortion") }, { 1808, NJ_S("Param OSC 4 Frequency") }, { 1809, NJ_S("Param OSC 4 Wavefilter") }, { 1815, NJ_S("Param OSC 4 Resonator") }, { 1821, NJ_S("Param OSC 5 Level") }, { 1822, NJ_S("Param OSC 5 Pan") }, { 1823, NJ_S("Param OSC 5 Fine") }, { 1824, NJ_S("Param OSC 5 Start") }, { 1825, NJ_S("Param OSC 5 WT") }, { 1826, NJ_S("Param OSC 5 Unison") }, { 1829, NJ_S("Param OSC 5 Warp") }, { 1831, NJ_S("Param OSC 5 Sample") }, { 1832, NJ_S("Param OSC 5 Terrain") }, { 1835, NJ_S("Param OSC 5 Unison") }, { 1837, NJ_S("Param OSC 5 Filter") }, { 1847, NJ_S("Param OSC 5 Distortion") }, { 1849, NJ_S("Param OSC 5 Wavefilter") }, { 1850, NJ_S("Param OSC 5 Wavedistortion") }, { 1851, NJ_S("Param OSC 5 Frequency") }, { 1852, NJ_S("Param OSC 5 Wavefilter") }, { 1858, NJ_S("Param OSC 5 Resonator") }, { 1864, NJ_S("Param OSC 6 Level") }, { 1865, NJ_S("Param OSC 6 Pan") }, { 1866, NJ_S("Param OSC 6 Fine") }, { 1867, NJ_S("Param OSC 6 Start") }, { 1868, NJ_S("Param OSC 6 WT") }, { 1869, NJ_S("Param OSC 6 Unison") }, { 1872, NJ_S("Param OSC 6 Warp") }, { 1874, NJ_S("Param OSC 6 Sample") }, { 1875, NJ_S("Param OSC 6 Terrain") }, { 1878, NJ_S("Param OSC 6 Unison") }, { 1880, NJ_S("Param OSC 6 Filter") }, { 1890, NJ_S("Param OSC 6 Distortion") }, { 1892, NJ_S("Param OSC 6 Wavefilter") }, { 1893, NJ_S("Param OSC 6 Wavedistortion") }, { 1894, NJ_S("Param OSC 6 Frequency") }, { 1895, NJ_S("Param OSC 6 Wavefilter") }, { 1901, NJ_S("Param OSC 6 Resonator") }, { 1907, NJ_S("Param Freq 1") }, { 1909, NJ_S("Param Freq 2") }, { 1911, NJ_S("Param Freq 3") }, { 1913, NJ_S("Param Freq 4") }, { 1915, NJ_S("Param Freq 5") }, { 1917, NJ_S("Param Freq 6") }, { 1919, NJ_S("Param Freq 7") }, { 1921, NJ_S("Param Freq 8") }, { 1923, NJ_S("Param Freq 9") }, { 1925, NJ_S("Param Freq 10") }, { 1927, NJ_S("Param OSC 1 Physical") }, { 1940, NJ_S("Param OSC 1 Juno") }, { 1950, NJ_S("Param OSC 2 Physical") }, { 1963, NJ_S("Param OSC 2 Juno") }, { 1973, NJ_S("Param OSC 3 Physical") }, { 1986, NJ_S("Param OSC 3 Juno") }, { 1996, NJ_S("Param OSC 4 Physical") }, { 2009, NJ_S("Param OSC 4 Juno") }, { 2019, NJ_S("Param OSC 5 Physical") }, { 2032, NJ_S("Param OSC 5 Juno") }, { 2042, NJ_S("Param OSC 6 Physical") }, { 2055, NJ_S("Param OSC 6 Juno") }, { 2065, NJ_S("Param OSC 1 Kick") }, { 2079, NJ_S("Param OSC 2 Kick") }, { 2093, NJ_S("Param OSC 3 Kick") }, { 2107, NJ_S("Param OSC 4 Kick") }, { 2121, NJ_S("Param OSC 5 Kick") }, { 2135, NJ_S("Param OSC 6 Kick") }, { 2149, NJ_S("Param OSC 1 Terrain") }, { 2164, NJ_S("Param OSC 2 Terrain") }, { 2179, NJ_S("Param OSC 3 Terrain") }, { 2194, NJ_S("Param OSC 4 Terrain") }, { 2209, NJ_S("Param OSC 5 Terrain") }, { 2224, NJ_S("Param OSC 6 Terrain") }, { 2239, NJ_S("Param OSC 1 Waveguide") }, { 2254, NJ_S("Param OSC 2 Waveguide") }, { 2269, NJ_S("Param OSC 3 Waveguide") }, { 2284, NJ_S("Param OSC 4 Waveguide") }, { 2299, NJ_S("Param OSC 5 Waveguide") }, { 2314, NJ_S("Param OSC 6 Waveguide") }, { 2329, NJ_S("Param OSC 1 JP") }, { 2344, NJ_S("Param OSC 2 JP") }, { 2359, NJ_S("Param OSC 3 JP") }, { 2374, NJ_S("Param OSC 4 JP") }, { 2389, NJ_S("Param OSC 5 JP") }, { 2404, NJ_S("Param OSC 6 JP") }, { 2419, NJ_S("Param OSC 1 Granular") }, { 2431, NJ_S("Param OSC 2 Granular") }, { 2443, NJ_S("Param OSC 3 Granular") }, { 2455, NJ_S("Param OSC 4 Granular") }, { 2467, NJ_S("Param OSC 5 Granular") }, { 2479, NJ_S("Param OSC 6 Granular") }, { 2491, NJ_S("Param OSC 1 Additive") }, { 2504, NJ_S("Param OSC 2 Additive") }, { 2517, NJ_S("Param OSC 3 Additive") }, { 2530, NJ_S("Param OSC 4 Additive") }, { 2543, NJ_S("Param OSC 5 Additive") }, { 2556, NJ_S("Param OSC 6 Additive") }, { 2569, NJ_S("Param OSC 1 Drum") }, { 2585, NJ_S("Param OSC 2 Drum") }, { 2601, NJ_S("Param OSC 3 Drum") }, { 2617, NJ_S("Param OSC 4 Drum") }, { 2633, NJ_S("Param OSC 5 Drum") }, { 2649, NJ_S("Param OSC 6 Drum") }, { 2665, NJ_S("Param OSC 1 Spectral") }, { 2680, NJ_S("Param OSC 2 Spectral") }, { 2695, NJ_S("Param OSC 3 Spectral") }, { 2710, NJ_S("Param OSC 4 Spectral") }, { 2725, NJ_S("Param OSC 5 Spectral") }, { 2740, NJ_S("Param OSC 6 Spectral") }, { 2755, NJ_S("Param OSC 1 SoundFont") }, { 2764, NJ_S("Param OSC 2 SoundFont") }, { 2773, NJ_S("Param OSC 3 SoundFont") }, { 2782, NJ_S("Param OSC 4 SoundFont") }, { 2791, NJ_S("Param OSC 5 SoundFont") }, { 2800, NJ_S("Param OSC 6 SoundFont") }, { 2809, NJ_S("Param Main FX 1") }, { 2810, NJ_S("Param Main FX 2") }, { 2811, NJ_S("Param Main FX 3") }, { 2812, NJ_S("Param Main FX 4") }, { 2813, NJ_S("Param Main FX 5") }, { 2814, NJ_S("Param Main FX 6") }, { 2815, NJ_S("Param Main FX 7") }, { 2816, NJ_S("Param Main FX 8") }, { 2817, NJ_S("Param Main FX 9") }, { 2818, NJ_S("Param Main FX 10") }, { 2819, NJ_S("Param Bus 1") }, { 2829, NJ_S("Param Bus 2") }, { 2839, NJ_S("Param Main FX 1") }, { 2840, NJ_S("Param Main FX 2") }, { 2841, NJ_S("Param Main FX 3") }, { 2842, NJ_S("Param Main FX 4") }, { 2843, NJ_S("Param Main FX 5") }, { 2844, NJ_S("Param Main FX 6") }, { 2845, NJ_S("Param Main FX 7") }, { 2846, NJ_S("Param Main FX 8") }, { 2847, NJ_S("Param Main FX 9") }, { 2848, NJ_S("Param Main FX 10") }, { 2849, NJ_S("Param Bus 1") }, { 2859, NJ_S("Param Bus 2") }, { 2869, NJ_S("Param Main FX 11") }, { 2876, NJ_S("Param Main FX 12") }, { 2883, NJ_S("Param Main FX 13") }, { 2890, NJ_S("Param Main FX 14") }, { 2897, NJ_S("Param Main FX 15") }, { 2904, NJ_S("Param Main FX 16") }, { 2911, NJ_S("Param Bus 1") }, { 2953, NJ_S("Param Bus 2") }, { 2995, NJ_S("Param OSC 1 Bagpipe") }, { 3007, NJ_S("Param OSC 2 Bagpipe") }, { 3019, NJ_S("Param OSC 3 Bagpipe") }, { 3031, NJ_S("Param OSC 4 Bagpipe") }, { 3043, NJ_S("Param OSC 5 Bagpipe") }, { 3055, NJ_S("Param OSC 6 Bagpipe") }, { 3067, NJ_S("Param Seq 1") }, { 3069, NJ_S("Param Seq 2") }, { 3071, NJ_S("Param Seq 3") }, { 3073, NJ_S("Param Seq 4") }, { 3075, NJ_S("Param Seq 5") }, { 3077, NJ_S("Param Seq 6") }, { 3079, NJ_S("Param Seq 7") }, { 3081, NJ_S("Param Seq 8") }, { 3083, NJ_S("Param Seq 9") }, { 3085, NJ_S("Param Seq 10") }, { 3087, NJ_S("Param OSC 1 FX 1") }, { 3096, NJ_S("Param OSC 1 FX 2") }, { 3105, NJ_S("Param OSC 1 FX 3") }, { 3114, NJ_S("Param OSC 1 FX 4") }, { 3123, NJ_S("Param OSC 1 FX 5") }, { 3132, NJ_S("Param OSC 1 FX 6") }, { 3141, NJ_S("Param OSC 1 FX 7") }, { 3150, NJ_S("Param OSC 1 FX 8") }, { 3159, NJ_S("Param OSC 1 FX 9") }, { 3168, NJ_S("Param OSC 1 FX 10") }, { 3177, NJ_S("Param OSC 1 FX 11") }, { 3186, NJ_S("Param OSC 1 FX 12") }, { 3195, NJ_S("Param OSC 1 FX 13") }, { 3204, NJ_S("Param OSC 1 FX 14") }, { 3213, NJ_S("Param OSC 1 FX 15") }, { 3222, NJ_S("Param OSC 1 FX 16") }, { 3231, NJ_S("Param OSC 2 FX 1") }, { 3240, NJ_S("Param OSC 2 FX 2") }, { 3249, NJ_S("Param OSC 2 FX 3") }, { 3258, NJ_S("Param OSC 2 FX 4") }, { 3267, NJ_S("Param OSC 2 FX 5") }, { 3276, NJ_S("Param OSC 2 FX 6") }, { 3285, NJ_S("Param OSC 2 FX 7") }, { 3294, NJ_S("Param OSC 2 FX 8") }, { 3303, NJ_S("Param OSC 2 FX 9") }, { 3312, NJ_S("Param OSC 2 FX 10") }, { 3321, NJ_S("Param OSC 2 FX 11") }, { 3330, NJ_S("Param OSC 2 FX 12") }, { 3339, NJ_S("Param OSC 2 FX 13") }, { 3348, NJ_S("Param OSC 2 FX 14") }, { 3357, NJ_S("Param OSC 2 FX 15") }, { 3366, NJ_S("Param OSC 2 FX 16") }, { 3375, NJ_S("Param OSC 3 FX 1") }, { 3384, NJ_S("Param OSC 3 FX 2") }, { 3393, NJ_S("Param OSC 3 FX 3") }, { 3402, NJ_S("Param OSC 3 FX 4") }, { 3411, NJ_S("Param OSC 3 FX 5") }, { 3420, NJ_S("Param OSC 3 FX 6") }, { 3429, NJ_S("Param OSC 3 FX 7") }, { 3438, NJ_S("Param OSC 3 FX 8") }, { 3447, NJ_S("Param OSC 3 FX 9") }, { 3456, NJ_S("Param OSC 3 FX 10") }, { 3465, NJ_S("Param OSC 3 FX 11") }, { 3474, NJ_S("Param OSC 3 FX 12") }, { 3483, NJ_S("Param OSC 3 FX 13") }, { 3492, NJ_S("Param OSC 3 FX 14") }, { 3501, NJ_S("Param OSC 3 FX 15") }, { 3510, NJ_S("Param OSC 3 FX 16") }, { 3519, NJ_S("Param OSC 4 FX 1") }, { 3528, NJ_S("Param OSC 4 FX 2") }, { 3537, NJ_S("Param OSC 4 FX 3") }, { 3546, NJ_S("Param OSC 4 FX 4") }, { 3555, NJ_S("Param OSC 4 FX 5") }, { 3564, NJ_S("Param OSC 4 FX 6") }, { 3573, NJ_S("Param OSC 4 FX 7") }, { 3582, NJ_S("Param OSC 4 FX 8") }, { 3591, NJ_S("Param OSC 4 FX 9") }, { 3600, NJ_S("Param OSC 4 FX 10") }, { 3609, NJ_S("Param OSC 4 FX 11") }, { 3618, NJ_S("Param OSC 4 FX 12") }, { 3627, NJ_S("Param OSC 4 FX 13") }, { 3636, NJ_S("Param OSC 4 FX 14") }, { 3645, NJ_S("Param OSC 4 FX 15") }, { 3654, NJ_S("Param OSC 4 FX 16") }, { 3663, NJ_S("Param OSC 5 FX 1") }, { 3672, NJ_S("Param OSC 5 FX 2") }, { 3681, NJ_S("Param OSC 5 FX 3") }, { 3690, NJ_S("Param OSC 5 FX 4") }, { 3699, NJ_S("Param OSC 5 FX 5") }, { 3708, NJ_S("Param OSC 5 FX 6") }, { 3717, NJ_S("Param OSC 5 FX 7") }, { 3726, NJ_S("Param OSC 5 FX 8") }, { 3735, NJ_S("Param OSC 5 FX 9") }, { 3744, NJ_S("Param OSC 5 FX 10") }, { 3753, NJ_S("Param OSC 5 FX 11") }, { 3762, NJ_S("Param OSC 5 FX 12") }, { 3771, NJ_S("Param OSC 5 FX 13") }, { 3780, NJ_S("Param OSC 5 FX 14") }, { 3789, NJ_S("Param OSC 5 FX 15") }, { 3798, NJ_S("Param OSC 5 FX 16") }, { 3807, NJ_S("Param OSC 6 FX 1") }, { 3816, NJ_S("Param OSC 6 FX 2") }, { 3825, NJ_S("Param OSC 6 FX 3") }, { 3834, NJ_S("Param OSC 6 FX 4") }, { 3843, NJ_S("Param OSC 6 FX 5") }, { 3852, NJ_S("Param OSC 6 FX 6") }, { 3861, NJ_S("Param OSC 6 FX 7") }, { 3870, NJ_S("Param OSC 6 FX 8") }, { 3879, NJ_S("Param OSC 6 FX 9") }, { 3888, NJ_S("Param OSC 6 FX 10") }, { 3897, NJ_S("Param OSC 6 FX 11") }, { 3906, NJ_S("Param OSC 6 FX 12") }, { 3915, NJ_S("Param OSC 6 FX 13") }, { 3924, NJ_S("Param OSC 6 FX 14") }, { 3933, NJ_S("Param OSC 6 FX 15") }, { 3942, NJ_S("Param OSC 6 FX 16") }, { 3951, NJ_S("Param Patch") }, { 4019, NJ_S("Param Euro") }, { 4259, NJ_S("Param Main FX 1") }, { 4263, NJ_S("Param Main FX 2") }, { 4267, NJ_S("Param Main FX 3") }, { 4271, NJ_S("Param Main FX 4") }, { 4275, NJ_S("Param Main FX 5") }, { 4279, NJ_S("Param Main FX 6") }, { 4283, NJ_S("Param Main FX 7") }, { 4287, NJ_S("Param Main FX 8") }, { 4291, NJ_S("Param Main FX 9") }, { 4295, NJ_S("Param Main FX 10") }, { 4299, NJ_S("Param Bus 1") }, { 4339, NJ_S("Param Bus 2") }, { 4379, NJ_S("Param Main FX 11") }, { 4383, NJ_S("Param Main FX 12") }, { 4387, NJ_S("Param Main FX 13") }, { 4391, NJ_S("Param Main FX 14") }, { 4395, NJ_S("Param Main FX 15") }, { 4399, NJ_S("Param Main FX 16") }, { 4403, NJ_S("Param Bus 1") }, { 4427, NJ_S("Param Bus 2") }, { 4451, NJ_S("Param OSC 1 FX 1") }, { 4455, NJ_S("Param OSC 1 FX 2") }, { 4459, NJ_S("Param OSC 1 FX 3") }, { 4463, NJ_S("Param OSC 1 FX 4") }, { 4467, NJ_S("Param OSC 1 FX 5") }, { 4471, NJ_S("Param OSC 1 FX 6") }, { 4475, NJ_S("Param OSC 1 FX 7") }, { 4479, NJ_S("Param OSC 1 FX 8") }, { 4483, NJ_S("Param OSC 1 FX 9") }, { 4487, NJ_S("Param OSC 1 FX 10") }, { 4491, NJ_S("Param OSC 1 FX 11") }, { 4495, NJ_S("Param OSC 1 FX 12") }, { 4499, NJ_S("Param OSC 1 FX 13") }, { 4503, NJ_S("Param OSC 1 FX 14") }, { 4507, NJ_S("Param OSC 1 FX 15") }, { 4511, NJ_S("Param OSC 1 FX 16") }, { 4515, NJ_S("Param OSC 2 FX 1") }, { 4519, NJ_S("Param OSC 2 FX 2") }, { 4523, NJ_S("Param OSC 2 FX 3") }, { 4527, NJ_S("Param OSC 2 FX 4") }, { 4531, NJ_S("Param OSC 2 FX 5") }, { 4535, NJ_S("Param OSC 2 FX 6") }, { 4539, NJ_S("Param OSC 2 FX 7") }, { 4543, NJ_S("Param OSC 2 FX 8") }, { 4547, NJ_S("Param OSC 2 FX 9") }, { 4551, NJ_S("Param OSC 2 FX 10") }, { 4555, NJ_S("Param OSC 2 FX 11") }, { 4559, NJ_S("Param OSC 2 FX 12") }, { 4563, NJ_S("Param OSC 2 FX 13") }, { 4567, NJ_S("Param OSC 2 FX 14") }, { 4571, NJ_S("Param OSC 2 FX 15") }, { 4575, NJ_S("Param OSC 2 FX 16") }, { 4579, NJ_S("Param OSC 3 FX 1") }, { 4583, NJ_S("Param OSC 3 FX 2") }, { 4587, NJ_S("Param OSC 3 FX 3") }, { 4591, NJ_S("Param OSC 3 FX 4") }, { 4595, NJ_S("Param OSC 3 FX 5") }, { 4599, NJ_S("Param OSC 3 FX 6") }, { 4603, NJ_S("Param OSC 3 FX 7") }, { 4607, NJ_S("Param OSC 3 FX 8") }, { 4611, NJ_S("Param OSC 3 FX 9") }, { 4615, NJ_S("Param OSC 3 FX 10") }, { 4619, NJ_S("Param OSC 3 FX 11") }, { 4623, NJ_S("Param OSC 3 FX 12") }, { 4627, NJ_S("Param OSC 3 FX 13") }, { 4631, NJ_S("Param OSC 3 FX 14") }, { 4635, NJ_S("Param OSC 3 FX 15") }, { 4639, NJ_S("Param OSC 3 FX 16") }, { 4643, NJ_S("Param OSC 4 FX 1") }, { 4647, NJ_S("Param OSC 4 FX 2") }, { 4651, NJ_S("Param OSC 4 FX 3") }, { 4655, NJ_S("Param OSC 4 FX 4") }, { 4659, NJ_S("Param OSC 4 FX 5") }, { 4663, NJ_S("Param OSC 4 FX 6") }, { 4667, NJ_S("Param OSC 4 FX 7") }, { 4671, NJ_S("Param OSC 4 FX 8") }, { 4675, NJ_S("Param OSC 4 FX 9") }, { 4679, NJ_S("Param OSC 4 FX 10") }, { 4683, NJ_S("Param OSC 4 FX 11") }, { 4687, NJ_S("Param OSC 4 FX 12") }, { 4691, NJ_S("Param OSC 4 FX 13") }, { 4695, NJ_S("Param OSC 4 FX 14") }, { 4699, NJ_S("Param OSC 4 FX 15") }, { 4703, NJ_S("Param OSC 4 FX 16") }, { 4707, NJ_S("Param OSC 5 FX 1") }, { 4711, NJ_S("Param OSC 5 FX 2") }, { 4715, NJ_S("Param OSC 5 FX 3") }, { 4719, NJ_S("Param OSC 5 FX 4") }, { 4723, NJ_S("Param OSC 5 FX 5") }, { 4727, NJ_S("Param OSC 5 FX 6") }, { 4731, NJ_S("Param OSC 5 FX 7") }, { 4735, NJ_S("Param OSC 5 FX 8") }, { 4739, NJ_S("Param OSC 5 FX 9") }, { 4743, NJ_S("Param OSC 5 FX 10") }, { 4747, NJ_S("Param OSC 5 FX 11") }, { 4751, NJ_S("Param OSC 5 FX 12") }, { 4755, NJ_S("Param OSC 5 FX 13") }, { 4759, NJ_S("Param OSC 5 FX 14") }, { 4763, NJ_S("Param OSC 5 FX 15") }, { 4767, NJ_S("Param OSC 5 FX 16") }, { 4771, NJ_S("Param OSC 6 FX 1") }, { 4775, NJ_S("Param OSC 6 FX 2") }, { 4779, NJ_S("Param OSC 6 FX 3") }, { 4783, NJ_S("Param OSC 6 FX 4") }, { 4787, NJ_S("Param OSC 6 FX 5") }, { 4791, NJ_S("Param OSC 6 FX 6") }, { 4795, NJ_S("Param OSC 6 FX 7") }, { 4799, NJ_S("Param OSC 6 FX 8") }, { 4803, NJ_S("Param OSC 6 FX 9") }, { 4807, NJ_S("Param OSC 6 FX 10") }, { 4811, NJ_S("Param OSC 6 FX 11") }, { 4815, NJ_S("Param OSC 6 FX 12") }, { 4819, NJ_S("Param OSC 6 FX 13") }, { 4823, NJ_S("Param OSC 6 FX 14") }, { 4827, NJ_S("Param OSC 6 FX 15") }, { 4831, NJ_S("Param OSC 6 FX 16") }, { 4835, NJ_S("Param Out") }, { 4836, NJ_S("Param Main FX 1") }, { 4840, NJ_S("Param Main FX 2") }, { 4844, NJ_S("Param Main FX 3") }, { 4848, NJ_S("Param Main FX 4") }, { 4852, NJ_S("Param Main FX 5") }, { 4856, NJ_S("Param Main FX 6") }, { 4860, NJ_S("Param Main FX 7") }, { 4864, NJ_S("Param Main FX 8") }, { 4868, NJ_S("Param Main FX 9") }, { 4872, NJ_S("Param Main FX 10") }, { 4876, NJ_S("Param Bus 1") }, { 4916, NJ_S("Param Bus 2") }, { 4956, NJ_S("Param Main FX 11") }, { 4960, NJ_S("Param Main FX 12") }, { 4964, NJ_S("Param Main FX 13") }, { 4968, NJ_S("Param Main FX 14") }, { 4972, NJ_S("Param Main FX 15") }, { 4976, NJ_S("Param Main FX 16") }, { 4980, NJ_S("Param Bus 1") }, { 5004, NJ_S("Param Bus 2") }, { 5028, NJ_S("Param OSC 1 FX 1") }, { 5032, NJ_S("Param OSC 1 FX 2") }, { 5036, NJ_S("Param OSC 1 FX 3") }, { 5040, NJ_S("Param OSC 1 FX 4") }, { 5044, NJ_S("Param OSC 1 FX 5") }, { 5048, NJ_S("Param OSC 1 FX 6") }, { 5052, NJ_S("Param OSC 1 FX 7") }, { 5056, NJ_S("Param OSC 1 FX 8") }, { 5060, NJ_S("Param OSC 1 FX 9") }, { 5064, NJ_S("Param OSC 1 FX 10") }, { 5068, NJ_S("Param OSC 1 FX 11") }, { 5072, NJ_S("Param OSC 1 FX 12") }, { 5076, NJ_S("Param OSC 1 FX 13") }, { 5080, NJ_S("Param OSC 1 FX 14") }, { 5084, NJ_S("Param OSC 1 FX 15") }, { 5088, NJ_S("Param OSC 1 FX 16") }, { 5092, NJ_S("Param OSC 2 FX 1") }, { 5096, NJ_S("Param OSC 2 FX 2") }, { 5100, NJ_S("Param OSC 2 FX 3") }, { 5104, NJ_S("Param OSC 2 FX 4") }, { 5108, NJ_S("Param OSC 2 FX 5") }, { 5112, NJ_S("Param OSC 2 FX 6") }, { 5116, NJ_S("Param OSC 2 FX 7") }, { 5120, NJ_S("Param OSC 2 FX 8") }, { 5124, NJ_S("Param OSC 2 FX 9") }, { 5128, NJ_S("Param OSC 2 FX 10") }, { 5132, NJ_S("Param OSC 2 FX 11") }, { 5136, NJ_S("Param OSC 2 FX 12") }, { 5140, NJ_S("Param OSC 2 FX 13") }, { 5144, NJ_S("Param OSC 2 FX 14") }, { 5148, NJ_S("Param OSC 2 FX 15") }, { 5152, NJ_S("Param OSC 2 FX 16") }, { 5156, NJ_S("Param OSC 3 FX 1") }, { 5160, NJ_S("Param OSC 3 FX 2") }, { 5164, NJ_S("Param OSC 3 FX 3") }, { 5168, NJ_S("Param OSC 3 FX 4") }, { 5172, NJ_S("Param OSC 3 FX 5") }, { 5176, NJ_S("Param OSC 3 FX 6") }, { 5180, NJ_S("Param OSC 3 FX 7") }, { 5184, NJ_S("Param OSC 3 FX 8") }, { 5188, NJ_S("Param OSC 3 FX 9") }, { 5192, NJ_S("Param OSC 3 FX 10") }, { 5196, NJ_S("Param OSC 3 FX 11") }, { 5200, NJ_S("Param OSC 3 FX 12") }, { 5204, NJ_S("Param OSC 3 FX 13") }, { 5208, NJ_S("Param OSC 3 FX 14") }, { 5212, NJ_S("Param OSC 3 FX 15") }, { 5216, NJ_S("Param OSC 3 FX 16") }, { 5220, NJ_S("Param OSC 4 FX 1") }, { 5224, NJ_S("Param OSC 4 FX 2") }, { 5228, NJ_S("Param OSC 4 FX 3") }, { 5232, NJ_S("Param OSC 4 FX 4") }, { 5236, NJ_S("Param OSC 4 FX 5") }, { 5240, NJ_S("Param OSC 4 FX 6") }, { 5244, NJ_S("Param OSC 4 FX 7") }, { 5248, NJ_S("Param OSC 4 FX 8") }, { 5252, NJ_S("Param OSC 4 FX 9") }, { 5256, NJ_S("Param OSC 4 FX 10") }, { 5260, NJ_S("Param OSC 4 FX 11") }, { 5264, NJ_S("Param OSC 4 FX 12") }, { 5268, NJ_S("Param OSC 4 FX 13") }, { 5272, NJ_S("Param OSC 4 FX 14") }, { 5276, NJ_S("Param OSC 4 FX 15") }, { 5280, NJ_S("Param OSC 4 FX 16") }, { 5284, NJ_S("Param OSC 5 FX 1") }, { 5288, NJ_S("Param OSC 5 FX 2") }, { 5292, NJ_S("Param OSC 5 FX 3") }, { 5296, NJ_S("Param OSC 5 FX 4") }, { 5300, NJ_S("Param OSC 5 FX 5") }, { 5304, NJ_S("Param OSC 5 FX 6") }, { 5308, NJ_S("Param OSC 5 FX 7") }, { 5312, NJ_S("Param OSC 5 FX 8") }, { 5316, NJ_S("Param OSC 5 FX 9") }, { 5320, NJ_S("Param OSC 5 FX 10") }, { 5324, NJ_S("Param OSC 5 FX 11") }, { 5328, NJ_S("Param OSC 5 FX 12") }, { 5332, NJ_S("Param OSC 5 FX 13") }, { 5336, NJ_S("Param OSC 5 FX 14") }, { 5340, NJ_S("Param OSC 5 FX 15") }, { 5344, NJ_S("Param OSC 5 FX 16") }, { 5348, NJ_S("Param OSC 6 FX 1") }, { 5352, NJ_S("Param OSC 6 FX 2") }, { 5356, NJ_S("Param OSC 6 FX 3") }, { 5360, NJ_S("Param OSC 6 FX 4") }, { 5364, NJ_S("Param OSC 6 FX 5") }, { 5368, NJ_S("Param OSC 6 FX 6") }, { 5372, NJ_S("Param OSC 6 FX 7") }, { 5376, NJ_S("Param OSC 6 FX 8") }, { 5380, NJ_S("Param OSC 6 FX 9") }, { 5384, NJ_S("Param OSC 6 FX 10") }, { 5388, NJ_S("Param OSC 6 FX 11") }, { 5392, NJ_S("Param OSC 6 FX 12") }, { 5396, NJ_S("Param OSC 6 FX 13") }, { 5400, NJ_S("Param OSC 6 FX 14") }, { 5404, NJ_S("Param OSC 6 FX 15") }, { 5408, NJ_S("Param OSC 6 FX 16") }, { 5412, NJ_S("Param OSC 1 Sample") }, { 5419, NJ_S("Param OSC 2 Sample") }, { 5426, NJ_S("Param OSC 3 Sample") }, { 5433, NJ_S("Param OSC 4 Sample") }, { 5440, NJ_S("Param OSC 5 Sample") }, { 5447, NJ_S("Param OSC 6 Sample") }, { 5454, NJ_S("Param OSC 1 Warp") }, { 5455, NJ_S("Param OSC 1 WT") }, { 5456, NJ_S("Param OSC 2 Warp") }, { 5457, NJ_S("Param OSC 2 WT") }, { 5458, NJ_S("Param OSC 3 Warp") }, { 5459, NJ_S("Param OSC 3 WT") }, { 5460, NJ_S("Param OSC 4 Warp") }, { 5461, NJ_S("Param OSC 4 WT") }, { 5462, NJ_S("Param OSC 5 Warp") }, { 5463, NJ_S("Param OSC 5 WT") }, { 5464, NJ_S("Param OSC 6 Warp") }, { 5465, NJ_S("Param OSC 6 WT") }, { 5466, NJ_S("Param LFO 1") }, { 5472, NJ_S("Param LFO 2") }, { 5478, NJ_S("Param LFO 3") }, { 5484, NJ_S("Param LFO 4") }, { 5490, NJ_S("Param LFO 5") }, { 5496, NJ_S("Param LFO 6") }, { 5502, NJ_S("Param LFO 7") }, { 5508, NJ_S("Param LFO 8") }, { 5514, NJ_S("Param LFO 9") }, { 5520, NJ_S("Param LFO 10") }, { 5526, NJ_S("Param Mod") }, { 5606, NJ_S("Param Amp") }, { 5614, NJ_S("Param OSC 1 Filter") }, { 5622, NJ_S("Param OSC 2 Filter") }, { 5630, NJ_S("Param OSC 3 Filter") }, { 5638, NJ_S("Param OSC 4 Filter") }, { 5646, NJ_S("Param OSC 5 Filter") }, { 5654, NJ_S("Param OSC 6 Filter") }, { 5662, NJ_S("Warp 3 (per voice)") } };
+    static const std::vector<std::pair<int, juce::String>> v = { { 0, NJ_S("") }, { 1, NJ_S("Global") }, { 6, NJ_S("OSC 1") }, { 15, NJ_S("OSC 2") }, { 24, NJ_S("OSC 3") }, { 33, NJ_S("OSC 4") }, { 42, NJ_S("OSC 5") }, { 51, NJ_S("OSC 6") }, { 60, NJ_S("FM matrix (amount)") }, { 96, NJ_S("PM matrix (amount)") }, { 132, NJ_S("PD matrix (amount)") }, { 168, NJ_S("Tables") }, { 180, NJ_S("Frequency") }, { 186, NJ_S("RM matrix (amount)") }, { 222, NJ_S("AM matrix (amount)") }, { 258, NJ_S("OSC 1 Physical / Alpha Juno") }, { 289, NJ_S("OSC 2 Physical / Alpha Juno") }, { 320, NJ_S("OSC 3 Physical / Alpha Juno") }, { 351, NJ_S("OSC 4 Physical / Alpha Juno") }, { 382, NJ_S("OSC 5 Physical / Alpha Juno") }, { 413, NJ_S("OSC 6 Physical / Alpha Juno") }, { 444, NJ_S("OSC 1 Kick") }, { 460, NJ_S("OSC 2 Kick") }, { 476, NJ_S("OSC 3 Kick") }, { 492, NJ_S("OSC 4 Kick") }, { 508, NJ_S("OSC 5 Kick") }, { 524, NJ_S("OSC 6 Kick") }, { 540, NJ_S("OSC 1 Wave Terrain") }, { 556, NJ_S("OSC 2 Wave Terrain") }, { 572, NJ_S("OSC 3 Wave Terrain") }, { 588, NJ_S("OSC 4 Wave Terrain") }, { 604, NJ_S("OSC 5 Wave Terrain") }, { 620, NJ_S("OSC 6 Wave Terrain") }, { 636, NJ_S("OSC 1 Waveguide") }, { 652, NJ_S("OSC 2 Waveguide") }, { 668, NJ_S("OSC 3 Waveguide") }, { 684, NJ_S("OSC 4 Waveguide") }, { 700, NJ_S("OSC 5 Waveguide") }, { 716, NJ_S("OSC 6 Waveguide") }, { 732, NJ_S("OSC 1 JP-8080") }, { 748, NJ_S("OSC 2 JP-8080") }, { 764, NJ_S("OSC 3 JP-8080") }, { 780, NJ_S("OSC 4 JP-8080") }, { 796, NJ_S("OSC 5 JP-8080") }, { 812, NJ_S("OSC 6 JP-8080") }, { 828, NJ_S("OSC 1 Granular") }, { 844, NJ_S("OSC 2 Granular") }, { 860, NJ_S("OSC 3 Granular") }, { 876, NJ_S("OSC 4 Granular") }, { 892, NJ_S("OSC 5 Granular") }, { 908, NJ_S("OSC 6 Granular") }, { 924, NJ_S("OSC 1 Additive") }, { 940, NJ_S("OSC 2 Additive") }, { 956, NJ_S("OSC 3 Additive") }, { 972, NJ_S("OSC 4 Additive") }, { 988, NJ_S("OSC 5 Additive") }, { 1004, NJ_S("OSC 6 Additive") }, { 1020, NJ_S("OSC 1 Modal Drum") }, { 1036, NJ_S("OSC 2 Modal Drum") }, { 1052, NJ_S("OSC 3 Modal Drum") }, { 1068, NJ_S("OSC 4 Modal Drum") }, { 1084, NJ_S("OSC 5 Modal Drum") }, { 1100, NJ_S("OSC 6 Modal Drum") }, { 1116, NJ_S("OSC 1 Spectral") }, { 1132, NJ_S("OSC 2 Spectral") }, { 1148, NJ_S("OSC 3 Spectral") }, { 1164, NJ_S("OSC 4 Spectral") }, { 1180, NJ_S("OSC 5 Spectral") }, { 1196, NJ_S("OSC 6 Spectral") }, { 1212, NJ_S("OSC 1 SoundFont") }, { 1228, NJ_S("OSC 2 SoundFont") }, { 1244, NJ_S("OSC 3 SoundFont") }, { 1260, NJ_S("OSC 4 SoundFont") }, { 1276, NJ_S("OSC 5 SoundFont") }, { 1292, NJ_S("OSC 6 SoundFont") }, { 1308, NJ_S("TZFM matrix (amount)") }, { 1344, NJ_S("XF matrix (amount)") }, { 1380, NJ_S("FD matrix (amount)") }, { 1416, NJ_S("XR matrix (amount)") }, { 1452, NJ_S("CP matrix (amount)") }, { 1488, NJ_S("OSC 1 Bagpipe") }, { 1504, NJ_S("OSC 2 Bagpipe") }, { 1520, NJ_S("OSC 3 Bagpipe") }, { 1536, NJ_S("OSC 4 Bagpipe") }, { 1552, NJ_S("OSC 5 Bagpipe") }, { 1568, NJ_S("OSC 6 Bagpipe") }, { 1584, NJ_S("Param Attack") }, { 1585, NJ_S("Param Decay") }, { 1586, NJ_S("Param Sustain") }, { 1587, NJ_S("Param Release") }, { 1588, NJ_S("Param Velocity") }, { 1589, NJ_S("Param Synth") }, { 1590, NJ_S("Param Master") }, { 1591, NJ_S("Param Pitch") }, { 1592, NJ_S("Param P.EG") }, { 1593, NJ_S("Param Master") }, { 1594, NJ_S("Param Stereo") }, { 1595, NJ_S("Param Tone") }, { 1596, NJ_S("Param Out") }, { 1597, NJ_S("Param DC") }, { 1598, NJ_S("Param LFO 1") }, { 1599, NJ_S("Param LFO 2") }, { 1600, NJ_S("Param LFO 3") }, { 1601, NJ_S("Param LFO 4") }, { 1602, NJ_S("Param LFO 5") }, { 1603, NJ_S("Param LFO 6") }, { 1604, NJ_S("Param LFO 7") }, { 1605, NJ_S("Param LFO 8") }, { 1606, NJ_S("Param LFO 9") }, { 1607, NJ_S("Param LFO 10") }, { 1608, NJ_S("Param Env 1") }, { 1612, NJ_S("Param Env 2") }, { 1616, NJ_S("Param Env 3") }, { 1620, NJ_S("Param Env 4") }, { 1624, NJ_S("Param Env 5") }, { 1628, NJ_S("Param Env 6") }, { 1632, NJ_S("Param Env 7") }, { 1636, NJ_S("Param Env 8") }, { 1640, NJ_S("Param Env 9") }, { 1644, NJ_S("Param Env 10") }, { 1648, NJ_S("Param Sync") }, { 1649, NJ_S("Param OSC 1 Level") }, { 1650, NJ_S("Param OSC 1 Pan") }, { 1651, NJ_S("Param OSC 1 Fine") }, { 1652, NJ_S("Param OSC 1 Start") }, { 1653, NJ_S("Param OSC 1 WT") }, { 1654, NJ_S("Param OSC 1 Unison") }, { 1657, NJ_S("Param OSC 1 Warp") }, { 1659, NJ_S("Param OSC 1 Sample") }, { 1660, NJ_S("Param OSC 1 Terrain") }, { 1663, NJ_S("Param OSC 1 Unison") }, { 1665, NJ_S("Param OSC 1 Filter") }, { 1675, NJ_S("Param OSC 1 Distortion") }, { 1677, NJ_S("Param OSC 1 Wavefilter") }, { 1678, NJ_S("Param OSC 1 Wavedistortion") }, { 1679, NJ_S("Param OSC 1 Frequency") }, { 1680, NJ_S("Param OSC 1 Wavefilter") }, { 1686, NJ_S("Param OSC 1 Resonator") }, { 1692, NJ_S("Param OSC 2 Level") }, { 1693, NJ_S("Param OSC 2 Pan") }, { 1694, NJ_S("Param OSC 2 Fine") }, { 1695, NJ_S("Param OSC 2 Start") }, { 1696, NJ_S("Param OSC 2 WT") }, { 1697, NJ_S("Param OSC 2 Unison") }, { 1700, NJ_S("Param OSC 2 Warp") }, { 1702, NJ_S("Param OSC 2 Sample") }, { 1703, NJ_S("Param OSC 2 Terrain") }, { 1706, NJ_S("Param OSC 2 Unison") }, { 1708, NJ_S("Param OSC 2 Filter") }, { 1718, NJ_S("Param OSC 2 Distortion") }, { 1720, NJ_S("Param OSC 2 Wavefilter") }, { 1721, NJ_S("Param OSC 2 Wavedistortion") }, { 1722, NJ_S("Param OSC 2 Frequency") }, { 1723, NJ_S("Param OSC 2 Wavefilter") }, { 1729, NJ_S("Param OSC 2 Resonator") }, { 1735, NJ_S("Param OSC 3 Level") }, { 1736, NJ_S("Param OSC 3 Pan") }, { 1737, NJ_S("Param OSC 3 Fine") }, { 1738, NJ_S("Param OSC 3 Start") }, { 1739, NJ_S("Param OSC 3 WT") }, { 1740, NJ_S("Param OSC 3 Unison") }, { 1743, NJ_S("Param OSC 3 Warp") }, { 1745, NJ_S("Param OSC 3 Sample") }, { 1746, NJ_S("Param OSC 3 Terrain") }, { 1749, NJ_S("Param OSC 3 Unison") }, { 1751, NJ_S("Param OSC 3 Filter") }, { 1761, NJ_S("Param OSC 3 Distortion") }, { 1763, NJ_S("Param OSC 3 Wavefilter") }, { 1764, NJ_S("Param OSC 3 Wavedistortion") }, { 1765, NJ_S("Param OSC 3 Frequency") }, { 1766, NJ_S("Param OSC 3 Wavefilter") }, { 1772, NJ_S("Param OSC 3 Resonator") }, { 1778, NJ_S("Param OSC 4 Level") }, { 1779, NJ_S("Param OSC 4 Pan") }, { 1780, NJ_S("Param OSC 4 Fine") }, { 1781, NJ_S("Param OSC 4 Start") }, { 1782, NJ_S("Param OSC 4 WT") }, { 1783, NJ_S("Param OSC 4 Unison") }, { 1786, NJ_S("Param OSC 4 Warp") }, { 1788, NJ_S("Param OSC 4 Sample") }, { 1789, NJ_S("Param OSC 4 Terrain") }, { 1792, NJ_S("Param OSC 4 Unison") }, { 1794, NJ_S("Param OSC 4 Filter") }, { 1804, NJ_S("Param OSC 4 Distortion") }, { 1806, NJ_S("Param OSC 4 Wavefilter") }, { 1807, NJ_S("Param OSC 4 Wavedistortion") }, { 1808, NJ_S("Param OSC 4 Frequency") }, { 1809, NJ_S("Param OSC 4 Wavefilter") }, { 1815, NJ_S("Param OSC 4 Resonator") }, { 1821, NJ_S("Param OSC 5 Level") }, { 1822, NJ_S("Param OSC 5 Pan") }, { 1823, NJ_S("Param OSC 5 Fine") }, { 1824, NJ_S("Param OSC 5 Start") }, { 1825, NJ_S("Param OSC 5 WT") }, { 1826, NJ_S("Param OSC 5 Unison") }, { 1829, NJ_S("Param OSC 5 Warp") }, { 1831, NJ_S("Param OSC 5 Sample") }, { 1832, NJ_S("Param OSC 5 Terrain") }, { 1835, NJ_S("Param OSC 5 Unison") }, { 1837, NJ_S("Param OSC 5 Filter") }, { 1847, NJ_S("Param OSC 5 Distortion") }, { 1849, NJ_S("Param OSC 5 Wavefilter") }, { 1850, NJ_S("Param OSC 5 Wavedistortion") }, { 1851, NJ_S("Param OSC 5 Frequency") }, { 1852, NJ_S("Param OSC 5 Wavefilter") }, { 1858, NJ_S("Param OSC 5 Resonator") }, { 1864, NJ_S("Param OSC 6 Level") }, { 1865, NJ_S("Param OSC 6 Pan") }, { 1866, NJ_S("Param OSC 6 Fine") }, { 1867, NJ_S("Param OSC 6 Start") }, { 1868, NJ_S("Param OSC 6 WT") }, { 1869, NJ_S("Param OSC 6 Unison") }, { 1872, NJ_S("Param OSC 6 Warp") }, { 1874, NJ_S("Param OSC 6 Sample") }, { 1875, NJ_S("Param OSC 6 Terrain") }, { 1878, NJ_S("Param OSC 6 Unison") }, { 1880, NJ_S("Param OSC 6 Filter") }, { 1890, NJ_S("Param OSC 6 Distortion") }, { 1892, NJ_S("Param OSC 6 Wavefilter") }, { 1893, NJ_S("Param OSC 6 Wavedistortion") }, { 1894, NJ_S("Param OSC 6 Frequency") }, { 1895, NJ_S("Param OSC 6 Wavefilter") }, { 1901, NJ_S("Param OSC 6 Resonator") }, { 1907, NJ_S("Param Freq 1") }, { 1909, NJ_S("Param Freq 2") }, { 1911, NJ_S("Param Freq 3") }, { 1913, NJ_S("Param Freq 4") }, { 1915, NJ_S("Param Freq 5") }, { 1917, NJ_S("Param Freq 6") }, { 1919, NJ_S("Param Freq 7") }, { 1921, NJ_S("Param Freq 8") }, { 1923, NJ_S("Param Freq 9") }, { 1925, NJ_S("Param Freq 10") }, { 1927, NJ_S("Param OSC 1 Physical") }, { 1940, NJ_S("Param OSC 1 Juno") }, { 1950, NJ_S("Param OSC 2 Physical") }, { 1963, NJ_S("Param OSC 2 Juno") }, { 1973, NJ_S("Param OSC 3 Physical") }, { 1986, NJ_S("Param OSC 3 Juno") }, { 1996, NJ_S("Param OSC 4 Physical") }, { 2009, NJ_S("Param OSC 4 Juno") }, { 2019, NJ_S("Param OSC 5 Physical") }, { 2032, NJ_S("Param OSC 5 Juno") }, { 2042, NJ_S("Param OSC 6 Physical") }, { 2055, NJ_S("Param OSC 6 Juno") }, { 2065, NJ_S("Param OSC 1 Kick") }, { 2079, NJ_S("Param OSC 2 Kick") }, { 2093, NJ_S("Param OSC 3 Kick") }, { 2107, NJ_S("Param OSC 4 Kick") }, { 2121, NJ_S("Param OSC 5 Kick") }, { 2135, NJ_S("Param OSC 6 Kick") }, { 2149, NJ_S("Param OSC 1 Terrain") }, { 2164, NJ_S("Param OSC 2 Terrain") }, { 2179, NJ_S("Param OSC 3 Terrain") }, { 2194, NJ_S("Param OSC 4 Terrain") }, { 2209, NJ_S("Param OSC 5 Terrain") }, { 2224, NJ_S("Param OSC 6 Terrain") }, { 2239, NJ_S("Param OSC 1 Waveguide") }, { 2254, NJ_S("Param OSC 2 Waveguide") }, { 2269, NJ_S("Param OSC 3 Waveguide") }, { 2284, NJ_S("Param OSC 4 Waveguide") }, { 2299, NJ_S("Param OSC 5 Waveguide") }, { 2314, NJ_S("Param OSC 6 Waveguide") }, { 2329, NJ_S("Param OSC 1 JP") }, { 2344, NJ_S("Param OSC 2 JP") }, { 2359, NJ_S("Param OSC 3 JP") }, { 2374, NJ_S("Param OSC 4 JP") }, { 2389, NJ_S("Param OSC 5 JP") }, { 2404, NJ_S("Param OSC 6 JP") }, { 2419, NJ_S("Param OSC 1 Granular") }, { 2431, NJ_S("Param OSC 2 Granular") }, { 2443, NJ_S("Param OSC 3 Granular") }, { 2455, NJ_S("Param OSC 4 Granular") }, { 2467, NJ_S("Param OSC 5 Granular") }, { 2479, NJ_S("Param OSC 6 Granular") }, { 2491, NJ_S("Param OSC 1 Additive") }, { 2504, NJ_S("Param OSC 2 Additive") }, { 2517, NJ_S("Param OSC 3 Additive") }, { 2530, NJ_S("Param OSC 4 Additive") }, { 2543, NJ_S("Param OSC 5 Additive") }, { 2556, NJ_S("Param OSC 6 Additive") }, { 2569, NJ_S("Param OSC 1 Drum") }, { 2585, NJ_S("Param OSC 2 Drum") }, { 2601, NJ_S("Param OSC 3 Drum") }, { 2617, NJ_S("Param OSC 4 Drum") }, { 2633, NJ_S("Param OSC 5 Drum") }, { 2649, NJ_S("Param OSC 6 Drum") }, { 2665, NJ_S("Param OSC 1 Spectral") }, { 2680, NJ_S("Param OSC 2 Spectral") }, { 2695, NJ_S("Param OSC 3 Spectral") }, { 2710, NJ_S("Param OSC 4 Spectral") }, { 2725, NJ_S("Param OSC 5 Spectral") }, { 2740, NJ_S("Param OSC 6 Spectral") }, { 2755, NJ_S("Param OSC 1 SoundFont") }, { 2764, NJ_S("Param OSC 2 SoundFont") }, { 2773, NJ_S("Param OSC 3 SoundFont") }, { 2782, NJ_S("Param OSC 4 SoundFont") }, { 2791, NJ_S("Param OSC 5 SoundFont") }, { 2800, NJ_S("Param OSC 6 SoundFont") }, { 2809, NJ_S("Param Main FX 1") }, { 2810, NJ_S("Param Main FX 2") }, { 2811, NJ_S("Param Main FX 3") }, { 2812, NJ_S("Param Main FX 4") }, { 2813, NJ_S("Param Main FX 5") }, { 2814, NJ_S("Param Main FX 6") }, { 2815, NJ_S("Param Main FX 7") }, { 2816, NJ_S("Param Main FX 8") }, { 2817, NJ_S("Param Main FX 9") }, { 2818, NJ_S("Param Main FX 10") }, { 2819, NJ_S("Param Bus 1") }, { 2829, NJ_S("Param Bus 2") }, { 2839, NJ_S("Param Main FX 1") }, { 2840, NJ_S("Param Main FX 2") }, { 2841, NJ_S("Param Main FX 3") }, { 2842, NJ_S("Param Main FX 4") }, { 2843, NJ_S("Param Main FX 5") }, { 2844, NJ_S("Param Main FX 6") }, { 2845, NJ_S("Param Main FX 7") }, { 2846, NJ_S("Param Main FX 8") }, { 2847, NJ_S("Param Main FX 9") }, { 2848, NJ_S("Param Main FX 10") }, { 2849, NJ_S("Param Bus 1") }, { 2859, NJ_S("Param Bus 2") }, { 2869, NJ_S("Param Main FX 11") }, { 2876, NJ_S("Param Main FX 12") }, { 2883, NJ_S("Param Main FX 13") }, { 2890, NJ_S("Param Main FX 14") }, { 2897, NJ_S("Param Main FX 15") }, { 2904, NJ_S("Param Main FX 16") }, { 2911, NJ_S("Param Bus 1") }, { 2953, NJ_S("Param Bus 2") }, { 2995, NJ_S("Param OSC 1 Bagpipe") }, { 3007, NJ_S("Param OSC 2 Bagpipe") }, { 3019, NJ_S("Param OSC 3 Bagpipe") }, { 3031, NJ_S("Param OSC 4 Bagpipe") }, { 3043, NJ_S("Param OSC 5 Bagpipe") }, { 3055, NJ_S("Param OSC 6 Bagpipe") }, { 3067, NJ_S("Param Seq 1") }, { 3069, NJ_S("Param Seq 2") }, { 3071, NJ_S("Param Seq 3") }, { 3073, NJ_S("Param Seq 4") }, { 3075, NJ_S("Param Seq 5") }, { 3077, NJ_S("Param Seq 6") }, { 3079, NJ_S("Param Seq 7") }, { 3081, NJ_S("Param Seq 8") }, { 3083, NJ_S("Param Seq 9") }, { 3085, NJ_S("Param Seq 10") }, { 3087, NJ_S("Param OSC 1 FX 1") }, { 3096, NJ_S("Param OSC 1 FX 2") }, { 3105, NJ_S("Param OSC 1 FX 3") }, { 3114, NJ_S("Param OSC 1 FX 4") }, { 3123, NJ_S("Param OSC 1 FX 5") }, { 3132, NJ_S("Param OSC 1 FX 6") }, { 3141, NJ_S("Param OSC 1 FX 7") }, { 3150, NJ_S("Param OSC 1 FX 8") }, { 3159, NJ_S("Param OSC 1 FX 9") }, { 3168, NJ_S("Param OSC 1 FX 10") }, { 3177, NJ_S("Param OSC 1 FX 11") }, { 3186, NJ_S("Param OSC 1 FX 12") }, { 3195, NJ_S("Param OSC 1 FX 13") }, { 3204, NJ_S("Param OSC 1 FX 14") }, { 3213, NJ_S("Param OSC 1 FX 15") }, { 3222, NJ_S("Param OSC 1 FX 16") }, { 3231, NJ_S("Param OSC 2 FX 1") }, { 3240, NJ_S("Param OSC 2 FX 2") }, { 3249, NJ_S("Param OSC 2 FX 3") }, { 3258, NJ_S("Param OSC 2 FX 4") }, { 3267, NJ_S("Param OSC 2 FX 5") }, { 3276, NJ_S("Param OSC 2 FX 6") }, { 3285, NJ_S("Param OSC 2 FX 7") }, { 3294, NJ_S("Param OSC 2 FX 8") }, { 3303, NJ_S("Param OSC 2 FX 9") }, { 3312, NJ_S("Param OSC 2 FX 10") }, { 3321, NJ_S("Param OSC 2 FX 11") }, { 3330, NJ_S("Param OSC 2 FX 12") }, { 3339, NJ_S("Param OSC 2 FX 13") }, { 3348, NJ_S("Param OSC 2 FX 14") }, { 3357, NJ_S("Param OSC 2 FX 15") }, { 3366, NJ_S("Param OSC 2 FX 16") }, { 3375, NJ_S("Param OSC 3 FX 1") }, { 3384, NJ_S("Param OSC 3 FX 2") }, { 3393, NJ_S("Param OSC 3 FX 3") }, { 3402, NJ_S("Param OSC 3 FX 4") }, { 3411, NJ_S("Param OSC 3 FX 5") }, { 3420, NJ_S("Param OSC 3 FX 6") }, { 3429, NJ_S("Param OSC 3 FX 7") }, { 3438, NJ_S("Param OSC 3 FX 8") }, { 3447, NJ_S("Param OSC 3 FX 9") }, { 3456, NJ_S("Param OSC 3 FX 10") }, { 3465, NJ_S("Param OSC 3 FX 11") }, { 3474, NJ_S("Param OSC 3 FX 12") }, { 3483, NJ_S("Param OSC 3 FX 13") }, { 3492, NJ_S("Param OSC 3 FX 14") }, { 3501, NJ_S("Param OSC 3 FX 15") }, { 3510, NJ_S("Param OSC 3 FX 16") }, { 3519, NJ_S("Param OSC 4 FX 1") }, { 3528, NJ_S("Param OSC 4 FX 2") }, { 3537, NJ_S("Param OSC 4 FX 3") }, { 3546, NJ_S("Param OSC 4 FX 4") }, { 3555, NJ_S("Param OSC 4 FX 5") }, { 3564, NJ_S("Param OSC 4 FX 6") }, { 3573, NJ_S("Param OSC 4 FX 7") }, { 3582, NJ_S("Param OSC 4 FX 8") }, { 3591, NJ_S("Param OSC 4 FX 9") }, { 3600, NJ_S("Param OSC 4 FX 10") }, { 3609, NJ_S("Param OSC 4 FX 11") }, { 3618, NJ_S("Param OSC 4 FX 12") }, { 3627, NJ_S("Param OSC 4 FX 13") }, { 3636, NJ_S("Param OSC 4 FX 14") }, { 3645, NJ_S("Param OSC 4 FX 15") }, { 3654, NJ_S("Param OSC 4 FX 16") }, { 3663, NJ_S("Param OSC 5 FX 1") }, { 3672, NJ_S("Param OSC 5 FX 2") }, { 3681, NJ_S("Param OSC 5 FX 3") }, { 3690, NJ_S("Param OSC 5 FX 4") }, { 3699, NJ_S("Param OSC 5 FX 5") }, { 3708, NJ_S("Param OSC 5 FX 6") }, { 3717, NJ_S("Param OSC 5 FX 7") }, { 3726, NJ_S("Param OSC 5 FX 8") }, { 3735, NJ_S("Param OSC 5 FX 9") }, { 3744, NJ_S("Param OSC 5 FX 10") }, { 3753, NJ_S("Param OSC 5 FX 11") }, { 3762, NJ_S("Param OSC 5 FX 12") }, { 3771, NJ_S("Param OSC 5 FX 13") }, { 3780, NJ_S("Param OSC 5 FX 14") }, { 3789, NJ_S("Param OSC 5 FX 15") }, { 3798, NJ_S("Param OSC 5 FX 16") }, { 3807, NJ_S("Param OSC 6 FX 1") }, { 3816, NJ_S("Param OSC 6 FX 2") }, { 3825, NJ_S("Param OSC 6 FX 3") }, { 3834, NJ_S("Param OSC 6 FX 4") }, { 3843, NJ_S("Param OSC 6 FX 5") }, { 3852, NJ_S("Param OSC 6 FX 6") }, { 3861, NJ_S("Param OSC 6 FX 7") }, { 3870, NJ_S("Param OSC 6 FX 8") }, { 3879, NJ_S("Param OSC 6 FX 9") }, { 3888, NJ_S("Param OSC 6 FX 10") }, { 3897, NJ_S("Param OSC 6 FX 11") }, { 3906, NJ_S("Param OSC 6 FX 12") }, { 3915, NJ_S("Param OSC 6 FX 13") }, { 3924, NJ_S("Param OSC 6 FX 14") }, { 3933, NJ_S("Param OSC 6 FX 15") }, { 3942, NJ_S("Param OSC 6 FX 16") }, { 3951, NJ_S("Param Patch") }, { 4019, NJ_S("Param Euro") }, { 4259, NJ_S("Param Main FX 1") }, { 4263, NJ_S("Param Main FX 2") }, { 4267, NJ_S("Param Main FX 3") }, { 4271, NJ_S("Param Main FX 4") }, { 4275, NJ_S("Param Main FX 5") }, { 4279, NJ_S("Param Main FX 6") }, { 4283, NJ_S("Param Main FX 7") }, { 4287, NJ_S("Param Main FX 8") }, { 4291, NJ_S("Param Main FX 9") }, { 4295, NJ_S("Param Main FX 10") }, { 4299, NJ_S("Param Bus 1") }, { 4339, NJ_S("Param Bus 2") }, { 4379, NJ_S("Param Main FX 11") }, { 4383, NJ_S("Param Main FX 12") }, { 4387, NJ_S("Param Main FX 13") }, { 4391, NJ_S("Param Main FX 14") }, { 4395, NJ_S("Param Main FX 15") }, { 4399, NJ_S("Param Main FX 16") }, { 4403, NJ_S("Param Bus 1") }, { 4427, NJ_S("Param Bus 2") }, { 4451, NJ_S("Param OSC 1 FX 1") }, { 4455, NJ_S("Param OSC 1 FX 2") }, { 4459, NJ_S("Param OSC 1 FX 3") }, { 4463, NJ_S("Param OSC 1 FX 4") }, { 4467, NJ_S("Param OSC 1 FX 5") }, { 4471, NJ_S("Param OSC 1 FX 6") }, { 4475, NJ_S("Param OSC 1 FX 7") }, { 4479, NJ_S("Param OSC 1 FX 8") }, { 4483, NJ_S("Param OSC 1 FX 9") }, { 4487, NJ_S("Param OSC 1 FX 10") }, { 4491, NJ_S("Param OSC 1 FX 11") }, { 4495, NJ_S("Param OSC 1 FX 12") }, { 4499, NJ_S("Param OSC 1 FX 13") }, { 4503, NJ_S("Param OSC 1 FX 14") }, { 4507, NJ_S("Param OSC 1 FX 15") }, { 4511, NJ_S("Param OSC 1 FX 16") }, { 4515, NJ_S("Param OSC 2 FX 1") }, { 4519, NJ_S("Param OSC 2 FX 2") }, { 4523, NJ_S("Param OSC 2 FX 3") }, { 4527, NJ_S("Param OSC 2 FX 4") }, { 4531, NJ_S("Param OSC 2 FX 5") }, { 4535, NJ_S("Param OSC 2 FX 6") }, { 4539, NJ_S("Param OSC 2 FX 7") }, { 4543, NJ_S("Param OSC 2 FX 8") }, { 4547, NJ_S("Param OSC 2 FX 9") }, { 4551, NJ_S("Param OSC 2 FX 10") }, { 4555, NJ_S("Param OSC 2 FX 11") }, { 4559, NJ_S("Param OSC 2 FX 12") }, { 4563, NJ_S("Param OSC 2 FX 13") }, { 4567, NJ_S("Param OSC 2 FX 14") }, { 4571, NJ_S("Param OSC 2 FX 15") }, { 4575, NJ_S("Param OSC 2 FX 16") }, { 4579, NJ_S("Param OSC 3 FX 1") }, { 4583, NJ_S("Param OSC 3 FX 2") }, { 4587, NJ_S("Param OSC 3 FX 3") }, { 4591, NJ_S("Param OSC 3 FX 4") }, { 4595, NJ_S("Param OSC 3 FX 5") }, { 4599, NJ_S("Param OSC 3 FX 6") }, { 4603, NJ_S("Param OSC 3 FX 7") }, { 4607, NJ_S("Param OSC 3 FX 8") }, { 4611, NJ_S("Param OSC 3 FX 9") }, { 4615, NJ_S("Param OSC 3 FX 10") }, { 4619, NJ_S("Param OSC 3 FX 11") }, { 4623, NJ_S("Param OSC 3 FX 12") }, { 4627, NJ_S("Param OSC 3 FX 13") }, { 4631, NJ_S("Param OSC 3 FX 14") }, { 4635, NJ_S("Param OSC 3 FX 15") }, { 4639, NJ_S("Param OSC 3 FX 16") }, { 4643, NJ_S("Param OSC 4 FX 1") }, { 4647, NJ_S("Param OSC 4 FX 2") }, { 4651, NJ_S("Param OSC 4 FX 3") }, { 4655, NJ_S("Param OSC 4 FX 4") }, { 4659, NJ_S("Param OSC 4 FX 5") }, { 4663, NJ_S("Param OSC 4 FX 6") }, { 4667, NJ_S("Param OSC 4 FX 7") }, { 4671, NJ_S("Param OSC 4 FX 8") }, { 4675, NJ_S("Param OSC 4 FX 9") }, { 4679, NJ_S("Param OSC 4 FX 10") }, { 4683, NJ_S("Param OSC 4 FX 11") }, { 4687, NJ_S("Param OSC 4 FX 12") }, { 4691, NJ_S("Param OSC 4 FX 13") }, { 4695, NJ_S("Param OSC 4 FX 14") }, { 4699, NJ_S("Param OSC 4 FX 15") }, { 4703, NJ_S("Param OSC 4 FX 16") }, { 4707, NJ_S("Param OSC 5 FX 1") }, { 4711, NJ_S("Param OSC 5 FX 2") }, { 4715, NJ_S("Param OSC 5 FX 3") }, { 4719, NJ_S("Param OSC 5 FX 4") }, { 4723, NJ_S("Param OSC 5 FX 5") }, { 4727, NJ_S("Param OSC 5 FX 6") }, { 4731, NJ_S("Param OSC 5 FX 7") }, { 4735, NJ_S("Param OSC 5 FX 8") }, { 4739, NJ_S("Param OSC 5 FX 9") }, { 4743, NJ_S("Param OSC 5 FX 10") }, { 4747, NJ_S("Param OSC 5 FX 11") }, { 4751, NJ_S("Param OSC 5 FX 12") }, { 4755, NJ_S("Param OSC 5 FX 13") }, { 4759, NJ_S("Param OSC 5 FX 14") }, { 4763, NJ_S("Param OSC 5 FX 15") }, { 4767, NJ_S("Param OSC 5 FX 16") }, { 4771, NJ_S("Param OSC 6 FX 1") }, { 4775, NJ_S("Param OSC 6 FX 2") }, { 4779, NJ_S("Param OSC 6 FX 3") }, { 4783, NJ_S("Param OSC 6 FX 4") }, { 4787, NJ_S("Param OSC 6 FX 5") }, { 4791, NJ_S("Param OSC 6 FX 6") }, { 4795, NJ_S("Param OSC 6 FX 7") }, { 4799, NJ_S("Param OSC 6 FX 8") }, { 4803, NJ_S("Param OSC 6 FX 9") }, { 4807, NJ_S("Param OSC 6 FX 10") }, { 4811, NJ_S("Param OSC 6 FX 11") }, { 4815, NJ_S("Param OSC 6 FX 12") }, { 4819, NJ_S("Param OSC 6 FX 13") }, { 4823, NJ_S("Param OSC 6 FX 14") }, { 4827, NJ_S("Param OSC 6 FX 15") }, { 4831, NJ_S("Param OSC 6 FX 16") }, { 4835, NJ_S("Param Out") }, { 4836, NJ_S("Param Main FX 1") }, { 4840, NJ_S("Param Main FX 2") }, { 4844, NJ_S("Param Main FX 3") }, { 4848, NJ_S("Param Main FX 4") }, { 4852, NJ_S("Param Main FX 5") }, { 4856, NJ_S("Param Main FX 6") }, { 4860, NJ_S("Param Main FX 7") }, { 4864, NJ_S("Param Main FX 8") }, { 4868, NJ_S("Param Main FX 9") }, { 4872, NJ_S("Param Main FX 10") }, { 4876, NJ_S("Param Bus 1") }, { 4916, NJ_S("Param Bus 2") }, { 4956, NJ_S("Param Main FX 11") }, { 4960, NJ_S("Param Main FX 12") }, { 4964, NJ_S("Param Main FX 13") }, { 4968, NJ_S("Param Main FX 14") }, { 4972, NJ_S("Param Main FX 15") }, { 4976, NJ_S("Param Main FX 16") }, { 4980, NJ_S("Param Bus 1") }, { 5004, NJ_S("Param Bus 2") }, { 5028, NJ_S("Param OSC 1 FX 1") }, { 5032, NJ_S("Param OSC 1 FX 2") }, { 5036, NJ_S("Param OSC 1 FX 3") }, { 5040, NJ_S("Param OSC 1 FX 4") }, { 5044, NJ_S("Param OSC 1 FX 5") }, { 5048, NJ_S("Param OSC 1 FX 6") }, { 5052, NJ_S("Param OSC 1 FX 7") }, { 5056, NJ_S("Param OSC 1 FX 8") }, { 5060, NJ_S("Param OSC 1 FX 9") }, { 5064, NJ_S("Param OSC 1 FX 10") }, { 5068, NJ_S("Param OSC 1 FX 11") }, { 5072, NJ_S("Param OSC 1 FX 12") }, { 5076, NJ_S("Param OSC 1 FX 13") }, { 5080, NJ_S("Param OSC 1 FX 14") }, { 5084, NJ_S("Param OSC 1 FX 15") }, { 5088, NJ_S("Param OSC 1 FX 16") }, { 5092, NJ_S("Param OSC 2 FX 1") }, { 5096, NJ_S("Param OSC 2 FX 2") }, { 5100, NJ_S("Param OSC 2 FX 3") }, { 5104, NJ_S("Param OSC 2 FX 4") }, { 5108, NJ_S("Param OSC 2 FX 5") }, { 5112, NJ_S("Param OSC 2 FX 6") }, { 5116, NJ_S("Param OSC 2 FX 7") }, { 5120, NJ_S("Param OSC 2 FX 8") }, { 5124, NJ_S("Param OSC 2 FX 9") }, { 5128, NJ_S("Param OSC 2 FX 10") }, { 5132, NJ_S("Param OSC 2 FX 11") }, { 5136, NJ_S("Param OSC 2 FX 12") }, { 5140, NJ_S("Param OSC 2 FX 13") }, { 5144, NJ_S("Param OSC 2 FX 14") }, { 5148, NJ_S("Param OSC 2 FX 15") }, { 5152, NJ_S("Param OSC 2 FX 16") }, { 5156, NJ_S("Param OSC 3 FX 1") }, { 5160, NJ_S("Param OSC 3 FX 2") }, { 5164, NJ_S("Param OSC 3 FX 3") }, { 5168, NJ_S("Param OSC 3 FX 4") }, { 5172, NJ_S("Param OSC 3 FX 5") }, { 5176, NJ_S("Param OSC 3 FX 6") }, { 5180, NJ_S("Param OSC 3 FX 7") }, { 5184, NJ_S("Param OSC 3 FX 8") }, { 5188, NJ_S("Param OSC 3 FX 9") }, { 5192, NJ_S("Param OSC 3 FX 10") }, { 5196, NJ_S("Param OSC 3 FX 11") }, { 5200, NJ_S("Param OSC 3 FX 12") }, { 5204, NJ_S("Param OSC 3 FX 13") }, { 5208, NJ_S("Param OSC 3 FX 14") }, { 5212, NJ_S("Param OSC 3 FX 15") }, { 5216, NJ_S("Param OSC 3 FX 16") }, { 5220, NJ_S("Param OSC 4 FX 1") }, { 5224, NJ_S("Param OSC 4 FX 2") }, { 5228, NJ_S("Param OSC 4 FX 3") }, { 5232, NJ_S("Param OSC 4 FX 4") }, { 5236, NJ_S("Param OSC 4 FX 5") }, { 5240, NJ_S("Param OSC 4 FX 6") }, { 5244, NJ_S("Param OSC 4 FX 7") }, { 5248, NJ_S("Param OSC 4 FX 8") }, { 5252, NJ_S("Param OSC 4 FX 9") }, { 5256, NJ_S("Param OSC 4 FX 10") }, { 5260, NJ_S("Param OSC 4 FX 11") }, { 5264, NJ_S("Param OSC 4 FX 12") }, { 5268, NJ_S("Param OSC 4 FX 13") }, { 5272, NJ_S("Param OSC 4 FX 14") }, { 5276, NJ_S("Param OSC 4 FX 15") }, { 5280, NJ_S("Param OSC 4 FX 16") }, { 5284, NJ_S("Param OSC 5 FX 1") }, { 5288, NJ_S("Param OSC 5 FX 2") }, { 5292, NJ_S("Param OSC 5 FX 3") }, { 5296, NJ_S("Param OSC 5 FX 4") }, { 5300, NJ_S("Param OSC 5 FX 5") }, { 5304, NJ_S("Param OSC 5 FX 6") }, { 5308, NJ_S("Param OSC 5 FX 7") }, { 5312, NJ_S("Param OSC 5 FX 8") }, { 5316, NJ_S("Param OSC 5 FX 9") }, { 5320, NJ_S("Param OSC 5 FX 10") }, { 5324, NJ_S("Param OSC 5 FX 11") }, { 5328, NJ_S("Param OSC 5 FX 12") }, { 5332, NJ_S("Param OSC 5 FX 13") }, { 5336, NJ_S("Param OSC 5 FX 14") }, { 5340, NJ_S("Param OSC 5 FX 15") }, { 5344, NJ_S("Param OSC 5 FX 16") }, { 5348, NJ_S("Param OSC 6 FX 1") }, { 5352, NJ_S("Param OSC 6 FX 2") }, { 5356, NJ_S("Param OSC 6 FX 3") }, { 5360, NJ_S("Param OSC 6 FX 4") }, { 5364, NJ_S("Param OSC 6 FX 5") }, { 5368, NJ_S("Param OSC 6 FX 6") }, { 5372, NJ_S("Param OSC 6 FX 7") }, { 5376, NJ_S("Param OSC 6 FX 8") }, { 5380, NJ_S("Param OSC 6 FX 9") }, { 5384, NJ_S("Param OSC 6 FX 10") }, { 5388, NJ_S("Param OSC 6 FX 11") }, { 5392, NJ_S("Param OSC 6 FX 12") }, { 5396, NJ_S("Param OSC 6 FX 13") }, { 5400, NJ_S("Param OSC 6 FX 14") }, { 5404, NJ_S("Param OSC 6 FX 15") }, { 5408, NJ_S("Param OSC 6 FX 16") }, { 5412, NJ_S("Param OSC 1 Sample") }, { 5419, NJ_S("Param OSC 2 Sample") }, { 5426, NJ_S("Param OSC 3 Sample") }, { 5433, NJ_S("Param OSC 4 Sample") }, { 5440, NJ_S("Param OSC 5 Sample") }, { 5447, NJ_S("Param OSC 6 Sample") }, { 5454, NJ_S("Param OSC 1 Warp") }, { 5455, NJ_S("Param OSC 1 WT") }, { 5456, NJ_S("Param OSC 2 Warp") }, { 5457, NJ_S("Param OSC 2 WT") }, { 5458, NJ_S("Param OSC 3 Warp") }, { 5459, NJ_S("Param OSC 3 WT") }, { 5460, NJ_S("Param OSC 4 Warp") }, { 5461, NJ_S("Param OSC 4 WT") }, { 5462, NJ_S("Param OSC 5 Warp") }, { 5463, NJ_S("Param OSC 5 WT") }, { 5464, NJ_S("Param OSC 6 Warp") }, { 5465, NJ_S("Param OSC 6 WT") }, { 5466, NJ_S("Param LFO 1") }, { 5472, NJ_S("Param LFO 2") }, { 5478, NJ_S("Param LFO 3") }, { 5484, NJ_S("Param LFO 4") }, { 5490, NJ_S("Param LFO 5") }, { 5496, NJ_S("Param LFO 6") }, { 5502, NJ_S("Param LFO 7") }, { 5508, NJ_S("Param LFO 8") }, { 5514, NJ_S("Param LFO 9") }, { 5520, NJ_S("Param LFO 10") }, { 5526, NJ_S("Param Mod") }, { 5606, NJ_S("Param Amp") }, { 5614, NJ_S("Param OSC 1 Filter") }, { 5622, NJ_S("Param OSC 2 Filter") }, { 5630, NJ_S("Param OSC 3 Filter") }, { 5638, NJ_S("Param OSC 4 Filter") }, { 5646, NJ_S("Param OSC 5 Filter") }, { 5654, NJ_S("Param OSC 6 Filter") }, { 5662, NJ_S("Warp 3 (per voice)") }, { 5668, NJ_S("Param Main FX 1") }, { 5675, NJ_S("Param Main FX 2") }, { 5682, NJ_S("Param Main FX 3") }, { 5689, NJ_S("Param Main FX 4") }, { 5696, NJ_S("Param Main FX 5") }, { 5703, NJ_S("Param Main FX 6") }, { 5710, NJ_S("Param Main FX 7") }, { 5717, NJ_S("Param Main FX 8") }, { 5724, NJ_S("Param Main FX 9") }, { 5731, NJ_S("Param Main FX 10") }, { 5738, NJ_S("Param Bus 1 FX 1") }, { 5745, NJ_S("Param Bus 1 FX 2") }, { 5752, NJ_S("Param Bus 1 FX 3") }, { 5759, NJ_S("Param Bus 1 FX 4") }, { 5766, NJ_S("Param Bus 1 FX 5") }, { 5773, NJ_S("Param Bus 1 FX 6") }, { 5780, NJ_S("Param Bus 1 FX 7") }, { 5787, NJ_S("Param Bus 1 FX 8") }, { 5794, NJ_S("Param Bus 1 FX 9") }, { 5801, NJ_S("Param Bus 1 FX 10") }, { 5808, NJ_S("Param Bus 2 FX 1") }, { 5815, NJ_S("Param Bus 2 FX 2") }, { 5822, NJ_S("Param Bus 2 FX 3") }, { 5829, NJ_S("Param Bus 2 FX 4") }, { 5836, NJ_S("Param Bus 2 FX 5") }, { 5843, NJ_S("Param Bus 2 FX 6") }, { 5850, NJ_S("Param Bus 2 FX 7") }, { 5857, NJ_S("Param Bus 2 FX 8") }, { 5864, NJ_S("Param Bus 2 FX 9") }, { 5871, NJ_S("Param Bus 2 FX 10") }, { 5878, NJ_S("Param OSC 1 Swarm") }, { 5887, NJ_S("Param OSC 2 Swarm") }, { 5896, NJ_S("Param OSC 3 Swarm") }, { 5905, NJ_S("Param OSC 4 Swarm") }, { 5914, NJ_S("Param OSC 5 Swarm") }, { 5923, NJ_S("Param OSC 6 Swarm") }, { 5932, NJ_S("Param Table EQ") } };
     return v;
 }
 static void modTarget_0 (std::map<int, std::pair<int, float>>& v)
@@ -16578,6 +16926,226 @@ static void modTarget_0 (std::map<int, std::pair<int, float>>& v)
         { 305, { 1646, 0.5f } },
         { 306, { 1647, 0.5f } },
         { 522, { 1648, 0.5f } },
+        { 543, { 5668, 0.5f } },
+        { 545, { 5669, 0.5f } },
+        { 546, { 5670, 0.5f } },
+        { 547, { 5671, 0.5f } },
+        { 548, { 5672, 0.5f } },
+        { 549, { 5673, 0.5f } },
+        { 550, { 5674, 0.5f } },
+        { 553, { 5675, 0.5f } },
+        { 555, { 5676, 0.5f } },
+        { 556, { 5677, 0.5f } },
+        { 557, { 5678, 0.5f } },
+        { 558, { 5679, 0.5f } },
+        { 559, { 5680, 0.5f } },
+        { 560, { 5681, 0.5f } },
+        { 563, { 5682, 0.5f } },
+        { 565, { 5683, 0.5f } },
+        { 566, { 5684, 0.5f } },
+        { 567, { 5685, 0.5f } },
+        { 568, { 5686, 0.5f } },
+        { 569, { 5687, 0.5f } },
+        { 570, { 5688, 0.5f } },
+        { 573, { 5689, 0.5f } },
+        { 575, { 5690, 0.5f } },
+        { 576, { 5691, 0.5f } },
+        { 577, { 5692, 0.5f } },
+        { 578, { 5693, 0.5f } },
+        { 579, { 5694, 0.5f } },
+        { 580, { 5695, 0.5f } },
+        { 583, { 5696, 0.5f } },
+        { 585, { 5697, 0.5f } },
+        { 586, { 5698, 0.5f } },
+        { 587, { 5699, 0.5f } },
+        { 588, { 5700, 0.5f } },
+        { 589, { 5701, 0.5f } },
+    });
+}
+static void modTarget_1 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
+        { 590, { 5702, 0.5f } },
+        { 593, { 5703, 0.5f } },
+        { 595, { 5704, 0.5f } },
+        { 596, { 5705, 0.5f } },
+        { 597, { 5706, 0.5f } },
+        { 598, { 5707, 0.5f } },
+        { 599, { 5708, 0.5f } },
+        { 600, { 5709, 0.5f } },
+        { 603, { 5710, 0.5f } },
+        { 605, { 5711, 0.5f } },
+        { 606, { 5712, 0.5f } },
+        { 607, { 5713, 0.5f } },
+        { 608, { 5714, 0.5f } },
+        { 609, { 5715, 0.5f } },
+        { 610, { 5716, 0.5f } },
+        { 613, { 5717, 0.5f } },
+        { 615, { 5718, 0.5f } },
+        { 616, { 5719, 0.5f } },
+        { 617, { 5720, 0.5f } },
+        { 618, { 5721, 0.5f } },
+        { 619, { 5722, 0.5f } },
+        { 620, { 5723, 0.5f } },
+        { 623, { 5724, 0.5f } },
+        { 625, { 5725, 0.5f } },
+        { 626, { 5726, 0.5f } },
+        { 627, { 5727, 0.5f } },
+        { 628, { 5728, 0.5f } },
+        { 629, { 5729, 0.5f } },
+        { 630, { 5730, 0.5f } },
+        { 633, { 5731, 0.5f } },
+        { 635, { 5732, 0.5f } },
+        { 636, { 5733, 0.5f } },
+        { 637, { 5734, 0.5f } },
+        { 638, { 5735, 0.5f } },
+        { 639, { 5736, 0.5f } },
+        { 640, { 5737, 0.5f } },
+        { 653, { 5738, 0.5f } },
+        { 655, { 5739, 0.5f } },
+        { 656, { 5740, 0.5f } },
+        { 657, { 5741, 0.5f } },
+        { 658, { 5742, 0.5f } },
+        { 659, { 5743, 0.5f } },
+        { 660, { 5744, 0.5f } },
+        { 663, { 5745, 0.5f } },
+        { 665, { 5746, 0.5f } },
+        { 666, { 5747, 0.5f } },
+        { 667, { 5748, 0.5f } },
+        { 668, { 5749, 0.5f } },
+        { 669, { 5750, 0.5f } },
+        { 670, { 5751, 0.5f } },
+        { 673, { 5752, 0.5f } },
+        { 675, { 5753, 0.5f } },
+        { 676, { 5754, 0.5f } },
+        { 677, { 5755, 0.5f } },
+        { 678, { 5756, 0.5f } },
+        { 679, { 5757, 0.5f } },
+        { 680, { 5758, 0.5f } },
+        { 683, { 5759, 0.5f } },
+        { 685, { 5760, 0.5f } },
+        { 686, { 5761, 0.5f } },
+        { 687, { 5762, 0.5f } },
+        { 688, { 5763, 0.5f } },
+        { 689, { 5764, 0.5f } },
+        { 690, { 5765, 0.5f } },
+        { 693, { 5766, 0.5f } },
+        { 695, { 5767, 0.5f } },
+        { 696, { 5768, 0.5f } },
+        { 697, { 5769, 0.5f } },
+        { 698, { 5770, 0.5f } },
+        { 699, { 5771, 0.5f } },
+        { 700, { 5772, 0.5f } },
+        { 703, { 5773, 0.5f } },
+        { 705, { 5774, 0.5f } },
+        { 706, { 5775, 0.5f } },
+        { 707, { 5776, 0.5f } },
+        { 708, { 5777, 0.5f } },
+        { 709, { 5778, 0.5f } },
+        { 710, { 5779, 0.5f } },
+        { 713, { 5780, 0.5f } },
+        { 715, { 5781, 0.5f } },
+        { 716, { 5782, 0.5f } },
+        { 717, { 5783, 0.5f } },
+        { 718, { 5784, 0.5f } },
+        { 719, { 5785, 0.5f } },
+        { 720, { 5786, 0.5f } },
+        { 723, { 5787, 0.5f } },
+        { 725, { 5788, 0.5f } },
+        { 726, { 5789, 0.5f } },
+        { 727, { 5790, 0.5f } },
+        { 728, { 5791, 0.5f } },
+        { 729, { 5792, 0.5f } },
+        { 730, { 5793, 0.5f } },
+        { 733, { 5794, 0.5f } },
+        { 735, { 5795, 0.5f } },
+        { 736, { 5796, 0.5f } },
+        { 737, { 5797, 0.5f } },
+        { 738, { 5798, 0.5f } },
+        { 739, { 5799, 0.5f } },
+        { 740, { 5800, 0.5f } },
+        { 743, { 5801, 0.5f } },
+    });
+}
+static void modTarget_2 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
+        { 745, { 5802, 0.5f } },
+        { 746, { 5803, 0.5f } },
+        { 747, { 5804, 0.5f } },
+        { 748, { 5805, 0.5f } },
+        { 749, { 5806, 0.5f } },
+        { 750, { 5807, 0.5f } },
+        { 763, { 5808, 0.5f } },
+        { 765, { 5809, 0.5f } },
+        { 766, { 5810, 0.5f } },
+        { 767, { 5811, 0.5f } },
+        { 768, { 5812, 0.5f } },
+        { 769, { 5813, 0.5f } },
+        { 770, { 5814, 0.5f } },
+        { 773, { 5815, 0.5f } },
+        { 775, { 5816, 0.5f } },
+        { 776, { 5817, 0.5f } },
+        { 777, { 5818, 0.5f } },
+        { 778, { 5819, 0.5f } },
+        { 779, { 5820, 0.5f } },
+        { 780, { 5821, 0.5f } },
+        { 783, { 5822, 0.5f } },
+        { 785, { 5823, 0.5f } },
+        { 786, { 5824, 0.5f } },
+        { 787, { 5825, 0.5f } },
+        { 788, { 5826, 0.5f } },
+        { 789, { 5827, 0.5f } },
+        { 790, { 5828, 0.5f } },
+        { 793, { 5829, 0.5f } },
+        { 795, { 5830, 0.5f } },
+        { 796, { 5831, 0.5f } },
+        { 797, { 5832, 0.5f } },
+        { 798, { 5833, 0.5f } },
+        { 799, { 5834, 0.5f } },
+        { 800, { 5835, 0.5f } },
+        { 803, { 5836, 0.5f } },
+        { 805, { 5837, 0.5f } },
+        { 806, { 5838, 0.5f } },
+        { 807, { 5839, 0.5f } },
+        { 808, { 5840, 0.5f } },
+        { 809, { 5841, 0.5f } },
+        { 810, { 5842, 0.5f } },
+        { 813, { 5843, 0.5f } },
+        { 815, { 5844, 0.5f } },
+        { 816, { 5845, 0.5f } },
+        { 817, { 5846, 0.5f } },
+        { 818, { 5847, 0.5f } },
+        { 819, { 5848, 0.5f } },
+        { 820, { 5849, 0.5f } },
+        { 823, { 5850, 0.5f } },
+        { 825, { 5851, 0.5f } },
+        { 826, { 5852, 0.5f } },
+        { 827, { 5853, 0.5f } },
+        { 828, { 5854, 0.5f } },
+        { 829, { 5855, 0.5f } },
+        { 830, { 5856, 0.5f } },
+        { 833, { 5857, 0.5f } },
+        { 835, { 5858, 0.5f } },
+        { 836, { 5859, 0.5f } },
+        { 837, { 5860, 0.5f } },
+        { 838, { 5861, 0.5f } },
+        { 839, { 5862, 0.5f } },
+        { 840, { 5863, 0.5f } },
+        { 843, { 5864, 0.5f } },
+        { 845, { 5865, 0.5f } },
+        { 846, { 5866, 0.5f } },
+        { 847, { 5867, 0.5f } },
+        { 848, { 5868, 0.5f } },
+        { 849, { 5869, 0.5f } },
+        { 850, { 5870, 0.5f } },
+        { 853, { 5871, 0.5f } },
+        { 855, { 5872, 0.5f } },
+        { 856, { 5873, 0.5f } },
+        { 857, { 5874, 0.5f } },
+        { 858, { 5875, 0.5f } },
+        { 859, { 5876, 0.5f } },
+        { 860, { 5877, 0.5f } },
         { 1001, { 7, 1.0f } },
         { 1002, { 8, 0.5f } },
         { 1006, { 6, 0.5f } },
@@ -16602,6 +17170,11 @@ static void modTarget_0 (std::map<int, std::pair<int, float>>& v)
         { 1037, { 1670, 0.5f } },
         { 1038, { 1671, 0.5f } },
         { 1039, { 1672, 0.5f } },
+    });
+}
+static void modTarget_3 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 1040, { 1673, 0.5f } },
         { 1041, { 1674, 0.5f } },
         { 1043, { 14, 0.5f } },
@@ -16612,11 +17185,6 @@ static void modTarget_0 (std::map<int, std::pair<int, float>>& v)
         { 1049, { 1680, 0.5f } },
         { 1050, { 1681, 0.5f } },
         { 1051, { 1682, 0.5f } },
-    });
-}
-static void modTarget_1 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 1052, { 1683, 0.5f } },
         { 1053, { 1684, 0.5f } },
         { 1054, { 1685, 0.5f } },
@@ -16707,6 +17275,11 @@ static void modTarget_1 (std::map<int, std::pair<int, float>>& v)
         { 1181, { 1770, 0.5f } },
         { 1182, { 1771, 0.5f } },
         { 1186, { 1772, 0.5f } },
+    });
+}
+static void modTarget_4 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 1187, { 1773, 0.5f } },
         { 1188, { 1774, 0.5f } },
         { 1189, { 1775, 0.5f } },
@@ -16717,11 +17290,6 @@ static void modTarget_1 (std::map<int, std::pair<int, float>>& v)
         { 1198, { 33, 0.5f } },
         { 1200, { 1781, 0.5f } },
         { 1202, { 36, 0.5f } },
-    });
-}
-static void modTarget_2 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 1206, { 1783, 0.5f } },
         { 1207, { 1784, 0.5f } },
         { 1208, { 1785, 0.5f } },
@@ -16812,6 +17380,11 @@ static void modTarget_2 (std::map<int, std::pair<int, float>>& v)
         { 1335, { 1870, 0.5f } },
         { 1336, { 1871, 0.5f } },
         { 1339, { 55, 0.5f } },
+    });
+}
+static void modTarget_5 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 1341, { 56, 0.5f } },
         { 1342, { 1874, 0.5f } },
         { 1345, { 54, 0.5f } },
@@ -16822,11 +17395,6 @@ static void modTarget_2 (std::map<int, std::pair<int, float>>& v)
         { 1352, { 57, 0.41f } },
         { 1353, { 58, 0.5f } },
         { 1354, { 1882, 0.5f } },
-    });
-}
-static void modTarget_3 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 1355, { 1883, 0.5f } },
         { 1356, { 1884, 0.5f } },
         { 1357, { 1885, 0.5f } },
@@ -16917,6 +17485,11 @@ static void modTarget_3 (std::map<int, std::pair<int, float>>& v)
         { 1467, { 123, 0.125f } },
         { 1468, { 124, 0.125f } },
         { 1469, { 125, 0.125f } },
+    });
+}
+static void modTarget_6 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 1470, { 126, 0.125f } },
         { 1471, { 127, 0.125f } },
         { 1472, { 128, 0.125f } },
@@ -16927,11 +17500,6 @@ static void modTarget_3 (std::map<int, std::pair<int, float>>& v)
         { 1481, { 133, 0.5f } },
         { 1482, { 134, 0.5f } },
         { 1483, { 135, 0.5f } },
-    });
-}
-static void modTarget_4 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 1484, { 136, 0.5f } },
         { 1485, { 137, 0.5f } },
         { 1486, { 138, 0.5f } },
@@ -17022,6 +17590,11 @@ static void modTarget_4 (std::map<int, std::pair<int, float>>& v)
         { 1579, { 241, 0.5f } },
         { 1580, { 242, 0.5f } },
         { 1581, { 243, 0.5f } },
+    });
+}
+static void modTarget_7 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 1582, { 244, 0.5f } },
         { 1583, { 245, 0.5f } },
         { 1584, { 246, 0.5f } },
@@ -17032,11 +17605,6 @@ static void modTarget_4 (std::map<int, std::pair<int, float>>& v)
         { 1589, { 251, 0.5f } },
         { 1590, { 252, 0.5f } },
         { 1591, { 253, 0.5f } },
-    });
-}
-static void modTarget_5 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 1592, { 254, 0.5f } },
         { 1593, { 255, 0.5f } },
         { 1594, { 256, 0.5f } },
@@ -17127,6 +17695,11 @@ static void modTarget_5 (std::map<int, std::pair<int, float>>& v)
         { 1784, { 340, 0.5f } },
         { 1785, { 341, 0.5f } },
         { 1786, { 342, 0.5f } },
+    });
+}
+static void modTarget_8 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 1788, { 344, 0.5f } },
         { 1789, { 345, 0.5f } },
         { 1794, { 350, 0.5f } },
@@ -17137,11 +17710,6 @@ static void modTarget_5 (std::map<int, std::pair<int, float>>& v)
         { 1801, { 356, 0.5f } },
         { 1802, { 357, 0.5f } },
         { 1803, { 358, 0.5f } },
-    });
-}
-static void modTarget_6 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 1805, { 360, 0.5f } },
         { 1806, { 361, 0.5f } },
         { 1807, { 362, 0.5f } },
@@ -17232,6 +17800,11 @@ static void modTarget_6 (std::map<int, std::pair<int, float>>& v)
         { 1929, { 473, 0.5f } },
         { 1930, { 474, 0.5f } },
         { 1931, { 475, 0.5f } },
+    });
+}
+static void modTarget_9 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 1933, { 477, 0.5f } },
         { 1934, { 478, 0.5f } },
         { 1935, { 479, 0.5f } },
@@ -17242,11 +17815,6 @@ static void modTarget_6 (std::map<int, std::pair<int, float>>& v)
         { 1940, { 484, 0.5f } },
         { 1941, { 485, 0.5f } },
         { 1943, { 487, 0.5f } },
-    });
-}
-static void modTarget_7 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 1944, { 488, 0.5f } },
         { 1945, { 489, 0.5f } },
         { 1946, { 490, 0.5f } },
@@ -17337,6 +17905,11 @@ static void modTarget_7 (std::map<int, std::pair<int, float>>& v)
         { 2144, { 584, 0.5f } },
         { 2145, { 585, 0.5f } },
         { 2146, { 586, 0.5f } },
+    });
+}
+static void modTarget_10 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 2147, { 587, 0.5f } },
         { 2148, { 588, 0.5f } },
         { 2149, { 589, 0.5f } },
@@ -17347,11 +17920,6 @@ static void modTarget_7 (std::map<int, std::pair<int, float>>& v)
         { 2154, { 594, 0.5f } },
         { 2155, { 595, 0.5f } },
         { 2156, { 596, 0.5f } },
-    });
-}
-static void modTarget_8 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 2157, { 597, 0.5f } },
         { 2159, { 599, 0.5f } },
         { 2160, { 600, 0.5f } },
@@ -17442,6 +18010,11 @@ static void modTarget_8 (std::map<int, std::pair<int, float>>& v)
         { 2255, { 691, 0.5f } },
         { 2256, { 692, 0.5f } },
         { 2257, { 693, 0.5f } },
+    });
+}
+static void modTarget_11 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 2258, { 694, 0.5f } },
         { 2259, { 695, 0.5f } },
         { 2260, { 696, 0.5f } },
@@ -17452,11 +18025,6 @@ static void modTarget_8 (std::map<int, std::pair<int, float>>& v)
         { 2266, { 702, 0.5f } },
         { 2267, { 703, 0.5f } },
         { 2268, { 704, 0.5f } },
-    });
-}
-static void modTarget_9 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 2269, { 705, 0.5f } },
         { 2270, { 706, 0.5f } },
         { 2271, { 707, 0.5f } },
@@ -17547,6 +18115,11 @@ static void modTarget_9 (std::map<int, std::pair<int, float>>& v)
         { 2366, { 798, 0.5f } },
         { 2367, { 799, 0.5f } },
         { 2368, { 800, 0.5f } },
+    });
+}
+static void modTarget_12 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 2369, { 801, 0.5f } },
         { 2370, { 802, 0.5f } },
         { 2371, { 803, 0.5f } },
@@ -17557,11 +18130,6 @@ static void modTarget_9 (std::map<int, std::pair<int, float>>& v)
         { 2376, { 808, 0.5f } },
         { 2377, { 809, 0.5f } },
         { 2378, { 810, 0.5f } },
-    });
-}
-static void modTarget_10 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 2379, { 811, 0.5f } },
         { 2381, { 813, 0.5f } },
         { 2382, { 814, 0.5f } },
@@ -17652,6 +18220,11 @@ static void modTarget_10 (std::map<int, std::pair<int, float>>& v)
         { 2491, { 919, 0.5f } },
         { 2502, { 926, 0.5f } },
         { 2503, { 927, 0.5f } },
+    });
+}
+static void modTarget_13 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 2504, { 928, 0.5f } },
         { 2505, { 929, 0.5f } },
         { 2506, { 930, 0.5f } },
@@ -17662,11 +18235,6 @@ static void modTarget_10 (std::map<int, std::pair<int, float>>& v)
         { 2511, { 935, 0.5f } },
         { 2512, { 936, 0.5f } },
         { 2513, { 937, 0.5f } },
-    });
-}
-static void modTarget_11 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 2514, { 938, 0.5f } },
         { 2518, { 942, 0.5f } },
         { 2519, { 943, 0.5f } },
@@ -17757,6 +18325,11 @@ static void modTarget_11 (std::map<int, std::pair<int, float>>& v)
         { 2621, { 1041, 0.5f } },
         { 2622, { 1042, 0.5f } },
         { 2623, { 1043, 0.5f } },
+    });
+}
+static void modTarget_14 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 2624, { 1044, 0.5f } },
         { 2625, { 1045, 0.5f } },
         { 2626, { 1046, 0.5f } },
@@ -17767,11 +18340,6 @@ static void modTarget_11 (std::map<int, std::pair<int, float>>& v)
         { 2631, { 1051, 0.5f } },
         { 2632, { 1052, 0.5f } },
         { 2633, { 1053, 0.5f } },
-    });
-}
-static void modTarget_12 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 2634, { 1054, 0.5f } },
         { 2635, { 1055, 0.5f } },
         { 2636, { 1056, 0.5f } },
@@ -17862,6 +18430,11 @@ static void modTarget_12 (std::map<int, std::pair<int, float>>& v)
         { 2727, { 1143, 0.5f } },
         { 2728, { 1144, 0.5f } },
         { 2729, { 1145, 0.5f } },
+    });
+}
+static void modTarget_15 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 2730, { 1146, 0.5f } },
         { 2731, { 1147, 0.5f } },
         { 2733, { 1149, 0.5f } },
@@ -17872,11 +18445,6 @@ static void modTarget_12 (std::map<int, std::pair<int, float>>& v)
         { 2738, { 1154, 0.5f } },
         { 2739, { 1155, 0.5f } },
         { 2740, { 1156, 0.5f } },
-    });
-}
-static void modTarget_13 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 2741, { 1157, 0.5f } },
         { 2742, { 1158, 0.5f } },
         { 2743, { 1159, 0.5f } },
@@ -17967,6 +18535,11 @@ static void modTarget_13 (std::map<int, std::pair<int, float>>& v)
         { 2857, { 1269, 0.5f } },
         { 2864, { 1276, 0.5f } },
         { 2865, { 1277, 0.5f } },
+    });
+}
+static void modTarget_16 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 2866, { 1278, 0.5f } },
         { 2867, { 1279, 0.5f } },
         { 2868, { 1280, 0.5f } },
@@ -17977,11 +18550,6 @@ static void modTarget_13 (std::map<int, std::pair<int, float>>& v)
         { 2880, { 1292, 0.5f } },
         { 2881, { 1293, 0.5f } },
         { 2882, { 1294, 0.5f } },
-    });
-}
-static void modTarget_14 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 2883, { 1295, 0.5f } },
         { 2884, { 1296, 0.5f } },
         { 2885, { 1297, 0.5f } },
@@ -18072,6 +18640,11 @@ static void modTarget_14 (std::map<int, std::pair<int, float>>& v)
         { 3045, { 2854, 0.5f } },
         { 3046, { 2855, 0.5f } },
         { 3047, { 2856, 0.5f } },
+    });
+}
+static void modTarget_17 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 3048, { 2857, 0.5f } },
         { 3049, { 2858, 0.5f } },
         { 3050, { 2859, 0.5f } },
@@ -18082,11 +18655,6 @@ static void modTarget_14 (std::map<int, std::pair<int, float>>& v)
         { 3055, { 2864, 0.5f } },
         { 3056, { 2865, 0.5f } },
         { 3057, { 2866, 0.5f } },
-    });
-}
-static void modTarget_15 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 3058, { 2867, 0.5f } },
         { 3059, { 2868, 0.5f } },
         { 3202, { 2869, 0.5f } },
@@ -18177,6 +18745,11 @@ static void modTarget_15 (std::map<int, std::pair<int, float>>& v)
         { 3324, { 2954, 0.5f } },
         { 3325, { 2955, 0.5f } },
         { 3326, { 2956, 0.5f } },
+    });
+}
+static void modTarget_18 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 3327, { 2957, 0.5f } },
         { 3328, { 2958, 0.5f } },
         { 3329, { 2959, 0.5f } },
@@ -18187,11 +18760,6 @@ static void modTarget_15 (std::map<int, std::pair<int, float>>& v)
         { 3337, { 2964, 0.5f } },
         { 3338, { 2965, 0.5f } },
         { 3339, { 2966, 0.5f } },
-    });
-}
-static void modTarget_16 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 3342, { 2967, 0.5f } },
         { 3344, { 2968, 0.5f } },
         { 3345, { 2969, 0.5f } },
@@ -18282,6 +18850,11 @@ static void modTarget_16 (std::map<int, std::pair<int, float>>& v)
         { 3579, { 1567, 0.5f } },
         { 3582, { 1570, 0.5f } },
         { 3583, { 1571, 0.5f } },
+    });
+}
+static void modTarget_19 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 3584, { 1572, 0.5f } },
         { 3585, { 1573, 0.5f } },
         { 3586, { 1574, 0.5f } },
@@ -18292,11 +18865,6 @@ static void modTarget_16 (std::map<int, std::pair<int, float>>& v)
         { 3593, { 1581, 0.5f } },
         { 3594, { 1582, 0.5f } },
         { 3595, { 1583, 0.5f } },
-    });
-}
-static void modTarget_17 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 3617, { 3067, 0.5f } },
         { 3620, { 3068, 0.5f } },
         { 3649, { 3069, 0.5f } },
@@ -18317,6 +18885,60 @@ static void modTarget_17 (std::map<int, std::pair<int, float>>& v)
         { 3876, { 3084, 0.5f } },
         { 3905, { 3085, 0.5f } },
         { 3908, { 3086, 0.5f } },
+        { 4801, { 5878, 0.5f } },
+        { 4802, { 5879, 0.5f } },
+        { 4803, { 5880, 0.5f } },
+        { 4804, { 5881, 0.5f } },
+        { 4805, { 5882, 0.5f } },
+        { 4806, { 5883, 0.5f } },
+        { 4807, { 5884, 0.5f } },
+        { 4808, { 5885, 0.5f } },
+        { 4809, { 5886, 0.5f } },
+        { 4817, { 5887, 0.5f } },
+        { 4818, { 5888, 0.5f } },
+        { 4819, { 5889, 0.5f } },
+        { 4820, { 5890, 0.5f } },
+        { 4821, { 5891, 0.5f } },
+        { 4822, { 5892, 0.5f } },
+        { 4823, { 5893, 0.5f } },
+        { 4824, { 5894, 0.5f } },
+        { 4825, { 5895, 0.5f } },
+        { 4833, { 5896, 0.5f } },
+        { 4834, { 5897, 0.5f } },
+        { 4835, { 5898, 0.5f } },
+        { 4836, { 5899, 0.5f } },
+        { 4837, { 5900, 0.5f } },
+        { 4838, { 5901, 0.5f } },
+        { 4839, { 5902, 0.5f } },
+        { 4840, { 5903, 0.5f } },
+        { 4841, { 5904, 0.5f } },
+        { 4849, { 5905, 0.5f } },
+        { 4850, { 5906, 0.5f } },
+        { 4851, { 5907, 0.5f } },
+        { 4852, { 5908, 0.5f } },
+        { 4853, { 5909, 0.5f } },
+        { 4854, { 5910, 0.5f } },
+        { 4855, { 5911, 0.5f } },
+        { 4856, { 5912, 0.5f } },
+        { 4857, { 5913, 0.5f } },
+        { 4865, { 5914, 0.5f } },
+        { 4866, { 5915, 0.5f } },
+        { 4867, { 5916, 0.5f } },
+        { 4868, { 5917, 0.5f } },
+        { 4869, { 5918, 0.5f } },
+        { 4870, { 5919, 0.5f } },
+        { 4871, { 5920, 0.5f } },
+        { 4872, { 5921, 0.5f } },
+        { 4873, { 5922, 0.5f } },
+        { 4881, { 5923, 0.5f } },
+        { 4882, { 5924, 0.5f } },
+        { 4883, { 5925, 0.5f } },
+        { 4884, { 5926, 0.5f } },
+        { 4885, { 5927, 0.5f } },
+        { 4886, { 5928, 0.5f } },
+        { 4887, { 5929, 0.5f } },
+        { 4888, { 5930, 0.5f } },
+        { 4889, { 5931, 0.5f } },
         { 5300, { 1344, 0.5f } },
         { 5301, { 1345, 0.5f } },
         { 5302, { 1346, 0.5f } },
@@ -18333,6 +18955,11 @@ static void modTarget_17 (std::map<int, std::pair<int, float>>& v)
         { 5313, { 1357, 0.5f } },
         { 5314, { 1358, 0.5f } },
         { 5315, { 1359, 0.5f } },
+    });
+}
+static void modTarget_20 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 5316, { 1360, 0.5f } },
         { 5317, { 1361, 0.5f } },
         { 5318, { 1362, 0.5f } },
@@ -18397,11 +19024,6 @@ static void modTarget_17 (std::map<int, std::pair<int, float>>& v)
         { 5377, { 1421, 0.5f } },
         { 5378, { 1422, 0.5f } },
         { 5379, { 1423, 0.5f } },
-    });
-}
-static void modTarget_18 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 5380, { 1424, 0.5f } },
         { 5381, { 1425, 0.5f } },
         { 5382, { 1426, 0.5f } },
@@ -18438,6 +19060,11 @@ static void modTarget_18 (std::map<int, std::pair<int, float>>& v)
         { 5413, { 1457, 0.5f } },
         { 5414, { 1458, 0.5f } },
         { 5415, { 1459, 0.5f } },
+    });
+}
+static void modTarget_21 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 5416, { 1460, 0.5f } },
         { 5417, { 1461, 0.5f } },
         { 5418, { 1462, 0.5f } },
@@ -18502,11 +19129,6 @@ static void modTarget_18 (std::map<int, std::pair<int, float>>& v)
         { 8057, { 3120, 0.5f } },
         { 8059, { 3121, 0.5f } },
         { 8060, { 3122, 0.5f } },
-    });
-}
-static void modTarget_19 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 8066, { 3123, 0.5f } },
         { 8068, { 3124, 0.5f } },
         { 8069, { 3125, 0.5f } },
@@ -18543,6 +19165,11 @@ static void modTarget_19 (std::map<int, std::pair<int, float>>& v)
         { 8121, { 3156, 0.5f } },
         { 8123, { 3157, 0.5f } },
         { 8124, { 3158, 0.5f } },
+    });
+}
+static void modTarget_22 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 8130, { 3159, 0.5f } },
         { 8132, { 3160, 0.5f } },
         { 8133, { 3161, 0.5f } },
@@ -18607,11 +19234,6 @@ static void modTarget_19 (std::map<int, std::pair<int, float>>& v)
         { 8235, { 3220, 0.5f } },
         { 8236, { 3221, 0.5f } },
         { 8242, { 3222, 0.5f } },
-    });
-}
-static void modTarget_20 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 8244, { 3223, 0.5f } },
         { 8245, { 3224, 0.5f } },
         { 8246, { 3225, 0.5f } },
@@ -18648,6 +19270,11 @@ static void modTarget_20 (std::map<int, std::pair<int, float>>& v)
         { 8315, { 3256, 0.5f } },
         { 8316, { 3257, 0.5f } },
         { 8322, { 3258, 0.5f } },
+    });
+}
+static void modTarget_23 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 8324, { 3259, 0.5f } },
         { 8325, { 3260, 0.5f } },
         { 8326, { 3261, 0.5f } },
@@ -18712,11 +19339,6 @@ static void modTarget_20 (std::map<int, std::pair<int, float>>& v)
         { 8428, { 3320, 0.5f } },
         { 8434, { 3321, 0.5f } },
         { 8436, { 3322, 0.5f } },
-    });
-}
-static void modTarget_21 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 8437, { 3323, 0.5f } },
         { 8438, { 3324, 0.5f } },
         { 8439, { 3325, 0.5f } },
@@ -18753,6 +19375,11 @@ static void modTarget_21 (std::map<int, std::pair<int, float>>& v)
         { 8492, { 3356, 0.5f } },
         { 8498, { 3357, 0.5f } },
         { 8500, { 3358, 0.5f } },
+    });
+}
+static void modTarget_24 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 8501, { 3359, 0.5f } },
         { 8502, { 3360, 0.5f } },
         { 8503, { 3361, 0.5f } },
@@ -18817,11 +19444,6 @@ static void modTarget_21 (std::map<int, std::pair<int, float>>& v)
         { 8626, { 3420, 0.5f } },
         { 8628, { 3421, 0.5f } },
         { 8629, { 3422, 0.5f } },
-    });
-}
-static void modTarget_22 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 8630, { 3423, 0.5f } },
         { 8631, { 3424, 0.5f } },
         { 8632, { 3425, 0.5f } },
@@ -18858,6 +19480,11 @@ static void modTarget_22 (std::map<int, std::pair<int, float>>& v)
         { 8690, { 3456, 0.5f } },
         { 8692, { 3457, 0.5f } },
         { 8693, { 3458, 0.5f } },
+    });
+}
+static void modTarget_25 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 8694, { 3459, 0.5f } },
         { 8695, { 3460, 0.5f } },
         { 8696, { 3461, 0.5f } },
@@ -18922,11 +19549,6 @@ static void modTarget_22 (std::map<int, std::pair<int, float>>& v)
         { 8820, { 3520, 0.5f } },
         { 8821, { 3521, 0.5f } },
         { 8822, { 3522, 0.5f } },
-    });
-}
-static void modTarget_23 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 8823, { 3523, 0.5f } },
         { 8824, { 3524, 0.5f } },
         { 8825, { 3525, 0.5f } },
@@ -18963,6 +19585,11 @@ static void modTarget_23 (std::map<int, std::pair<int, float>>& v)
         { 8884, { 3556, 0.5f } },
         { 8885, { 3557, 0.5f } },
         { 8886, { 3558, 0.5f } },
+    });
+}
+static void modTarget_26 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 8887, { 3559, 0.5f } },
         { 8888, { 3560, 0.5f } },
         { 8889, { 3561, 0.5f } },
@@ -19027,11 +19654,6 @@ static void modTarget_23 (std::map<int, std::pair<int, float>>& v)
         { 8997, { 3620, 0.5f } },
         { 8998, { 3621, 0.5f } },
         { 8999, { 3622, 0.5f } },
-    });
-}
-static void modTarget_24 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 9000, { 3623, 0.5f } },
         { 9001, { 3624, 0.5f } },
         { 9003, { 3625, 0.5f } },
@@ -19068,6 +19690,11 @@ static void modTarget_24 (std::map<int, std::pair<int, float>>& v)
         { 9061, { 3656, 0.5f } },
         { 9062, { 3657, 0.5f } },
         { 9063, { 3658, 0.5f } },
+    });
+}
+static void modTarget_27 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 9064, { 3659, 0.5f } },
         { 9065, { 3660, 0.5f } },
         { 9067, { 3661, 0.5f } },
@@ -19132,11 +19759,6 @@ static void modTarget_24 (std::map<int, std::pair<int, float>>& v)
         { 9190, { 3720, 0.5f } },
         { 9191, { 3721, 0.5f } },
         { 9192, { 3722, 0.5f } },
-    });
-}
-static void modTarget_25 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 9193, { 3723, 0.5f } },
         { 9195, { 3724, 0.5f } },
         { 9196, { 3725, 0.5f } },
@@ -19173,6 +19795,11 @@ static void modTarget_25 (std::map<int, std::pair<int, float>>& v)
         { 9254, { 3756, 0.5f } },
         { 9255, { 3757, 0.5f } },
         { 9256, { 3758, 0.5f } },
+    });
+}
+static void modTarget_28 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 9257, { 3759, 0.5f } },
         { 9259, { 3760, 0.5f } },
         { 9260, { 3761, 0.5f } },
@@ -19237,11 +19864,6 @@ static void modTarget_25 (std::map<int, std::pair<int, float>>& v)
         { 9383, { 3820, 0.5f } },
         { 9384, { 3821, 0.5f } },
         { 9385, { 3822, 0.5f } },
-    });
-}
-static void modTarget_26 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 9387, { 3823, 0.5f } },
         { 9388, { 3824, 0.5f } },
         { 9394, { 3825, 0.5f } },
@@ -19278,6 +19900,11 @@ static void modTarget_26 (std::map<int, std::pair<int, float>>& v)
         { 9447, { 3856, 0.5f } },
         { 9448, { 3857, 0.5f } },
         { 9449, { 3858, 0.5f } },
+    });
+}
+static void modTarget_29 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 9451, { 3859, 0.5f } },
         { 9452, { 3860, 0.5f } },
         { 9458, { 3861, 0.5f } },
@@ -19342,11 +19969,6 @@ static void modTarget_26 (std::map<int, std::pair<int, float>>& v)
         { 9560, { 3920, 0.5f } },
         { 9561, { 3921, 0.5f } },
         { 9563, { 3922, 0.5f } },
-    });
-}
-static void modTarget_27 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 9564, { 3923, 0.5f } },
         { 9570, { 3924, 0.5f } },
         { 9572, { 3925, 0.5f } },
@@ -19383,6 +20005,11 @@ static void modTarget_27 (std::map<int, std::pair<int, float>>& v)
         { 9711, { 3956, 0.5f } },
         { 9713, { 3957, 0.5f } },
         { 9715, { 3958, 0.5f } },
+    });
+}
+static void modTarget_30 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 9717, { 3959, 0.5f } },
         { 9719, { 3960, 0.5f } },
         { 9721, { 3961, 0.5f } },
@@ -19447,11 +20074,6 @@ static void modTarget_27 (std::map<int, std::pair<int, float>>& v)
         { 10002, { 4020, 0.5f } },
         { 10003, { 4021, 0.5f } },
         { 10004, { 4022, 0.5f } },
-    });
-}
-static void modTarget_28 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 10005, { 4023, 0.5f } },
         { 10006, { 4024, 0.5f } },
         { 10007, { 4025, 0.5f } },
@@ -19488,6 +20110,11 @@ static void modTarget_28 (std::map<int, std::pair<int, float>>& v)
         { 10098, { 4056, 0.5f } },
         { 10099, { 4057, 0.5f } },
         { 10100, { 4058, 0.5f } },
+    });
+}
+static void modTarget_31 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 10101, { 4059, 0.5f } },
         { 10102, { 4060, 0.5f } },
         { 10103, { 4061, 0.5f } },
@@ -19552,11 +20179,6 @@ static void modTarget_28 (std::map<int, std::pair<int, float>>& v)
         { 10262, { 4120, 0.5f } },
         { 10263, { 4121, 0.5f } },
         { 10264, { 4122, 0.5f } },
-    });
-}
-static void modTarget_29 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 10270, { 4123, 0.5f } },
         { 10271, { 4124, 0.5f } },
         { 10272, { 4125, 0.5f } },
@@ -19593,6 +20215,11 @@ static void modTarget_29 (std::map<int, std::pair<int, float>>& v)
         { 10358, { 4156, 0.5f } },
         { 10359, { 4157, 0.5f } },
         { 10360, { 4158, 0.5f } },
+    });
+}
+static void modTarget_32 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 10366, { 4159, 0.5f } },
         { 10367, { 4160, 0.5f } },
         { 10368, { 4161, 0.5f } },
@@ -19657,11 +20284,6 @@ static void modTarget_29 (std::map<int, std::pair<int, float>>& v)
         { 10527, { 4220, 0.5f } },
         { 10528, { 4221, 0.5f } },
         { 10529, { 4222, 0.5f } },
-    });
-}
-static void modTarget_30 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 10545, { 4223, 0.5f } },
         { 10546, { 4224, 0.5f } },
         { 10547, { 4225, 0.5f } },
@@ -19698,6 +20320,11 @@ static void modTarget_30 (std::map<int, std::pair<int, float>>& v)
         { 10623, { 4256, 0.5f } },
         { 10624, { 4257, 0.5f } },
         { 10625, { 4258, 0.5f } },
+    });
+}
+static void modTarget_33 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 11000, { 4259, 0.5f } },
         { 11001, { 4260, 0.5f } },
         { 11002, { 4261, 0.5f } },
@@ -19762,11 +20389,6 @@ static void modTarget_30 (std::map<int, std::pair<int, float>>& v)
         { 11061, { 4320, 0.5f } },
         { 11062, { 4321, 0.5f } },
         { 11063, { 4322, 0.5f } },
-    });
-}
-static void modTarget_31 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 11064, { 4323, 0.5f } },
         { 11065, { 4324, 0.5f } },
         { 11066, { 4325, 0.5f } },
@@ -19803,6 +20425,11 @@ static void modTarget_31 (std::map<int, std::pair<int, float>>& v)
         { 11097, { 4356, 0.5f } },
         { 11098, { 4357, 0.5f } },
         { 11099, { 4358, 0.5f } },
+    });
+}
+static void modTarget_34 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 11100, { 4359, 0.5f } },
         { 11101, { 4360, 0.5f } },
         { 11102, { 4361, 0.5f } },
@@ -19867,11 +20494,6 @@ static void modTarget_31 (std::map<int, std::pair<int, float>>& v)
         { 11161, { 4420, 0.5f } },
         { 11162, { 4421, 0.5f } },
         { 11163, { 4422, 0.5f } },
-    });
-}
-static void modTarget_32 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 11164, { 4423, 0.5f } },
         { 11165, { 4424, 0.5f } },
         { 11166, { 4425, 0.5f } },
@@ -19908,6 +20530,11 @@ static void modTarget_32 (std::map<int, std::pair<int, float>>& v)
         { 11197, { 4456, 0.5f } },
         { 11198, { 4457, 0.5f } },
         { 11199, { 4458, 0.5f } },
+    });
+}
+static void modTarget_35 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 11200, { 4459, 0.5f } },
         { 11201, { 4460, 0.5f } },
         { 11202, { 4461, 0.5f } },
@@ -19972,11 +20599,6 @@ static void modTarget_32 (std::map<int, std::pair<int, float>>& v)
         { 11261, { 4520, 0.5f } },
         { 11262, { 4521, 0.5f } },
         { 11263, { 4522, 0.5f } },
-    });
-}
-static void modTarget_33 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 11264, { 4523, 0.5f } },
         { 11265, { 4524, 0.5f } },
         { 11266, { 4525, 0.5f } },
@@ -20013,6 +20635,11 @@ static void modTarget_33 (std::map<int, std::pair<int, float>>& v)
         { 11297, { 4556, 0.5f } },
         { 11298, { 4557, 0.5f } },
         { 11299, { 4558, 0.5f } },
+    });
+}
+static void modTarget_36 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 11300, { 4559, 0.5f } },
         { 11301, { 4560, 0.5f } },
         { 11302, { 4561, 0.5f } },
@@ -20077,11 +20704,6 @@ static void modTarget_33 (std::map<int, std::pair<int, float>>& v)
         { 11361, { 4620, 0.5f } },
         { 11362, { 4621, 0.5f } },
         { 11363, { 4622, 0.5f } },
-    });
-}
-static void modTarget_34 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 11364, { 4623, 0.5f } },
         { 11365, { 4624, 0.5f } },
         { 11366, { 4625, 0.5f } },
@@ -20118,6 +20740,11 @@ static void modTarget_34 (std::map<int, std::pair<int, float>>& v)
         { 11397, { 4656, 0.5f } },
         { 11398, { 4657, 0.5f } },
         { 11399, { 4658, 0.5f } },
+    });
+}
+static void modTarget_37 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 11400, { 4659, 0.5f } },
         { 11401, { 4660, 0.5f } },
         { 11402, { 4661, 0.5f } },
@@ -20182,11 +20809,6 @@ static void modTarget_34 (std::map<int, std::pair<int, float>>& v)
         { 11461, { 4720, 0.5f } },
         { 11462, { 4721, 0.5f } },
         { 11463, { 4722, 0.5f } },
-    });
-}
-static void modTarget_35 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 11464, { 4723, 0.5f } },
         { 11465, { 4724, 0.5f } },
         { 11466, { 4725, 0.5f } },
@@ -20223,6 +20845,11 @@ static void modTarget_35 (std::map<int, std::pair<int, float>>& v)
         { 11497, { 4756, 0.5f } },
         { 11498, { 4757, 0.5f } },
         { 11499, { 4758, 0.5f } },
+    });
+}
+static void modTarget_38 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 11500, { 4759, 0.5f } },
         { 11501, { 4760, 0.5f } },
         { 11502, { 4761, 0.5f } },
@@ -20287,11 +20914,6 @@ static void modTarget_35 (std::map<int, std::pair<int, float>>& v)
         { 11561, { 4820, 0.5f } },
         { 11562, { 4821, 0.5f } },
         { 11563, { 4822, 0.5f } },
-    });
-}
-static void modTarget_36 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 11564, { 4823, 0.5f } },
         { 11565, { 4824, 0.5f } },
         { 11566, { 4825, 0.5f } },
@@ -20328,6 +20950,11 @@ static void modTarget_36 (std::map<int, std::pair<int, float>>& v)
         { 11720, { 4856, 0.5f } },
         { 11721, { 4857, 0.5f } },
         { 11722, { 4858, 0.5f } },
+    });
+}
+static void modTarget_39 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 11723, { 4859, 0.5f } },
         { 11724, { 4860, 0.5f } },
         { 11725, { 4861, 0.5f } },
@@ -20392,11 +21019,6 @@ static void modTarget_36 (std::map<int, std::pair<int, float>>& v)
         { 11784, { 4920, 0.5f } },
         { 11785, { 4921, 0.5f } },
         { 11786, { 4922, 0.5f } },
-    });
-}
-static void modTarget_37 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 11787, { 4923, 0.5f } },
         { 11788, { 4924, 0.5f } },
         { 11789, { 4925, 0.5f } },
@@ -20433,6 +21055,11 @@ static void modTarget_37 (std::map<int, std::pair<int, float>>& v)
         { 11820, { 4956, 0.5f } },
         { 11821, { 4957, 0.5f } },
         { 11822, { 4958, 0.5f } },
+    });
+}
+static void modTarget_40 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 11823, { 4959, 0.5f } },
         { 11824, { 4960, 0.5f } },
         { 11825, { 4961, 0.5f } },
@@ -20497,11 +21124,6 @@ static void modTarget_37 (std::map<int, std::pair<int, float>>& v)
         { 11884, { 5020, 0.5f } },
         { 11885, { 5021, 0.5f } },
         { 11886, { 5022, 0.5f } },
-    });
-}
-static void modTarget_38 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 11887, { 5023, 0.5f } },
         { 11888, { 5024, 0.5f } },
         { 11889, { 5025, 0.5f } },
@@ -20538,6 +21160,11 @@ static void modTarget_38 (std::map<int, std::pair<int, float>>& v)
         { 11920, { 5056, 0.5f } },
         { 11921, { 5057, 0.5f } },
         { 11922, { 5058, 0.5f } },
+    });
+}
+static void modTarget_41 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 11923, { 5059, 0.5f } },
         { 11924, { 5060, 0.5f } },
         { 11925, { 5061, 0.5f } },
@@ -20602,11 +21229,6 @@ static void modTarget_38 (std::map<int, std::pair<int, float>>& v)
         { 11984, { 5120, 0.5f } },
         { 11985, { 5121, 0.5f } },
         { 11986, { 5122, 0.5f } },
-    });
-}
-static void modTarget_39 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 11987, { 5123, 0.5f } },
         { 11988, { 5124, 0.5f } },
         { 11989, { 5125, 0.5f } },
@@ -20643,6 +21265,11 @@ static void modTarget_39 (std::map<int, std::pair<int, float>>& v)
         { 12020, { 5156, 0.5f } },
         { 12021, { 5157, 0.5f } },
         { 12022, { 5158, 0.5f } },
+    });
+}
+static void modTarget_42 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 12023, { 5159, 0.5f } },
         { 12024, { 5160, 0.5f } },
         { 12025, { 5161, 0.5f } },
@@ -20707,11 +21334,6 @@ static void modTarget_39 (std::map<int, std::pair<int, float>>& v)
         { 12084, { 5220, 0.5f } },
         { 12085, { 5221, 0.5f } },
         { 12086, { 5222, 0.5f } },
-    });
-}
-static void modTarget_40 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 12087, { 5223, 0.5f } },
         { 12088, { 5224, 0.5f } },
         { 12089, { 5225, 0.5f } },
@@ -20748,6 +21370,11 @@ static void modTarget_40 (std::map<int, std::pair<int, float>>& v)
         { 12120, { 5256, 0.5f } },
         { 12121, { 5257, 0.5f } },
         { 12122, { 5258, 0.5f } },
+    });
+}
+static void modTarget_43 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 12123, { 5259, 0.5f } },
         { 12124, { 5260, 0.5f } },
         { 12125, { 5261, 0.5f } },
@@ -20812,11 +21439,6 @@ static void modTarget_40 (std::map<int, std::pair<int, float>>& v)
         { 12184, { 5320, 0.5f } },
         { 12185, { 5321, 0.5f } },
         { 12186, { 5322, 0.5f } },
-    });
-}
-static void modTarget_41 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 12187, { 5323, 0.5f } },
         { 12188, { 5324, 0.5f } },
         { 12189, { 5325, 0.5f } },
@@ -20853,6 +21475,11 @@ static void modTarget_41 (std::map<int, std::pair<int, float>>& v)
         { 12220, { 5356, 0.5f } },
         { 12221, { 5357, 0.5f } },
         { 12222, { 5358, 0.5f } },
+    });
+}
+static void modTarget_44 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 12223, { 5359, 0.5f } },
         { 12224, { 5360, 0.5f } },
         { 12225, { 5361, 0.5f } },
@@ -20917,11 +21544,6 @@ static void modTarget_41 (std::map<int, std::pair<int, float>>& v)
         { 12317, { 5420, 0.5f } },
         { 12318, { 5421, 0.5f } },
         { 12320, { 5422, 0.5f } },
-    });
-}
-static void modTarget_42 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 12323, { 5423, 0.5f } },
         { 12324, { 5424, 0.5f } },
         { 12326, { 5425, 0.5f } },
@@ -20958,6 +21580,11 @@ static void modTarget_42 (std::map<int, std::pair<int, float>>& v)
         { 12517, { 5663, 0.5f } },
         { 12519, { 5457, 0.5f } },
         { 12533, { 5664, 0.5f } },
+    });
+}
+static void modTarget_45 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 12535, { 5459, 0.5f } },
         { 12549, { 5665, 0.5f } },
         { 12551, { 5461, 0.5f } },
@@ -21022,11 +21649,6 @@ static void modTarget_42 (std::map<int, std::pair<int, float>>& v)
         { 13146, { 5520, 0.5f } },
         { 13147, { 5521, 0.5f } },
         { 13149, { 5522, 0.5f } },
-    });
-}
-static void modTarget_43 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 13150, { 5523, 0.5f } },
         { 13151, { 5524, 0.5f } },
         { 13152, { 5525, 0.5f } },
@@ -21063,6 +21685,11 @@ static void modTarget_43 (std::map<int, std::pair<int, float>>& v)
         { 13354, { 5556, 0.5f } },
         { 13356, { 5557, 0.5f } },
         { 13364, { 5558, 0.5f } },
+    });
+}
+static void modTarget_46 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 13365, { 5559, 0.5f } },
         { 13366, { 5560, 0.5f } },
         { 13367, { 5561, 0.5f } },
@@ -21127,11 +21754,6 @@ static void modTarget_43 (std::map<int, std::pair<int, float>>& v)
         { 13482, { 5620, 0.5f } },
         { 13484, { 5621, 0.5f } },
         { 13492, { 5622, 0.5f } },
-    });
-}
-static void modTarget_44 (std::map<int, std::pair<int, float>>& v)
-{
-    v.insert ( {
         { 13493, { 5623, 0.5f } },
         { 13494, { 5624, 0.5f } },
         { 13495, { 5625, 0.5f } },
@@ -21168,14 +21790,91 @@ static void modTarget_44 (std::map<int, std::pair<int, float>>& v)
         { 13558, { 5656, 0.5f } },
         { 13559, { 5657, 0.5f } },
         { 13560, { 5658, 0.5f } },
+    });
+}
+static void modTarget_47 (std::map<int, std::pair<int, float>>& v)
+{
+    v.insert ( {
         { 13561, { 5659, 0.5f } },
         { 13562, { 5660, 0.5f } },
         { 13564, { 5661, 0.5f } },
+        { 14001, { 5932, 0.5f } },
+        { 14002, { 5933, 0.5f } },
+        { 14003, { 5934, 0.5f } },
+        { 14005, { 5935, 0.5f } },
+        { 14006, { 5936, 0.5f } },
+        { 14007, { 5937, 0.5f } },
+        { 14009, { 5938, 0.5f } },
+        { 14010, { 5939, 0.5f } },
+        { 14011, { 5940, 0.5f } },
+        { 14013, { 5941, 0.5f } },
+        { 14014, { 5942, 0.5f } },
+        { 14015, { 5943, 0.5f } },
+        { 14017, { 5944, 0.5f } },
+        { 14018, { 5945, 0.5f } },
+        { 14019, { 5946, 0.5f } },
+        { 14021, { 5947, 0.5f } },
+        { 14022, { 5948, 0.5f } },
+        { 14023, { 5949, 0.5f } },
+        { 14025, { 5950, 0.5f } },
+        { 14026, { 5951, 0.5f } },
+        { 14027, { 5952, 0.5f } },
+        { 14029, { 5953, 0.5f } },
+        { 14030, { 5954, 0.5f } },
+        { 14031, { 5955, 0.5f } },
+        { 14033, { 5956, 0.5f } },
+        { 14034, { 5957, 0.5f } },
+        { 14035, { 5958, 0.5f } },
+        { 14037, { 5959, 0.5f } },
+        { 14038, { 5960, 0.5f } },
+        { 14039, { 5961, 0.5f } },
+        { 14041, { 5962, 0.5f } },
+        { 14042, { 5963, 0.5f } },
+        { 14043, { 5964, 0.5f } },
+        { 14045, { 5965, 0.5f } },
+        { 14046, { 5966, 0.5f } },
+        { 14047, { 5967, 0.5f } },
+        { 14049, { 5968, 0.5f } },
+        { 14050, { 5969, 0.5f } },
+        { 14051, { 5970, 0.5f } },
+        { 14053, { 5971, 0.5f } },
+        { 14054, { 5972, 0.5f } },
+        { 14055, { 5973, 0.5f } },
+        { 14057, { 5974, 0.5f } },
+        { 14058, { 5975, 0.5f } },
+        { 14059, { 5976, 0.5f } },
+        { 14061, { 5977, 0.5f } },
+        { 14062, { 5978, 0.5f } },
+        { 14063, { 5979, 0.5f } },
+        { 14065, { 5980, 0.5f } },
+        { 14066, { 5981, 0.5f } },
+        { 14067, { 5982, 0.5f } },
+        { 14069, { 5983, 0.5f } },
+        { 14070, { 5984, 0.5f } },
+        { 14071, { 5985, 0.5f } },
+        { 14073, { 5986, 0.5f } },
+        { 14074, { 5987, 0.5f } },
+        { 14075, { 5988, 0.5f } },
+        { 14077, { 5989, 0.5f } },
+        { 14078, { 5990, 0.5f } },
+        { 14079, { 5991, 0.5f } },
+        { 14081, { 5992, 0.5f } },
+        { 14082, { 5993, 0.5f } },
+        { 14083, { 5994, 0.5f } },
+        { 14085, { 5995, 0.5f } },
+        { 14086, { 5996, 0.5f } },
+        { 14087, { 5997, 0.5f } },
+        { 14089, { 5998, 0.5f } },
+        { 14090, { 5999, 0.5f } },
+        { 14091, { 6000, 0.5f } },
+        { 14093, { 6001, 0.5f } },
+        { 14094, { 6002, 0.5f } },
+        { 14095, { 6003, 0.5f } },
     });
 }
 const std::map<int, std::pair<int, float>>& modTarget()
 {
-    static const std::map<int, std::pair<int, float>> v = [] { std::map<int, std::pair<int, float>> r; modTarget_0 (r); modTarget_1 (r); modTarget_2 (r); modTarget_3 (r); modTarget_4 (r); modTarget_5 (r); modTarget_6 (r); modTarget_7 (r); modTarget_8 (r); modTarget_9 (r); modTarget_10 (r); modTarget_11 (r); modTarget_12 (r); modTarget_13 (r); modTarget_14 (r); modTarget_15 (r); modTarget_16 (r); modTarget_17 (r); modTarget_18 (r); modTarget_19 (r); modTarget_20 (r); modTarget_21 (r); modTarget_22 (r); modTarget_23 (r); modTarget_24 (r); modTarget_25 (r); modTarget_26 (r); modTarget_27 (r); modTarget_28 (r); modTarget_29 (r); modTarget_30 (r); modTarget_31 (r); modTarget_32 (r); modTarget_33 (r); modTarget_34 (r); modTarget_35 (r); modTarget_36 (r); modTarget_37 (r); modTarget_38 (r); modTarget_39 (r); modTarget_40 (r); modTarget_41 (r); modTarget_42 (r); modTarget_43 (r); modTarget_44 (r); return r; }();
+    static const std::map<int, std::pair<int, float>> v = [] { std::map<int, std::pair<int, float>> r; modTarget_0 (r); modTarget_1 (r); modTarget_2 (r); modTarget_3 (r); modTarget_4 (r); modTarget_5 (r); modTarget_6 (r); modTarget_7 (r); modTarget_8 (r); modTarget_9 (r); modTarget_10 (r); modTarget_11 (r); modTarget_12 (r); modTarget_13 (r); modTarget_14 (r); modTarget_15 (r); modTarget_16 (r); modTarget_17 (r); modTarget_18 (r); modTarget_19 (r); modTarget_20 (r); modTarget_21 (r); modTarget_22 (r); modTarget_23 (r); modTarget_24 (r); modTarget_25 (r); modTarget_26 (r); modTarget_27 (r); modTarget_28 (r); modTarget_29 (r); modTarget_30 (r); modTarget_31 (r); modTarget_32 (r); modTarget_33 (r); modTarget_34 (r); modTarget_35 (r); modTarget_36 (r); modTarget_37 (r); modTarget_38 (r); modTarget_39 (r); modTarget_40 (r); modTarget_41 (r); modTarget_42 (r); modTarget_43 (r); modTarget_44 (r); modTarget_45 (r); modTarget_46 (r); modTarget_47 (r); return r; }();
     return v;
 }
 static void fxTypes_0 (std::vector<FxType>& v)
@@ -21322,7 +22021,7 @@ static void fxTypes_20 (std::vector<FxType>& v)
 {
     v.insert (v.end(), {
         FxType { NJ_S("Spectral"), 1.0f, { NJ_S("Shape"), NJ_S("Freeze"), NJ_S("Gate"), NJ_S("Robot"), NJ_S("Whisper") }, {  }, { { NJ_S("Amount"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.5f }, { NJ_S("Tilt"), { "lin", -100.0, 100.0, 0, NJ_S("%") }, 0.5f }, { NJ_S("Shift"), { "lin", -12.0, 12.0, 0, NJ_S("st") }, 0.5f }, { NJ_S("Lo Cut"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Hi Cut"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Floor"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f } } },
-        FxType { NJ_S("Filter Table"), 1.0f, { NJ_S("Linear"), NJ_S("dB") }, {  }, { { NJ_S("Cutoff"), { "hz", 20.0, 20000.0, 0, NJ_S("") }, 0.5f }, { NJ_S("Reso"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Frame"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Tilt"), { "lin", -6.0, 6.0, 1, NJ_S("dB/oct") }, 0.5f }, { NJ_S("Range"), { "lin", 2.0, 14.0, 1, NJ_S("oct") }, 0.583f }, { NJ_S("Gain"), { "db", -12.0, 12.0, 0, NJ_S("") }, 0.5f } } },
+        FxType { NJ_S("Filter Table"), 1.0f, { NJ_S("Linear"), NJ_S("dB"), NJ_S("Linear Key"), NJ_S("dB Key") }, {  }, { { NJ_S("Cutoff"), { "hz", 20.0, 20000.0, 0, NJ_S("") }, 0.5f }, { NJ_S("Reso"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Frame"), { "pct", 0.0, 0.0, 0, NJ_S("") }, 0.0f }, { NJ_S("Tilt"), { "lin", -6.0, 6.0, 1, NJ_S("dB/oct") }, 0.5f }, { NJ_S("Range"), { "lin", 2.0, 14.0, 1, NJ_S("oct") }, 0.583f }, { NJ_S("Gain"), { "db", -12.0, 12.0, 0, NJ_S("") }, 0.5f } } },
     });
 }
 static void fxTypes_21 (std::vector<FxType>& v)
