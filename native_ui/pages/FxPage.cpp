@@ -321,6 +321,8 @@ static int fxFilterShape (int mode)
                     auto fr2 = footR (b); g.setColour (on ? fxColour (42) : dim.withAlpha (0.5f)); g.fillEllipse (fr2.getCentreX() - 3.0f, fr2.getCentreY() - 3.0f, 6.0f, 6.0f);
                     if (sl) { g.setColour (dim); g.setFont (font (6.5f)); g.drawText (sl->name.substring (0, 5), fr2.withX (fr2.getX() + 0.0f).toNearestInt(), juce::Justification::centredRight); }
                 }
+                if (dropBand >= 0)   // drop target: the bands the dropped files will go to
+                    for (int i = 0; i < dropCount && dropBand + i < 24; ++i) { g.setColour (fxColour (42).withAlpha (0.25f)); g.fillRoundedRectangle (col (dropBand + i).reduced (1.0f, 0.0f), 2.0f); g.setColour (fxColour (42)); g.drawRoundedRectangle (col (dropBand + i).reduced (1.0f, 0.0f), 2.0f, 1.5f); }
             }
             int bandAt (juce::Point<int> p) const { return juce::jlimit (0, 23, (int) ((float) p.x / colW())); }
             int dragBand = -1, dragBar = -1;
@@ -373,12 +375,33 @@ static int fxFilterShape (int mode)
                         for (int bb = r == 4 ? b : 0; bb < (r == 4 ? b + 1 : 24); ++bb) for (int k = 1; k < 4; ++k) { const int id = (int) teqId (bb, k); im2.ctx.begin (id); im2.ctx.set (id, 0.0f); im2.ctx.end (id); }
                 });
             }
-            bool isInterestedInFileDrag (const juce::StringArray& f) override { for (auto& n : f) if (juce::File (n).hasFileExtension ("wav;aif;aiff;flac;ogg;mp3;vitaltable")) return true; return false; }
+            // drag and drop: files (or folders) from the desktop; the first one goes to the band under the mouse, the following ones to the bands after it (up to 24 wavetables in one drop)
+            static juce::Array<juce::File> expand (const juce::StringArray& f)
+            {
+                juce::Array<juce::File> out; auto ok = [] (const juce::File& x) { return x.hasFileExtension ("wav;aif;aiff;flac;ogg;mp3;vitaltable"); };
+                for (auto& n : f)
+                {
+                    juce::File x (n);
+                    if (x.isDirectory()) { auto kids = x.findChildFiles (juce::File::findFiles, false); kids.sort(); for (auto& k : kids) if (ok (k)) out.add (k); }
+                    else if (ok (x)) out.add (x);
+                }
+                return out;
+            }
+            int dropBand = -1, dropCount = 0;
+            bool isInterestedInFileDrag (const juce::StringArray& f) override { return expand (f).size() > 0; }
+            void fileDragEnter (const juce::StringArray& f, int x, int y) override { dropCount = juce::jmax (1, expand (f).size()); fileDragMove (f, x, y); }
+            void fileDragMove (const juce::StringArray&, int x, int) override { const int b = juce::jlimit (0, 23, (int) ((float) x / colW())); if (b != dropBand) { dropBand = b; repaint(); } }
+            void fileDragExit (const juce::StringArray&) override { dropBand = -1; repaint(); }
+            void loadFiles (const juce::StringArray& f, int start, bool spectrum)
+            {
+                auto files = expand (f);
+                for (int i = 0; i < files.size() && start + i < 24; ++i) im.mem.load (SoundMemory::EqTable, start + i, files[i], {}, -1, spectrum);
+            }
             void filesDropped (const juce::StringArray& f, int x, int) override
             {
-                if (f.size() < 1) return;
                 const int b = juce::jlimit (0, 23, (int) ((float) x / colW()));
-                im.mem.load (SoundMemory::EqTable, b, juce::File (f[0]), {}, -1, juce::ModifierKeys::currentModifiers.isShiftDown());
+                dropBand = -1; repaint();
+                loadFiles (f, b, juce::ModifierKeys::currentModifiers.isShiftDown());
             }
         };
 
@@ -1546,8 +1569,8 @@ static int fxFilterShape (int mode)
         }
 
         // the table editor (Wavedistortion table for the Shaper Table, Wavefilter table for the Wavefilter) of the oscillator chosen in the Table knob
-        bool tableSlotSelected() const { const int sl = sel[current]; if (sl < 0) return false; const int ty = ctx.fxSlotTypes()[fxG (current, sl)]; return ty == 34 || ty == 39; }
-        void dropOnTable (const juce::StringArray& f) { if (! tableSlotSelected()) return; openTable(); for (auto& e : tblEd) if (e && e->isVisible()) { e->filesDropped (f, 0, 0); break; } }
+        bool tableSlotSelected() const { const int sl = sel[current]; if (sl < 0) return false; const int ty = ctx.fxSlotTypes()[fxG (current, sl)]; return ty == 34 || ty == 39 || ty == 42; }
+        void dropOnTable (const juce::StringArray& f) { if (! tableSlotSelected()) return; if (ctx.fxSlotTypes()[fxG (current, sel[current])] == 42) { teq.loadFiles (f, 0, juce::ModifierKeys::currentModifiers.isShiftDown()); return; } openTable(); for (auto& e : tblEd) if (e && e->isVisible()) { e->filesDropped (f, 0, 0); break; } }
         void openTable()
         {
             const int sl = sel[current]; if (sl < 0) return;
