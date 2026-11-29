@@ -1505,7 +1505,7 @@ static int fxFilterShape (int mode)
                 head.removeFromLeft (8);
                 irRect = head;
             }
-            if (ty == 34 || ty == 39)
+            if (ty == 34 || ty == 39 || ty == 41)
             {
                 head.removeFromLeft (8);
                 tblBtn.setBounds (head.removeFromLeft (96).reduced (0, 4)); tblBtn.setVisible (true);
@@ -1534,7 +1534,7 @@ static int fxFilterShape (int mode)
             put (*mixK[g], 0);
             for (int k = 0; k < (int) t.params.size(); ++k)
             {
-                if ((ty == 39 && k == 3) || (ty == 34 && k == 2))   // the Table knob is a menu: which oscillator's table the effect reads
+                if (((ty == 39 || ty == 41) && k == 3) || (ty == 34 && k == 2))   // the Table knob is a menu: which oscillator's table the effect reads
                 {
                     tblG = g; tblK = k; const int o = juce::jlimit (0, 5, juce::roundToInt (ctx.get (slotBase (g) + 4 + k) * 5.0f));
                     tblPick.text = "TABLE: OSC " + juce::String (o + 1) + "  v";
@@ -1569,16 +1569,25 @@ static int fxFilterShape (int mode)
         }
 
         // the table editor (Wavedistortion table for the Shaper Table, Wavefilter table for the Wavefilter) of the oscillator chosen in the Table knob
-        bool tableSlotSelected() const { const int sl = sel[current]; if (sl < 0) return false; const int ty = ctx.fxSlotTypes()[fxG (current, sl)]; return ty == 34 || ty == 39 || ty == 42; }
-        void dropOnTable (const juce::StringArray& f) { if (! tableSlotSelected()) return; if (ctx.fxSlotTypes()[fxG (current, sel[current])] == 42) { teq.loadFiles (f, 0, juce::ModifierKeys::currentModifiers.isShiftDown()); return; } openTable(); for (auto& e : tblEd) if (e && e->isVisible()) { e->filesDropped (f, 0, 0); break; } }
+        bool tableSlotSelected() const { const int sl = sel[current]; if (sl < 0) return false; const int ty = ctx.fxSlotTypes()[fxG (current, sl)]; return ty == 34 || ty == 39 || ty == 41 || ty == 42; }
+        void dropOnTable (const juce::StringArray& f) { if (! tableSlotSelected()) return; const int dty = ctx.fxSlotTypes()[fxG (current, sel[current])];
+            if (dty == 42) { teq.loadFiles (f, 0, juce::ModifierKeys::currentModifiers.isShiftDown()); return; }
+            if (dty == 41)   // Filter Table: a dropped wavetable is read as a spectrum (Filter Table style), with Shift as a plain curve; Range goes to 9 octaves
+            {
+                const int b = slotBase (fxG (current, sel[current])), o = juce::jlimit (0, 5, juce::roundToInt (ctx.get (b + 4 + 3) * 5.0f));
+                if (f.size() > 0) { mem.load (SoundMemory::FilterTable, o, juce::File (f[0]), {}, -1, ! juce::ModifierKeys::currentModifiers.isShiftDown()); ctx.begin (b + 8); ctx.set (b + 8, 7.0f / 12.0f); ctx.end (b + 8); }
+                return;
+            }
+            openTable(); for (auto& e : tblEd) if (e && e->isVisible()) { e->filesDropped (f, 0, 0); break; } }
         void openTable()
         {
             const int sl = sel[current]; if (sl < 0) return;
             const int g = fxG (current, sl), ty = ctx.fxSlotTypes()[g];
-            if (ty != 34 && ty != 39) return;
-            const int osc = juce::jlimit (0, 5, juce::roundToInt (ctx.get (slotBase (g) + 4 + (ty == 39 ? 3 : 2)) * 5.0f));
-            auto& e = tblEd[(ty == 39 ? 6 : 0) + osc];
-            if (! e) { e = std::make_unique<TableEditor> (ctx, mem, osc, ty == 39); owner.addChildComponent (*e); e->onClose = [this] { layoutCentre(); owner.repaint(); }; }
+            if (ty != 34 && ty != 39 && ty != 41) return;
+            const bool flt = ty == 39 || ty == 41;   // Wavefilter / Filter Table read the filter table of the oscillator
+            const int osc = juce::jlimit (0, 5, juce::roundToInt (ctx.get (slotBase (g) + 4 + (flt ? 3 : 2)) * 5.0f));
+            auto& e = tblEd[(flt ? 6 : 0) + osc];
+            if (! e) { e = std::make_unique<TableEditor> (ctx, mem, osc, flt); owner.addChildComponent (*e); e->onClose = [this] { layoutCentre(); owner.repaint(); }; }
             e->setBounds (owner.getLocalBounds()); e->open();
         }
         FxButton tblPick; int tblG = -1, tblK = 0;
