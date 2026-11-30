@@ -9,7 +9,7 @@ concurrency:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 75
+    timeout-minutes: 120
     env:
       SCCACHE_GHA_ENABLED: "true"
     steps:
@@ -36,6 +36,15 @@ jobs:
       - uses: mozilla-actions/sccache-action@v0.0.9
       - name: Configure
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache -DJUCE_PATH=${{ github.workspace }}/JUCE
+      # the three generated DSP files (about 400000 lines each) need several GB of memory per compiler process: built together (Ninja runs one job per core) MSVC died with
+      # "fatal error C1060: compiler is out of heap space". So they are compiled one after the other first (sccache restores unchanged ones), then everything else in parallel.
+      - name: Build the generated DSP one file at a time
+        run: |
+          foreach ($o in "Njohrr.dir/cmajor_plugin.cpp.obj", "NjohrrFX.dir/cmajor_plugin_fx.cpp.obj", "NjohrrModular.dir/cmajor_plugin_mod.cpp.obj") {
+            Write-Host "== $o"
+            ninja -C build -j 1 "CMakeFiles/$o"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - name: Build
         run: cmake --build build --parallel
       - name: Cache statistics
