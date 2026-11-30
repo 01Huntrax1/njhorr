@@ -22,9 +22,11 @@ jobs:
       - name: Pick the MSVC toolset (14.52 made the link of the generated DSP run for hours; 14.51 builds it in about 15 minutes)
         shell: pwsh
         run: |
-          $dirs = Get-ChildItem "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC" -Directory | ForEach-Object { $_.Name }
+          $dirs = Get-ChildItem "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC" -Directory | ForEach-Object { $_.Name } | Sort-Object { [version]$_ } -Descending
           Write-Host "Installed MSVC toolsets: $dirs"
+          # 14.51 if present, else the newest one below 14.52; never the oldest (14.29 from VS 2019 died with C1060 "out of heap space" on the generated DSP)
           $t = $dirs | Where-Object { $_ -like '14.51*' } | Select-Object -First 1
+          if (-not $t) { $t = $dirs | Where-Object { $_ -notlike '14.52*' -and [version]$_ -ge [version]'14.40' } | Select-Object -First 1 }
           if (-not $t) { $t = $dirs | Select-Object -First 1 }
           Write-Host "Using toolset $t"
           "NJO_TOOLSET=$t" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
