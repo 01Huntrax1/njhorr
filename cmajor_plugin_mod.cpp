@@ -142967,6 +142967,9 @@ namespace performer
             _sendEvent_param931 (cmajState, event);
         }
 
+#if defined (_MSC_VER) && ! defined (__clang__)
+#pragma optimize ("", off)   // NJO-COLD: huge, not audio-rate (C1060 out of heap space in the optimizer)
+#endif
         void addEvent (EndpointHandle endpointHandle, uint32_t typeIndex, const unsigned char* eventData)
         {
             (void) endpointHandle; (void) typeIndex; (void) eventData;
@@ -216915,6 +216918,9 @@ namespace performer
                 return addEvent_param931 (value);
             }
         }
+#if defined (_MSC_VER) && ! defined (__clang__)
+#pragma optimize ("", on)
+#endif
 
         void setValue (EndpointHandle endpointHandle, const void* value, int32_t frames)
         {
@@ -358790,6 +358796,9 @@ namespace performer
             return (x < int32_t {0}) ? intrinsics::add (x, int32_t {4078}) : x;
         }
 
+#if defined (_MSC_VER) && ! defined (__clang__)
+#pragma optimize ("", off)   // NJO-COLD: huge, not audio-rate (C1060 out of heap space in the optimizer)
+#endif
         void _Eisenpuls_Synth__genApply (_Eisenpuls_Synth_State& _state, int32_t k) noexcept
         {
             float  b;
@@ -387342,6 +387351,9 @@ namespace performer
                 }
             }
         }
+#if defined (_MSC_VER) && ! defined (__clang__)
+#pragma optimize ("", on)
+#endif
 
         void _Eisenpuls_Synth__gen2Update (_Eisenpuls_Synth_State& _state) noexcept
         {
@@ -387464,6 +387476,9 @@ namespace performer
             return (x < int32_t {0}) ? intrinsics::add (x, int32_t {336}) : x;
         }
 
+#if defined (_MSC_VER) && ! defined (__clang__)
+#pragma optimize ("", off)   // NJO-COLD: huge, not audio-rate (C1060 out of heap space in the optimizer)
+#endif
         void _Eisenpuls_Synth__gen2Apply (_Eisenpuls_Synth_State& _state, int32_t k) noexcept
         {
             float  b;
@@ -389822,6 +389837,9 @@ namespace performer
                 }
             }
         }
+#if defined (_MSC_VER) && ! defined (__clang__)
+#pragma optimize ("", on)
+#endif
 
         _Eisenpuls_Synth_EnvR _Eisenpuls_Synth__envX (_Eisenpuls_Synth_State& _state, int32_t vi, int32_t k, int32_t st, float lv, float dt, float a, float d, float sus, float r) noexcept
         {
