@@ -200,6 +200,7 @@ struct ManagerBar::Impl : private Ctx::Listener, private juce::ChangeListener
     void showPresetMenu (juce::Component* anchor);
     void showPresetBrowser (juce::Component* anchor);   // the popup browser (search, tags, favourites, recent, audition)
     void showVaultMenu (int kind, int osc, juce::Component* anchor);
+    void showVaultBrowser (int kind, int osc, juce::Component* anchor);
     void closeAll();
 
     using MB = MenuBuilder;
@@ -261,7 +262,7 @@ ManagerBar::Impl::Impl (ManagerBar& o, Ctx& c, SoundMemory& mem, juce::Component
 
     ctx.addListener (this);
     memory.addChangeListener (this);
-    ctx.onOpenVault = [this] (int kind, int osc, juce::Component* anchor) { showVaultMenu (kind, osc, anchor != nullptr ? anchor : &vault); };
+    ctx.onOpenVault = [this] (int kind, int osc, juce::Component* anchor) { if (kind >= 0 && osc >= 0 && osc < OSC_N) showVaultBrowser (kind, osc, anchor != nullptr ? anchor : &vault); else showVaultMenu (kind, osc, anchor != nullptr ? anchor : &vault); };
 }
 
 ManagerBar::Impl::~Impl()
@@ -1099,6 +1100,27 @@ void ManagerBar::Impl::showVaultMenu (int kind, int osc, juce::Component* anchor
     mb->item (menu, "Show vault folder", [this, kind, tgt] { openInFileManager (kind == 0 ? "wavetables" : "samples"); });
     mb->item (menu, "Rescan", [this] { libRefresh(); barInfo (juce::String ((int) lib.size()) + " FILE(S) IN THE VAULT"); });
     runMenu (menu, mb, anchor);
+}
+
+void ManagerBar::Impl::showVaultBrowser (int kind, int osc, juce::Component* anchor)
+{
+    libRefresh(); libTarget = osc;
+    njo::pbrowse::Source s; s.key = kind == 0 ? "vault-wt" : "vault-sm"; s.title = kind == 0 ? "Wavetables" : "Samples"; s.root = ctx.be.rootFolder(); s.defaultName = "";
+    auto alivePtr = alive;
+    s.list = [this, alivePtr, kind] { std::vector<njo::pbrowse::Item> L; if (! *alivePtr) return L; libRefresh();
+                                      for (auto& r : lib) if (r.kind == kind) L.push_back ({ r.id, r.label, r.folder, true }); return L; };
+    s.apply = [this, alivePtr, osc] (const njo::pbrowse::Item& it) { if (! *alivePtr || it.id.isEmpty()) return false; libLoad (it.id, osc); return true; };
+    s.rename = [this, alivePtr] (const njo::pbrowse::Item& it, const juce::String& n) { return *alivePtr && libRenameId (it.id, n); };
+    s.remove = [this, alivePtr] (const njo::pbrowse::Item& it) { return *alivePtr && libDeleteId (it.id); };
+    s.move = [this, alivePtr, kind] (const njo::pbrowse::Item& it, const juce::String& folder)
+    {
+        if (! *alivePtr || ! safeRel (folder)) return false;
+        auto dest = juce::String (Store::areaOf (kind)) + (folder.isEmpty() ? juce::String() : "/" + folder);
+        libMoveTo (it.id, dest); return true;
+    };
+    s.reveal = [this, alivePtr, kind] { if (*alivePtr) openInFileManager (kind == 0 ? "wavetables" : "samples"); };
+    s.moreLabel = "FILES..."; s.more = [this, alivePtr, kind, osc, anchor] { if (*alivePtr) showVaultMenu (kind, osc, anchor); };   // add files / folders: the classic menu
+    njo::pbrowse::open (*anchor, std::move (s));
 }
 
 void ManagerBar::Impl::closeAll()
