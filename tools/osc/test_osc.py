@@ -1228,5 +1228,11 @@ check("Swarm: extreme notes and settings stay finite and bounded", bad == 0, "%d
 two = render(SWBASE + [P(1, "type", 14), P(1, "level", 0.8), FOFF(1), SWP(1, "swwand", 1.0)], note=57, hold=0.5, tail=0.3, tag="sw2")
 check("two Swarm slots together stay finite", np.isfinite(two).all() and np.abs(two).max() < 1.0)
 
+# Unison Voices > 1 must not silence the Bagpipe / Swarm sources (their step branches hung on the UNI-ALL else-if chain)
+for nm, base_, fn in (("Bagpipe", BPBASE, lambda ex: bp(ex, tag="bpu")), ("Swarm", SWBASE, lambda ex: sw(ex, tag="swu"))):
+    u1 = fn([]); k = "uvox"
+    u3 = render(base_ + [P(0, "uvox", 3), P(0, "udet", 0.2)], note=57, hold=0.8, tail=0.2, tag="u3")[:, 0]
+    check("%s with Unison Voices 3 is audible (like with 1)" % nm, rms(win(u3, 0.2, 0.7)) > 0.5 * rms(win(u1, 0.2, 0.7)), "%.3f vs %.3f" % (rms(win(u3, 0.2, 0.7)), rms(win(u1, 0.2, 0.7))))
+
 print("all passed" if not failures else "%d FAILED" % failures)
 sys.exit(1 if failures else 0)

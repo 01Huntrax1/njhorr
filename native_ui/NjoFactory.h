@@ -12,4 +12,7 @@ namespace njo
     // Writes the 16 bit WAV files into <root>/Wavetables/Factory the first time (a marker file remembers it, so files the user
     // deleted do not come back). Returns the number of files written.
     int installFactoryWavetables (const juce::File& root);
+
+    // Writes the factory presets (NjoFactoryPresets.h) into <root>/Presets/Factory/<Folder>/ the first time (marker file .factory-1, like the wavetables). Returns the number of files written.
+    int installFactoryPresets (const juce::File& root);
 }

@@ -348650,9 +348650,9 @@ namespace performer
             Vector<float, 2>  jw_1;
             Vector<float, 2>  sw;
             Vector<float, 2>  fw;
-            Vector<float, 2>  uw;
             Vector<float, 2>  bw;
             Vector<float, 2>  sw_0;
+            Vector<float, 2>  uw;
             int32_t  fst;
             float  fe;
             _Eisenpuls_Synth_EnvR  fr;
@@ -349249,6 +349249,26 @@ namespace performer
                                                                                                     sR = fw[int32_t {1}];
                                                                                                     stereo = true;
                                                                                                 }
+                                                                                                else
+                                                                                                {
+                                                                                                    if (ty == int32_t {13})
+                                                                                                    {
+                                                                                                        bw = _Eisenpuls_Synth__bpStep (_state, i, o, freq);
+                                                                                                        sL = bw[int32_t {0}];
+                                                                                                        sR = bw[int32_t {1}];
+                                                                                                        stereo = true;
+                                                                                                    }
+                                                                                                    else
+                                                                                                    {
+                                                                                                        if (ty == int32_t {14})
+                                                                                                        {
+                                                                                                            sw_0 = _Eisenpuls_Synth__swStep (_state, i, o, freq);
+                                                                                                            sL = sw_0[int32_t {0}];
+                                                                                                            sR = sw_0[int32_t {1}];
+                                                                                                            stereo = true;
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
                                                                                             }
                                                                                         }
                                                                                     }
@@ -349269,26 +349289,6 @@ namespace performer
                                             sL = uw[int32_t {0}];
                                             sR = uw[int32_t {1}];
                                             stereo = true;
-                                        }
-                                        else
-                                        {
-                                            if (ty == int32_t {13})
-                                            {
-                                                bw = _Eisenpuls_Synth__bpStep (_state, i, o, freq);
-                                                sL = bw[int32_t {0}];
-                                                sR = bw[int32_t {1}];
-                                                stereo = true;
-                                            }
-                                            else
-                                            {
-                                                if (ty == int32_t {14})
-                                                {
-                                                    sw_0 = _Eisenpuls_Synth__swStep (_state, i, o, freq);
-                                                    sL = sw_0[int32_t {0}];
-                                                    sR = sw_0[int32_t {1}];
-                                                    stereo = true;
-                                                }
-                                            }
                                         }
                                         fst = _state.voices[std__intrinsics___wrap_8 (i)].fstage[std__intrinsics___wrap_8 (o)];
                                         fe = _state.voices[std__intrinsics___wrap_8 (i)].fenv[std__intrinsics___wrap_8 (o)];
@@ -396326,109 +396326,6 @@ namespace performer
             return _temp;
         }
 
-        Vector<float, 2> _Eisenpuls_Synth__uniGeneric (_Eisenpuls_Synth_State& _state, int32_t vi, int32_t o, float sL, float sR, bool stereo) noexcept
-        {
-            int32_t  vo;
-            int32_t  bb;
-            int32_t  n;
-            float  m;
-            float  sd;
-            int32_t  pos;
-            float  wnd;
-            float  invW;
-            float  udr;
-            float  oL;
-            float  oR;
-            int32_t  j;
-            int32_t  si;
-            float  _temp;
-            float  _temp_0;
-            float  ratio;
-            float  v;
-            int32_t  pi2;
-            float  phi;
-            float  sn;
-            float  w1;
-            float  w2;
-            float  p2;
-            float  _temp_1;
-            float  _temp_2;
-            float  _temp_3;
-            Vector<float, 2>  _temp_4;
-
-            vo = intrinsics::add (intrinsics::multiply (vi, int32_t {6}), o);
-            bb = intrinsics::multiply (vo, int32_t {4096});
-            n = intrinsics::clamp (_state.uniCnt[std__intrinsics___wrap_8 (o)], int32_t {1}, int32_t {16});
-            m = stereo ? ((sL + sR) * 0.5f) : sL;
-            sd = stereo ? ((sL - sR) * 0.5f) : 0.0f;
-            pos = _state.gUniPos[std__intrinsics___wrap_64 (vo)];
-            wnd = intrinsics::clamp (0.035f * static_cast<float> (1.0 * g__frequency), 256.0f, 3800.0f);
-            invW = 1.0f / wnd;
-            udr = intrinsics::clamp (_Eisenpuls_Synth__opv (_state, o, int32_t {28}), 0.0f, 1.0f) * 0.007f;
-            oL = 0.0f;
-            oR = 0.0f;
-            _state.gUniBuf[std__intrinsics___wrap_196608 (intrinsics::add (bb, pos))] = m;
-            {
-                j = int32_t {0};
-                for (;;)
-                {
-                    if  (! (j < n))
-                    {
-                        break;
-                    }
-                    si = intrinsics::add (intrinsics::multiply (o, int32_t {16}), j);
-                    _temp = _state.uniRatio[std__intrinsics___wrap_128 (si)];
-                    _temp_0 = udr;
-                    ratio = _temp * (1.0f + (_temp_0 * _Eisenpuls_Synth__uniDriftRaw (_state, vi, o, j, udr > 0.0f)));
-                    v = m;
-                    if (intrinsics::abs (ratio - 1.0f) > 0.00005f)
-                    {
-                        pi2 = intrinsics::add (intrinsics::multiply (vo, int32_t {16}), j);
-                        phi = _state.gUniPh[std__intrinsics___wrap_1024 (pi2)] + ((1.0f - ratio) * invW);
-                        phi = (phi - intrinsics::floor (phi));
-                        _state.gUniPh[std__intrinsics___wrap_1024 (pi2)] = phi;
-                        sn = intrinsics::sin (3.1415927f * phi);
-                        w1 = sn * sn;
-                        w2 = 1.0f - w1;
-                        p2 = phi + 0.5f;
-                        if (p2 >= 1.0f)
-                        {
-                            p2 = (p2 - 1.0f);
-                        }
-                        _temp_1 = _Eisenpuls_Synth__uniTap (_state, bb, pos, (phi * wnd) + 2.0f);
-                        _temp_2 = _temp_1 * w1;
-                        _temp_3 = _Eisenpuls_Synth__uniTap (_state, bb, pos, (p2 * wnd) + 2.0f);
-                        v = (_temp_2 + (_temp_3 * w2));
-                    }
-                    oL = (oL + (v * _state.uniGL[std__intrinsics___wrap_128 (si)]));
-                    oR = (oR + (v * _state.uniGR[std__intrinsics___wrap_128 (si)]));
-                    {
-                        intrinsics::addTo (j, 1);
-                    }
-                }
-            }
-            _state.gUniPos[std__intrinsics___wrap_64 (vo)] = (intrinsics::add (pos, int32_t {1}) & int32_t {4095});
-            _temp_4[int32_t {0}] = (oL + sd);
-            _temp_4[int32_t {1}] = (oR - sd);
-            return _temp_4;
-        }
-
-        float _Eisenpuls_Synth__uniTap (_Eisenpuls_Synth_State& _state, int32_t bb, int32_t pos, float d) noexcept
-        {
-            float  p;
-            int32_t  i;
-            float  fr;
-            float  a;
-            float  b;
-
-            p = static_cast<float> (pos) - d;
-            i = static_cast<int32_t> (intrinsics::floor (p));
-            fr = p - static_cast<float> (i);
-            a = _state.gUniBuf[std__intrinsics___wrap_196608 (intrinsics::add (bb, i & int32_t {4095}))];
-            b = _state.gUniBuf[std__intrinsics___wrap_196608 (intrinsics::add (bb, intrinsics::add (i, int32_t {1}) & int32_t {4095}))];
-            return a + ((b - a) * fr);
-        }
-
         Vector<float, 2> _Eisenpuls_Synth__bpStep (_Eisenpuls_Synth_State& _state, int32_t vi, int32_t o, float freq) noexcept
         {
             int32_t  sb;
@@ -397036,6 +396933,109 @@ namespace performer
         void _Eisenpuls_Synth__swPut (_Eisenpuls_Synth_State& _state, int32_t vi, int32_t i, float v) noexcept
         {
             _state.voices[std__intrinsics___wrap_8 (vi)].sws[std__intrinsics___wrap_1024 (i)] = v;
+        }
+
+        Vector<float, 2> _Eisenpuls_Synth__uniGeneric (_Eisenpuls_Synth_State& _state, int32_t vi, int32_t o, float sL, float sR, bool stereo) noexcept
+        {
+            int32_t  vo;
+            int32_t  bb;
+            int32_t  n;
+            float  m;
+            float  sd;
+            int32_t  pos;
+            float  wnd;
+            float  invW;
+            float  udr;
+            float  oL;
+            float  oR;
+            int32_t  j;
+            int32_t  si;
+            float  _temp;
+            float  _temp_0;
+            float  ratio;
+            float  v;
+            int32_t  pi2;
+            float  phi;
+            float  sn;
+            float  w1;
+            float  w2;
+            float  p2;
+            float  _temp_1;
+            float  _temp_2;
+            float  _temp_3;
+            Vector<float, 2>  _temp_4;
+
+            vo = intrinsics::add (intrinsics::multiply (vi, int32_t {6}), o);
+            bb = intrinsics::multiply (vo, int32_t {4096});
+            n = intrinsics::clamp (_state.uniCnt[std__intrinsics___wrap_8 (o)], int32_t {1}, int32_t {16});
+            m = stereo ? ((sL + sR) * 0.5f) : sL;
+            sd = stereo ? ((sL - sR) * 0.5f) : 0.0f;
+            pos = _state.gUniPos[std__intrinsics___wrap_64 (vo)];
+            wnd = intrinsics::clamp (0.035f * static_cast<float> (1.0 * g__frequency), 256.0f, 3800.0f);
+            invW = 1.0f / wnd;
+            udr = intrinsics::clamp (_Eisenpuls_Synth__opv (_state, o, int32_t {28}), 0.0f, 1.0f) * 0.007f;
+            oL = 0.0f;
+            oR = 0.0f;
+            _state.gUniBuf[std__intrinsics___wrap_196608 (intrinsics::add (bb, pos))] = m;
+            {
+                j = int32_t {0};
+                for (;;)
+                {
+                    if  (! (j < n))
+                    {
+                        break;
+                    }
+                    si = intrinsics::add (intrinsics::multiply (o, int32_t {16}), j);
+                    _temp = _state.uniRatio[std__intrinsics___wrap_128 (si)];
+                    _temp_0 = udr;
+                    ratio = _temp * (1.0f + (_temp_0 * _Eisenpuls_Synth__uniDriftRaw (_state, vi, o, j, udr > 0.0f)));
+                    v = m;
+                    if (intrinsics::abs (ratio - 1.0f) > 0.00005f)
+                    {
+                        pi2 = intrinsics::add (intrinsics::multiply (vo, int32_t {16}), j);
+                        phi = _state.gUniPh[std__intrinsics___wrap_1024 (pi2)] + ((1.0f - ratio) * invW);
+                        phi = (phi - intrinsics::floor (phi));
+                        _state.gUniPh[std__intrinsics___wrap_1024 (pi2)] = phi;
+                        sn = intrinsics::sin (3.1415927f * phi);
+                        w1 = sn * sn;
+                        w2 = 1.0f - w1;
+                        p2 = phi + 0.5f;
+                        if (p2 >= 1.0f)
+                        {
+                            p2 = (p2 - 1.0f);
+                        }
+                        _temp_1 = _Eisenpuls_Synth__uniTap (_state, bb, pos, (phi * wnd) + 2.0f);
+                        _temp_2 = _temp_1 * w1;
+                        _temp_3 = _Eisenpuls_Synth__uniTap (_state, bb, pos, (p2 * wnd) + 2.0f);
+                        v = (_temp_2 + (_temp_3 * w2));
+                    }
+                    oL = (oL + (v * _state.uniGL[std__intrinsics___wrap_128 (si)]));
+                    oR = (oR + (v * _state.uniGR[std__intrinsics___wrap_128 (si)]));
+                    {
+                        intrinsics::addTo (j, 1);
+                    }
+                }
+            }
+            _state.gUniPos[std__intrinsics___wrap_64 (vo)] = (intrinsics::add (pos, int32_t {1}) & int32_t {4095});
+            _temp_4[int32_t {0}] = (oL + sd);
+            _temp_4[int32_t {1}] = (oR - sd);
+            return _temp_4;
+        }
+
+        float _Eisenpuls_Synth__uniTap (_Eisenpuls_Synth_State& _state, int32_t bb, int32_t pos, float d) noexcept
+        {
+            float  p;
+            int32_t  i;
+            float  fr;
+            float  a;
+            float  b;
+
+            p = static_cast<float> (pos) - d;
+            i = static_cast<int32_t> (intrinsics::floor (p));
+            fr = p - static_cast<float> (i);
+            a = _state.gUniBuf[std__intrinsics___wrap_196608 (intrinsics::add (bb, i & int32_t {4095}))];
+            b = _state.gUniBuf[std__intrinsics___wrap_196608 (intrinsics::add (bb, intrinsics::add (i, int32_t {1}) & int32_t {4095}))];
+            return a + ((b - a) * fr);
         }
 
         int32_t std__intrinsics___wrap_18 (int32_t n) noexcept

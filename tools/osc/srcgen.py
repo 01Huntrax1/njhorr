@@ -2,6 +2,8 @@
 import os, re
 import layout as L
 
+UNIANCHOR = "                    if (ty != 0 && ty != 4 && uniCnt.at (o) > 1)   // UNI-ALL: the sources without their own unison\n"   # the step branches of a source must come BEFORE this block (else-if chain), or unison > 1 skips the source
+
 def table(K, idx, n=16):
     v = [(0.0, 1.0)] * n
     out = [0.0] * n; hi = [1.0] * n
@@ -35,7 +37,7 @@ def install(patch, after, tag, K, idfn, dstbase, dsp, voice, noteon, stepcall, s
         s = s.replace(old, new)
     rep(after, after + noteon)
     if stepcall not in s:
-        rep("\n                    // ----- filter envelope of the slot -----\n", "\n" + stepcall + "\n                    // ----- filter envelope of the slot -----\n")
+        rep(UNIANCHOR, stepcall + "\n" + UNIANCHOR)
     for old, new in extras:
         if new not in s:
             assert s.count(old) == 1, (old[:60], s.count(old))

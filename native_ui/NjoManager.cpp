@@ -231,6 +231,7 @@ ManagerBar::Impl::Impl (ManagerBar& o, Ctx& c, SoundMemory& mem, juce::Component
     // first start: Wavetables/Factory/*.wav, written in the background so the editor opens at once (the marker file is written last)
     if (! c.be.rootFolder().getChildFile ("Wavetables/Factory/.factory-1").existsAsFile())
         juce::Thread::launch ([root = c.be.rootFolder()] { installFactoryWavetables (root); });
+    installFactoryPresets (c.be.rootFolder());   // first start: Presets/Factory/<Folder>/*.njopreset (a few small files, so not in the background)
     for (auto* b : { &prev, &nameBtn, &next, &save, &vault }) owner.addAndMakeVisible (*b);
     prev.onClick = [this] { presetStep (-1); };
     next.onClick = [this] { presetStep (1); };

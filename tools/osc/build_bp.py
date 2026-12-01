@@ -277,5 +277,5 @@ STEP = '''                    else if (ty == 13)
 '''
 srcgen.install(PATCH, "                sfNoteOn (v, o, vel);\n", "BP", L.BP, L.bp_id, L.BP_DST_BASE, DSP,
                "        float[2048]   bps;    // Bagpipe source: state, slot * 192\n        float[131072] bpd;    // Bagpipe source: delay lines, slot * 18432\n",
-               "                bpNoteOn (v, o);\n", STEP, "bpSet", "bpP", "tools/osc/build_bp.py", "NjoBp.h", "bp", L.BP_BASE, L.BP_STRIDE)
+               "                bpNoteOn (v, o);\n", STEP, "bpSet", "bpP", "tools/osc/build_bp.py", "NjoBp.h", "bp", L.BP_BASE, L.BP_STRIDE, dmax=False)
 print("ok")

@@ -74297,14 +74297,6 @@ processor Eisenpuls_Synth
                         stereo = true;
                     }
 
-                    if (ty != 0 && ty != 4 && uniCnt.at (o) > 1)   // UNI-ALL: the sources without their own unison
-                    {
-                        float<2> uw = uniGeneric (i, o, sL, sR, stereo);
-                        sL = uw[0];
-                        sR = uw[1];
-                        stereo = true;
-                    }
-
                     else if (ty == 13)
                     {
                         float<2> bw = bpStep (i, o, freq);
@@ -74318,6 +74310,14 @@ processor Eisenpuls_Synth
                         float<2> sw = swStep (i, o, freq);
                         sL = sw[0];
                         sR = sw[1];
+                        stereo = true;
+                    }
+
+                    if (ty != 0 && ty != 4 && uniCnt.at (o) > 1)   // UNI-ALL: the sources without their own unison
+                    {
+                        float<2> uw = uniGeneric (i, o, sL, sR, stereo);
+                        sL = uw[0];
+                        sR = uw[1];
                         stereo = true;
                     }
 

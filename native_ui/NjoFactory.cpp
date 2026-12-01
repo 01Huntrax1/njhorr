@@ -1,4 +1,5 @@
 #include "NjoFactory.h"
+#include "NjoFactoryPresets.h"
 #include <cmath>
 #include <complex>
 
@@ -237,6 +238,23 @@ namespace njo
             if (! f.existsAsFile() && writeWav (f, t.samples)) ++n;
         }
         marker.replaceWithText ("factory wavetables installed; delete this file to install them again\n");
+        return n;
+    }
+
+    int installFactoryPresets (const juce::File& root)
+    {
+        auto dir = root.getChildFile ("Presets").getChildFile ("Factory");
+        auto marker = dir.getChildFile (".factory-1");
+        if (marker.existsAsFile()) return 0;
+        if (! dir.createDirectory()) return 0;
+        int n = 0;
+        for (auto& p : kFactoryPresets)
+        {
+            auto d = dir.getChildFile (p.folder);
+            auto f = d.getChildFile (juce::String (p.name) + ".njopreset");
+            if (d.createDirectory() && ! f.existsAsFile() && f.replaceWithText (p.json)) ++n;
+        }
+        marker.replaceWithText ("factory presets installed; delete this file to install them again\n");
         return n;
     }
 }

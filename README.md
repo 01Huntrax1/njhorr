@@ -24,6 +24,10 @@ Edit patch/Eisenpuls_Synth.cmajor or patch/index.js, then generate into a separa
 - PRESET bar under the title: previous / next, the preset name (click: dropdown with folders, save, rename, move, delete, favorites), SAVE.
 - VAULT (dropdown): samples and wavetables you load into any oscillator are added automatically; add more files, rename, delete, and load them into Sampler 1/2 or Wavetable 1-3. A preset remembers which vault file each oscillator used.
 
+## Factory presets (`tools/presets/build_presets.py`)
+18 presets in 5 folders (Basses, Leads, Pads, Plucks, Textures) that show the newer sources and effects: Swarm (Sub, Growl, Lead, Pad, Frozen, Whisper), Bagpipe (Highland Piper, Cathedral), Kick 808, Reed Bass, JP Super Lead, Glass Additive, Karplus Pluck, Lute, Handbell, Modal Tom and two Filter Table effect patches (LFO sweep, key sync with an envelope on the Frame). The script writes `presets/<Folder>/<Name>.njopreset` and `native_ui/NjoFactoryPresets.h`; the plugin writes them once into `Documents/Njohrr/Presets/Factory/<Folder>/` on the first start (marker `.factory-1`, `installFactoryPresets` in `NjoFactory.cpp`, delete the marker to get them back). Parameters are named like in the plugin ("OSC 1 Swarm Order", mod slots by Dest name); what a preset does not name loads as Init. Test: `tools/presets/test_presets.py --host <dsp_host>` (ids and ranges, every preset renders finite, audible and without clipping).
+- Found while making them: Bagpipe and Swarm were silent with Unison Voices > 1 (their step branches hung on the else-if chain behind the generic unison block). Fixed by `tools/osc/fix_src_unison.py`; `srcgen.py` now inserts source branches in front of that block. Tests in `tools/osc/test_osc.py`.
+
 ## Folders (Preset Bank and Sound Vault)
 Inside the plugin the managers work on real folders in your Documents folder:
 
