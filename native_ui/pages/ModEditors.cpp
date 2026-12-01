@@ -10,6 +10,7 @@
 #include "../NjoA3Bank.h"
 #include "../NjoSeqPresets.h"
 #include "../NjoMelodicPresets.h"
+#include "../NjoMorse.h"
 #include "InspPanel.h"
 #include "MidiFxEditors.h"
 #include "PresetBrowserUi.h"
@@ -1765,13 +1766,47 @@ namespace njo
         struct LaneInfo { const char* name; int lo, hi, dflt; };
         static constexpr LaneInfo lanes[6] = { { "NOTE", -24, 24, 0 }, { "VELOCITY", 1, 127, 100 }, { "LENGTH", 10, 400, 80 }, { "CHORD", 0, 8, 0 }, { "PROB", 0, 100, 100 }, { "RATCHET", 1, 4, 1 } };
         Ctx& ctx; int pageNo = 0, lane = 0, lastStep = -1, dragRow = -1, setTo = 0;
-        juce::TextButton presetBtn { "PRESETS" };
+        juce::TextButton presetBtn { "PRESETS" }, morseBtn { "MORSE" };
+        juce::String morseInfo;   // the Morse text of the last conversion, shown next to the buttons
         explicit MelodicEditor (Ctx& c) : ctx (c)
         {
             ctx.addListener (this); presetBtn.onClick = [this] { showPresets(); }; addAndMakeVisible (presetBtn);
+            morseBtn.onClick = [this] { showMorse(); }; addAndMakeVisible (morseBtn);
         }
         ~MelodicEditor() override { ctx.removeListener (this); }
-        void resized() override { auto r = chipRect (5); presetBtn.setBounds (juce::roundToInt (r.getRight ()) + 12, juce::roundToInt (r.getY()), 72, 14); }
+        void resized() override
+        {
+            auto r = chipRect (5); const int x = juce::roundToInt (r.getRight()) + 12, y = juce::roundToInt (r.getY());
+            presetBtn.setBounds (x, y, 72, 14); morseBtn.setBounds (x + 78, y, 60, 14);
+        }
+        // text -> Morse code -> steps (NjoMorse.h): the pattern replaces the steps of the Melodic mode
+        void showMorse()
+        {
+            static juce::String lastText = "SOS"; static int lastTiming = 1, lastPitch = 1;
+            auto* w = new juce::AlertWindow ("Text to Morse code", "Every dit and dah becomes a step; the pattern replaces the 64 steps of this mode (up to 64 steps, the rest of the text is cut).", juce::MessageBoxIconType::NoIcon, this);
+            w->addTextEditor ("text", lastText, "Text");
+            w->addComboBox ("timing", { "Compact: one step per signal", "Exact: one step per time unit (real Morse rhythm)" }, "Timing");
+            w->addComboBox ("pitch", { "Dah on the same note", "Dah a fifth above the dit", "Dah an octave above the dit", "Dah a fourth below the dit" }, "Pitch");
+            w->getComboBoxComponent ("timing")->setSelectedItemIndex (lastTiming); w->getComboBoxComponent ("pitch")->setSelectedItemIndex (lastPitch);
+            w->addButton ("Make steps", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
+            w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w] (int res)
+            {
+                if (res != 1) return;
+                lastText = w->getTextEditorContents ("text"); lastTiming = w->getComboBoxComponent ("timing")->getSelectedItemIndex(); lastPitch = w->getComboBoxComponent ("pitch")->getSelectedItemIndex();
+                njo::morse::Options o; o.compact = lastTiming == 0; o.dahPitch = lastPitch;
+                auto m = njo::morse::toSteps (lastText.toStdString(), o);
+                njo::melpre::Preset p; p.group = "Morse"; p.name = lastText.substring (0, 24);
+                for (int k = 0; k < 64; ++k)
+                {
+                    auto u = (size_t) k; const bool have = k < m.used;
+                    p.note[u] = have ? m.steps[u].note : 0; p.vel[u] = have ? m.steps[u].vel : 100; p.length[u] = have ? m.steps[u].length : 80;
+                    p.chord[u] = 0; p.prob[u] = 100; p.ratchet[u] = 1; p.gate[u] = have && m.steps[u].gate ? 1 : 0;
+                }
+                p.len = m.used;
+                morseInfo = juce::String (m.morse) + (m.truncated ? "   (CUT AT 64 STEPS)" : "");
+                apply (p);
+            }), true);
+        }
         void apply (const njo::melpre::Preset& p)
         {
             auto put = [this] (int id, int v) { ctx.begin (id); ctx.set (id, (float) v); ctx.end (id); };
@@ -1816,6 +1851,11 @@ namespace njo
         {
             auto a = bars(); int len = lenOf(); float sw = a.getWidth() / 16.0f; const int off = pageNo * 16; const auto& li = lanes[lane];
             g.setColour (juce::Colour (0xff0c0d0e)); g.fillRoundedRectangle (getLocalBounds().toFloat(), 4.0f);
+            if (morseInfo.isNotEmpty())
+            {
+                g.setColour (dim.withAlpha (0.9f)); g.setFont (font (8.0f));
+                g.drawText (morseInfo, morseBtn.getRight() + 8, morseBtn.getY(), getWidth() - morseBtn.getRight() - 12, morseBtn.getHeight(), juce::Justification::centredLeft, true);
+            }
             for (int i = 0; i < 6; ++i)
             {
                 auto cr = chipRect (i); bool sel = i == lane;
