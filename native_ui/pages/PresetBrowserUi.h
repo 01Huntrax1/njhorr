@@ -34,6 +34,7 @@ namespace njo::pbrowse
             g.fillAll (juce::Colours::black.withAlpha (0.55f));
             paintCard (g, panel.toFloat());
             g.setColour (red); g.setFont (impact (12.0f)); g.drawText (src.title.toUpperCase(), panel.getX() + 14, panel.getY() + 8, 300, 18, juce::Justification::centredLeft);
+            if (! wave.isEmpty()) paintWave (g);
             g.setColour (dim); g.setFont (font (9.0f));
             g.drawText (juce::String ((int) shown.size()) + " of " + juce::String ((int) all.size()) + "   -   click = load (audition), double click / Enter = keep, star = favourite, right click = more",
                         panel.getX() + 14, panel.getBottom() - 20, panel.getWidth() - 28, 14, juce::Justification::centredLeft);
@@ -46,7 +47,9 @@ namespace njo::pbrowse
             auto bot = r.removeFromBottom (28); r.removeFromBottom (22);
             auto tb = top; const int bw = 74; for (int i = 3; i >= 0; --i) { btns[(size_t) i]->setBounds (tb.removeFromRight (bw + (i == 3 ? 10 : 0)).reduced (2, 0)); }
             search.setBounds (tb.reduced (2, 2));
-            views.setBounds (r.removeFromLeft (190)); r.removeFromLeft (6); items.setBounds (r);
+            views.setBounds (r.removeFromLeft (190)); r.removeFromLeft (6);
+            if (src.peaks) { wave = r.removeFromBottom (74); r.removeFromBottom (6); }
+            items.setBounds (r);
             int x = bot.getRight();
             for (int i = btns.size() - 1; i >= 4; --i) { auto* b = btns[i]; const int w = (b->text == "LOAD" || b->text == "CANCEL") ? 90 : 110; b->setBounds (x - w, bot.getY(), w - 4, bot.getHeight()); x -= w; }
         }
@@ -82,7 +85,7 @@ namespace njo::pbrowse
 
         Source src; State state; std::vector<Item> all, shown; std::function<void()> restore; View view;
         std::vector<View> viewList; std::vector<juce::String> viewLabels; bool rebuilding = false, audition = true, applied = false, committed = false;
-        juce::String lastId; juce::Rectangle<int> panel;
+        juce::String lastId; juce::Rectangle<int> panel, wave; std::map<juce::String, std::vector<float>> peakCache; juce::String waveId;
         ViewModel viewModel { *this };
         juce::ListBox views, items; juce::TextEditor search; juce::OwnedArray<Btn> btns; Btn* auditBtn = nullptr;
 
@@ -108,7 +111,32 @@ namespace njo::pbrowse
             if (e.mods.isPopupMenu()) { items.selectRow (row); contextMenu (shown[(size_t) row]); return; }
             if (e.x < 26) { state.toggleFav (src.key, shown[(size_t) row].id); state.save (src.root); refreshKeep(); }
         }
-        void selectedRowsChanged (int row) override { if (row >= 0 && row < (int) shown.size() && audition && ! rebuilding) load (shown[(size_t) row]); }
+        void selectedRowsChanged (int row) override
+        {
+            if (src.peaks) { waveId = row >= 0 && row < (int) shown.size() ? shown[(size_t) row].id : juce::String(); repaint (wave.expanded (2)); }
+            if (row >= 0 && row < (int) shown.size() && audition && ! rebuilding) load (shown[(size_t) row]);
+        }
+        void paintWave (juce::Graphics& g)
+        {
+            auto r = wave.toFloat(); g.setColour (juce::Colour (0xff0c0d0e)); g.fillRoundedRectangle (r, 3.0f);
+            g.setColour (juce::Colour (0xff2a2d31)); g.drawRoundedRectangle (r.reduced (0.5f), 3.0f, 1.0f);
+            const Item* sel = nullptr; for (auto& it : shown) if (it.id == waveId) { sel = &it; break; }
+            if (sel == nullptr) { g.setColour (dim); g.setFont (font (10.0f)); g.drawText ("select a file to see its waveform", wave, juce::Justification::centred); return; }
+            auto it = peakCache.find (sel->id);
+            if (it == peakCache.end()) it = peakCache.emplace (sel->id, src.peaks (*sel, 400)).first;
+            auto& pk = it->second; const int n = (int) pk.size() / 2;
+            if (n < 2) { g.setColour (dim); g.setFont (font (10.0f)); g.drawText ("no preview for this file", wave, juce::Justification::centred); return; }
+            auto in = r.reduced (6.0f, 6.0f); const float mid = in.getCentreY(), hh = in.getHeight() * 0.5f;
+            g.setColour (dim.withAlpha (0.35f)); g.drawHorizontalLine ((int) mid, in.getX(), in.getRight());
+            g.setColour (juce::Colour (0xff6fd0ff));
+            for (int i = 0; i < n; ++i)
+            {
+                const float x = in.getX() + in.getWidth() * (float) i / (float) (n - 1);
+                const float lo = juce::jlimit (-1.0f, 1.0f, pk[(size_t) (2 * i)]), hi = juce::jlimit (-1.0f, 1.0f, pk[(size_t) (2 * i + 1)]);
+                g.drawVerticalLine ((int) x, mid - hi * hh, juce::jmax (mid - hi * hh + 1.0f, mid - lo * hh));
+            }
+            g.setColour (ink); g.setFont (font (9.0f, true)); g.drawText (sel->name, wave.reduced (10, 3), juce::Justification::topLeft);
+        }
         void listBoxItemDoubleClicked (int row, const juce::MouseEvent&) override { if (row >= 0 && row < (int) shown.size()) { load (shown[(size_t) row]); commit(); } }
         void returnKeyPressed (int) override { commit(); }
         void textEditorTextChanged (juce::TextEditor&) override { refresh(); }

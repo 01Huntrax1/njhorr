@@ -1,6 +1,7 @@
 // The preset bar and its dropdown menus (preset browser, sound vault) in the style of Tone2 Icarus: click the name, pick from nested folder menus.
 // Files: <Backend::rootFolder()>/{Presets,Samples,Wavetables}; the preset file format is shared with the web UI (NjoManagerStore.h).
 #include <set>
+#include <juce_audio_formats/juce_audio_formats.h>
 #include "NjoManager.h"
 #include "pages/PresetBrowserUi.h"
 #include "NjoFactory.h"
@@ -1110,6 +1111,48 @@ void ManagerBar::Impl::showVaultBrowser (int kind, int osc, juce::Component* anc
     s.list = [this, alivePtr, kind] { std::vector<njo::pbrowse::Item> L; if (! *alivePtr) return L; libRefresh();
                                       for (auto& r : lib) if (r.kind == kind) L.push_back ({ r.id, r.label, r.folder, true }); return L; };
     s.apply = [this, alivePtr, osc] (const njo::pbrowse::Item& it) { if (! *alivePtr || it.id.isEmpty()) return false; libLoad (it.id, osc); return true; };
+    // audition = the file is loaded into the oscillator (play notes); cancel puts the previous sound back
+    s.snapshot = [this, alivePtr, kind, osc]
+    {
+        struct Prev { bool had = false; juce::String name, libId; std::vector<float> d, dr; SlotRef ref; bool hadRef = false; };
+        auto prev = std::make_shared<Prev>();
+        if (auto* sl = memory.get ((SoundMemory::Kind) kind, osc)) { prev->had = true; prev->name = sl->name; prev->libId = sl->libId; prev->d = sl->data; prev->dr = sl->dataR; }
+        auto key = slotKey (kind, osc);
+        auto it = slotLib.find (key); if (it != slotLib.end()) { prev->hadRef = true; prev->ref = it->second; }
+        return std::function<void()> ([this, alivePtr, kind, osc, prev, key]
+        {
+            if (! *alivePtr) return;
+            if (prev->had) memory.set ((SoundMemory::Kind) kind, osc, prev->name, prev->libId, prev->d, prev->dr); else memory.clear ((SoundMemory::Kind) kind, osc);
+            if (prev->hadRef) slotLib[key] = prev->ref; else slotLib.erase (key);
+            saveSlots(); memSig = signature(); presetDirty();
+        });
+    };
+    s.peaks = [this, alivePtr] (const njo::pbrowse::Item& it, int n)
+    {
+        std::vector<float> out;
+        if (! *alivePtr) return out;
+        auto* r = findLib (it.id); if (! r) return out;
+        juce::AudioFormatManager fm; fm.registerBasicFormats();
+        std::unique_ptr<juce::AudioFormatReader> rd (fm.createReaderFor (store.fileFor (*r)));
+        if (! rd || rd->lengthInSamples < 2 || n < 2) return out;
+        out.assign ((size_t) (2 * n), 0.0f);
+        const juce::int64 len = rd->lengthInSamples; juce::AudioBuffer<float> buf (1, 4096);
+        for (int b = 0; b < n; ++b)
+        {
+            const juce::int64 a = len * b / n, e = juce::jmax (a + 1, len * (b + 1) / n);
+            float lo = 1, hi = -1; const juce::int64 step = juce::jmax<juce::int64> (1, (e - a) / 4096);
+            for (juce::int64 pos = a; pos < e; pos += juce::jmax<juce::int64> (4096, step))
+            {
+                const int cnt = (int) juce::jmin<juce::int64> (4096, e - pos);
+                rd->read (&buf, 0, cnt, pos, true, false);
+                const float* p = buf.getReadPointer (0);
+                for (int i = 0; i < cnt; i += (int) juce::jmin<juce::int64> (step, 64)) { lo = juce::jmin (lo, p[i]); hi = juce::jmax (hi, p[i]); }
+            }
+            if (lo > hi) lo = hi = 0;
+            out[(size_t) (2 * b)] = lo; out[(size_t) (2 * b + 1)] = hi;
+        }
+        return out;
+    };
     s.rename = [this, alivePtr] (const njo::pbrowse::Item& it, const juce::String& n) { return *alivePtr && libRenameId (it.id, n); };
     s.remove = [this, alivePtr] (const njo::pbrowse::Item& it) { return *alivePtr && libDeleteId (it.id); };
     s.move = [this, alivePtr, kind] (const njo::pbrowse::Item& it, const juce::String& folder)

@@ -27,6 +27,7 @@ namespace njo::pbrowse
         std::function<void()> reveal;
         juce::String moreLabel; std::function<void()> more;      // an extra button (the synth presets: the classic menu with the folder management)                              // open the folder in the file manager
         juce::String defaultName = "My preset";
+        std::function<std::vector<float> (const Item&, int buckets)> peaks;   // optional waveform preview: 2*buckets values (min, max per bucket, -1..1); empty vector = nothing to show
     };
 
     // favourites, recents and tags of all sources
