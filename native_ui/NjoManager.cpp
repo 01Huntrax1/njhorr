@@ -1012,6 +1012,7 @@ void ManagerBar::Impl::showVaultMenu (int kind, int osc, juce::Component* anchor
     }
     else menu.addSectionHeader ("Load into OSC " + juce::String (osc + 1));
     menu.addSeparator();
+    if (kind >= 0) mb->item (menu, "Browse...   (search, folders, preview)", [this, kind, tgt, anchor] { showVaultBrowser (kind, tgt, anchor); });
 
     // favourites
     {
@@ -1046,7 +1047,8 @@ void ManagerBar::Impl::showVaultMenu (int kind, int osc, juce::Component* anchor
     }
     menu.addSeparator();
 
-    // add files / manage the file that is loaded in the target oscillator
+    // everything that changes the vault goes into one submenu: add files, the loaded file, folders, show, rescan
+    juce::PopupMenu man;
     {
         juce::PopupMenu add;
         for (auto* area : { "samples", "wavetables" })
@@ -1061,7 +1063,7 @@ void ManagerBar::Impl::showVaultMenu (int kind, int osc, juce::Component* anchor
             });
             add.addSubMenu (juce::String (area) == "samples" ? "to Samples" : "to Wavetables", s2);
         }
-        menu.addSubMenu ("Add files", add);
+        man.addSubMenu ("Add files", add);
     }
     {
         juce::PopupMenu manage; bool anyLoaded = false;
@@ -1076,7 +1078,7 @@ void ManagerBar::Impl::showVaultMenu (int kind, int osc, juce::Component* anchor
             anyLoaded = true;
         }
         if (! anyLoaded) mb->item (manage, "(load a file into OSC " + juce::String (tgt + 1) + " first)", [] {}, false);
-        menu.addSubMenu ("Loaded file of OSC " + juce::String (tgt + 1), manage);
+        man.addSubMenu ("Loaded file of OSC " + juce::String (tgt + 1), manage);
     }
     {
         juce::PopupMenu sub, a, b, c;
@@ -1100,10 +1102,12 @@ void ManagerBar::Impl::showVaultMenu (int kind, int osc, juce::Component* anchor
             a.addSubMenu (nm, aa); b.addSubMenu (nm, bb, nonRoot); c.addSubMenu (nm, cc, nonRoot);
         }
         sub.addSubMenu ("New folder in", a); sub.addSubMenu ("Rename folder", b); sub.addSubMenu ("Delete folder", c);
-        menu.addSubMenu ("Folders", sub);
+        man.addSubMenu ("Folders", sub);
     }
-    mb->item (menu, "Show vault folder", [this, kind, tgt] { openInFileManager (kind == 0 ? "wavetables" : "samples"); });
-    mb->item (menu, "Rescan", [this] { libRefresh(); barInfo (juce::String ((int) lib.size()) + " FILE(S) IN THE VAULT"); });
+    man.addSeparator();
+    mb->item (man, "Show vault folder", [this, kind, tgt] { openInFileManager (kind == 0 ? "wavetables" : "samples"); });
+    mb->item (man, "Rescan", [this] { libRefresh(); barInfo (juce::String ((int) lib.size()) + " FILE(S) IN THE VAULT"); });
+    menu.addSubMenu ("Manage vault", man);
     runMenu (menu, mb, anchor);
 }
 
