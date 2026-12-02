@@ -225,18 +225,31 @@ namespace njo
         return out;
     }
 
+    // folder of a factory wavetable inside Wavetables/Factory
+    juce::String factoryTableFolder (const juce::String& name)
+    {
+        if (name == "PWM" || name == "Hard Sync" || name == "FM Sine" || name == "Resonant Saw") return "Modulated";
+        if (name == "Harmonics" || name == "Odd Harmonics" || name == "Organ" || name == "Vowels") return "Harmonic";
+        return "Basic";
+    }
+
     int installFactoryWavetables (const juce::File& root)
     {
         auto dir = root.getChildFile ("Wavetables").getChildFile ("Factory");
-        auto marker = dir.getChildFile (".factory-1");
+        auto marker = dir.getChildFile (".factory-2"), oldMarker = dir.getChildFile (".factory-1");
         if (marker.existsAsFile()) return 0;
         if (! dir.createDirectory()) return 0;
+        const bool upgrade = oldMarker.existsAsFile();   // version 1 wrote the files flat into Factory: they move into the folders, deleted ones stay deleted
         int n = 0;
         for (auto& t : makeFactoryWavetables())
         {
-            auto f = dir.getChildFile (t.name + ".wav");
-            if (! f.existsAsFile() && writeWav (f, t.samples)) ++n;
+            auto d = dir.getChildFile (factoryTableFolder (t.name));
+            auto f = d.getChildFile (t.name + ".wav"), old = dir.getChildFile (t.name + ".wav");
+            if (! d.createDirectory() || f.existsAsFile()) continue;
+            if (old.existsAsFile()) old.moveFileTo (f);
+            else if (! upgrade && writeWav (f, t.samples)) ++n;
         }
+        root.getChildFile ("Wavetables").getChildFile ("User").createDirectory();   // the place for your own files
         marker.replaceWithText ("factory wavetables installed; delete this file to install them again\n");
         return n;
     }
@@ -556,6 +569,7 @@ namespace njo
             auto f = d.getChildFile (s.name + ".wav");
             if (d.createDirectory() && ! f.existsAsFile() && writeWav (f, s.samples)) ++n;
         }
+        root.getChildFile ("Samples").getChildFile ("User").createDirectory();   // the place for your own files
         marker.replaceWithText ("factory samples installed; delete this file to install them again\n");
         return n;
     }

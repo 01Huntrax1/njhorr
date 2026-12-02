@@ -31,9 +31,17 @@ int main (int argc, char** argv)
     auto root = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("njo_factory_test_" + juce::String (juce::Random::getSystemRandom().nextInt()));
     CHECK (njo::installFactoryWavetables (root) == 14);
     auto dir = root.getChildFile ("Wavetables/Factory");
-    CHECK (dir.getChildFile ("PWM.wav").existsAsFile() && dir.getChildFile ("Vowels.wav").getSize() == 33 * 2048 * 2 + 44);
-    dir.getChildFile ("PWM.wav").deleteFile();
-    CHECK (njo::installFactoryWavetables (root) == 0 && ! dir.getChildFile ("PWM.wav").existsAsFile());   // a deleted file stays deleted
+    CHECK (root.getChildFile ("Wavetables/User").isDirectory());
+    CHECK (dir.getChildFile ("Modulated/PWM.wav").existsAsFile() && dir.getChildFile ("Harmonic/Vowels.wav").getSize() == 33 * 2048 * 2 + 44);
+    dir.getChildFile ("Modulated/PWM.wav").deleteFile();
+    CHECK (njo::installFactoryWavetables (root) == 0 && ! dir.getChildFile ("Modulated/PWM.wav").existsAsFile());
+    // an installation of version 1 (flat files, one deleted): the files move into the folders, the deleted one stays deleted
+    {
+        auto r2 = root.getChildFile ("v1"); auto d2 = r2.getChildFile ("Wavetables/Factory"); d2.createDirectory();
+        d2.getChildFile ("Organ.wav").replaceWithText ("x"); d2.getChildFile ("Saw to Square.wav").replaceWithText ("y"); d2.getChildFile (".factory-1").replaceWithText ("m");
+        CHECK (njo::installFactoryWavetables (r2) == 0);
+        CHECK (d2.getChildFile ("Harmonic/Organ.wav").getSize() == 1 && d2.getChildFile ("Basic/Saw to Square.wav").existsAsFile() && ! d2.getChildFile ("Organ.wav").existsAsFile() && ! d2.getChildFile ("Basic/Sine to Saw.wav").existsAsFile());
+    }   // a deleted file stays deleted
     // factory samples
     {
         auto samples = njo::makeFactorySamples();
