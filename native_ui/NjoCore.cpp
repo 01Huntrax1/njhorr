@@ -1,4 +1,5 @@
 #include "NjoCore.h"
+#include "NjoMfx.h"
 
 namespace njo
 {
@@ -7,6 +8,7 @@ namespace njo
         for (int g = 0; g < kFxTotal; ++g)
             fxTypes[g] = juce::roundToInt (be.getParam (fxSlotId (g)));
         be.addListener (this);
+        mfx = std::make_shared<MfxRack> (*this);
     }
 
     Ctx::~Ctx() { be.removeListener (this); }

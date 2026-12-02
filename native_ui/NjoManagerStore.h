@@ -30,6 +30,7 @@ namespace njo::mgr
         std::map<int, double> params;
         std::map<juce::String, Ref> refs;     // slot key (wt0..wt5, sm0..sm5); absent = null
         juce::var lfo, frq;
+        juce::var mfx;                        // MIDI FX rack: the slots that are not shown (NjoMfx.h); void = only the first slot
     };
 
     struct LibRec

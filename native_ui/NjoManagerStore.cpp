@@ -84,6 +84,7 @@ namespace njo::mgr
         o->setProperty ("refs", juce::var (refs));
         if (! p.lfo.isVoid()) o->setProperty ("lfo", p.lfo);
         if (! p.frq.isVoid()) o->setProperty ("frq", p.frq);
+        if (! p.mfx.isVoid()) o->setProperty ("mfx", p.mfx);
         return juce::JSON::toString (juce::var (o), true);
     }
 
@@ -110,6 +111,7 @@ namespace njo::mgr
                     out.refs[kv.name.toString()] = { r->getProperty ("name").toString(), (juce::int64) r->getProperty ("size"), r->getProperty ("folder").toString(), r->getProperty ("hash").toString() };
         out.lfo = o->getProperty ("lfo");
         out.frq = o->getProperty ("frq");
+        out.mfx = o->getProperty ("mfx");
         return true;
     }
 

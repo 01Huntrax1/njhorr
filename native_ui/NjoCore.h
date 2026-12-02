@@ -11,6 +11,7 @@ namespace njo
     class LfoShapes;
     class LfoTables;
     class FreqShapes;
+    class MfxRack;
     struct ModSlot { int s = 0, src = 0, dst = 0; float amt = 0; };
 
     class Ctx : private Backend::Listener
@@ -65,6 +66,9 @@ namespace njo
         int selectedSeq = 0;   // step sequencers
         int selectedRnd = 0;   // random modulators
         std::shared_ptr<FreqShapes> freqShapes;
+
+        // MIDI FX rack: six slots (NjoMfx.h), created with the context
+        std::shared_ptr<MfxRack> mfx;
 
     private:
         void paramChanged (int num, float v) override;

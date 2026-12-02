@@ -7733,6 +7733,13 @@ processor Eisenpuls_Synth
     input event float param3925 [[ name: "Arp Rate", min: 0.25, max: 30.0, init: 6.0, unit: "Hz" ]];   // MOD-ARP
     input event float param3926 [[ name: "Arp Gate", min: 0.05, max: 1.0, init: 0.6 ]];   // MOD-ARP
     input event float param3927 [[ name: "Arp Latch", min: 0.0, max: 1.0, init: 0.0, step: 1.0 ]];   // MOD-ARP
+    input event float param7600 [[ name: "MIDI FX Slot", min: 0.0, max: 5.0, init: 0.0, step: 1.0, automatable: false ]];   // MOD-MFX
+    input event float param7601 [[ name: "MIDI FX 1 Oscillators", min: 0.0, max: 63.0, init: 63.0, step: 1.0, automatable: false ]];   // MOD-MFX
+    input event float param7602 [[ name: "MIDI FX 2 Oscillators", min: 0.0, max: 63.0, init: 63.0, step: 1.0, automatable: false ]];   // MOD-MFX
+    input event float param7603 [[ name: "MIDI FX 3 Oscillators", min: 0.0, max: 63.0, init: 63.0, step: 1.0, automatable: false ]];   // MOD-MFX
+    input event float param7604 [[ name: "MIDI FX 4 Oscillators", min: 0.0, max: 63.0, init: 63.0, step: 1.0, automatable: false ]];   // MOD-MFX
+    input event float param7605 [[ name: "MIDI FX 5 Oscillators", min: 0.0, max: 63.0, init: 63.0, step: 1.0, automatable: false ]];   // MOD-MFX
+    input event float param7606 [[ name: "MIDI FX 6 Oscillators", min: 0.0, max: 63.0, init: 63.0, step: 1.0, automatable: false ]];   // MOD-MFX
     input event float param3928 [[ name: "Seq Monitor (editor: 0 = none, 1-10 = sequencer shown)", min: 0.0, max: 10.0, init: 0.0, step: 1.0, automatable: false ]];   // MOD-SEQ3
     input event float param3929 [[ name: "Seq Key Start (1 = the sequencers only run while a note sounds)", min: 0.0, max: 1.0, init: 1.0, step: 1.0 ]];   // MOD-SEQ4
     input event float param14000 [[ name: "Table EQ Band 1 On", min: 0.0, max: 1.0, init: 1.0, automatable: false ]];   // FX-TEQ
@@ -9792,6 +9799,19 @@ processor Eisenpuls_Synth
     float       a3Len = 16.0f;
     bool        a3Prev = false;   // the previous step slides into this one
     bool        a3Hard = false;   // this note jumps to its pitch and restarts the oscillators
+    // ---------------- MOD-MFX: MIDI FX rack (6 slots, see tools/mod/build_mfx.py) ----------------
+    float[9318]   mfxSF;      // the state of the slots (the variables of MOD-ARP .. MOD-HBLM above, one block per slot)
+    int[1224]     mfxSI;
+    float64[288] mfxSD;
+    int         mfxSel = 0;       // the slot the editor shows; parameters 3920.. write into it
+    int         mfxLive = 0;      // the slot whose state is in the variables
+    int         mfxSrc = 6;       // the slot that starts / stops notes right now (6 = the keys)
+    int         mfxMaskCur = 63;  // oscillators of the notes that start right now
+    int         mfxOnBits = 0;    // bit k: slot k is on
+    int         mfxTickBits = 0;  // bit k: the slot is not the live one and still has to run (on, or notes to stop)
+    int         mfxDiv = 0;
+    bool        mfxReady = false;
+    int[8]      mfxMaskOff;       // per slot: the oscillators that the slot does not play (0 = all of them)
     float       seqKeyStart = 1.0f;   // MOD-SEQ4
     bool        seqGate = false;
     int         seqMon = 0;   // MOD-SEQ3: sequencer shown by the editor (1..10), 0 = none
@@ -17038,7 +17058,7 @@ processor Eisenpuls_Synth
     event param14093 (float v) { gen2Base.at (333) = v; gen2Set.at (333) = 1; modq333 (clamp (v + gen2Norm.at (333) * 0.5f, 0.0f, 1.0f)); }
     event param14094 (float v) { gen2Base.at (334) = v; gen2Set.at (334) = 1; modq334 (clamp (v + gen2Norm.at (334) * 1.0f, -1.0f, 1.0f)); }
     event param14095 (float v) { gen2Base.at (335) = v; gen2Set.at (335) = 1; modq335 (clamp (v + gen2Norm.at (335) * 1.0f, -1.0f, 1.0f)); }
-    event param3920 (float v) { arpOn = v; }   // MOD-ARP
+    event param3920 (float v) { arpOn = v; mfxSetOn (v); }   // MOD-ARP
     event param3921 (float v) { arpMode = v; }   // MOD-ARP
     event param3922 (float v) { arpOct = v; }   // MOD-ARP
     event param3923 (float v) { arpSync = v; }   // MOD-ARP
@@ -17046,6 +17066,13 @@ processor Eisenpuls_Synth
     event param3925 (float v) { arpRate = v; }   // MOD-ARP
     event param3926 (float v) { arpGate = v; }   // MOD-ARP
     event param3927 (float v) { arpLatch = v; }   // MOD-ARP
+    event param7600 (float v) { mfxSelect (int (v + 0.5f)); }   // MOD-MFX
+    event param7601 (float v) { mfxMaskOff.at (0) = 63 & ~int (v + 0.5f); }   // MOD-MFX
+    event param7602 (float v) { mfxMaskOff.at (1) = 63 & ~int (v + 0.5f); }   // MOD-MFX
+    event param7603 (float v) { mfxMaskOff.at (2) = 63 & ~int (v + 0.5f); }   // MOD-MFX
+    event param7604 (float v) { mfxMaskOff.at (3) = 63 & ~int (v + 0.5f); }   // MOD-MFX
+    event param7605 (float v) { mfxMaskOff.at (4) = 63 & ~int (v + 0.5f); }   // MOD-MFX
+    event param7606 (float v) { mfxMaskOff.at (5) = 63 & ~int (v + 0.5f); }   // MOD-MFX
     event param3624 (float v) { seqTime.at (0) = v; }   // MOD-SEQ2
     event param3625 (float v) { seqLoop.at (0) = v; }   // MOD-SEQ2
     event param3626 (float v) { seqHold.at (0) = v; }   // MOD-SEQ2
@@ -18666,6 +18693,8 @@ processor Eisenpuls_Synth
     struct Voice
     {
         int     noteNumber;
+        int     omask;        // MOD-MFX: oscillators that sound (bit o = OSC o+1)
+        int     osrc;         // MOD-MFX: the MIDI FX slot that started the note (6 = keys)
         int     stage;        // amp envelope: 0 off, 1 attack, 2 decay/sustain, 3 release
         int     age;
         float   curFreq;
@@ -68813,20 +68842,288 @@ processor Eisenpuls_Synth
 
     // KICK-DSP-END
     // ---------------- MIDI ----------------
+    // MOD-MFX: swap the state of a slot out of / into the variables
+    void mfxOut (int k)
+    {
+        int bf = k * 1553;
+        int bi = k * 204;
+        int bd = k * 48;
+        mfxSF.at (bf + 0) = arpOn;
+        mfxSF.at (bf + 1) = arpMode;
+        mfxSF.at (bf + 2) = arpOct;
+        mfxSF.at (bf + 3) = arpSync;
+        mfxSF.at (bf + 4) = arpDiv;
+        mfxSF.at (bf + 5) = arpRate;
+        mfxSF.at (bf + 6) = arpGate;
+        mfxSF.at (bf + 7) = arpLatch;
+        for (int i = 0; i < 16; ++i) mfxSI.at (bi + 0 + i) = arpHN.at (i);
+        for (int i = 0; i < 16; ++i) mfxSF.at (bf + 8 + i) = arpHV.at (i);
+        for (int i = 0; i < 16; ++i) mfxSI.at (bi + 16 + i) = arpSN.at (i);
+        for (int i = 0; i < 16; ++i) mfxSF.at (bf + 24 + i) = arpSV.at (i);
+        mfxSI.at (bi + 32) = arpN;
+        mfxSI.at (bi + 33) = arpKeys;
+        mfxSI.at (bi + 34) = arpCur;
+        mfxSI.at (bi + 35) = arpStep;
+        mfxSF.at (bf + 40) = arpPh;
+        mfxSF.at (bf + 41) = arpCurVel;
+        for (int i = 0; i < 32; ++i) mfxSF.at (bf + 42 + i) = sqEu.at (i);
+        for (int i = 0; i < 16; ++i) mfxSF.at (bf + 74 + i) = sqGn.at (i);
+        mfxSF.at (bf + 90) = sqMlLen;
+        for (int i = 0; i < 512; ++i) mfxSF.at (bf + 91 + i) = sqMl.at (i);
+        for (int i = 0; i < 16; ++i) mfxSI.at (bi + 36 + i) = sqN.at (i);
+        for (int i = 0; i < 16; ++i) mfxSD.at (bd + 0 + i) = sqEnd.at (i);
+        mfxSI.at (bi + 52) = sqCnt;
+        for (int i = 0; i < 32; ++i) mfxSI.at (bi + 53 + i) = evN.at (i);
+        for (int i = 0; i < 32; ++i) mfxSF.at (bf + 603 + i) = evV.at (i);
+        for (int i = 0; i < 32; ++i) mfxSD.at (bd + 16 + i) = evT.at (i);
+        for (int i = 0; i < 32; ++i) mfxSF.at (bf + 635 + i) = evL.at (i);
+        mfxSI.at (bi + 85) = evCnt;
+        mfxSI.at (bi + 86) = gnReg;
+        mfxSI.at (bi + 87) = gnDeg;
+        for (int i = 0; i < 16; ++i) mfxSF.at (bf + 667 + i) = plk.at (i);
+        for (int i = 0; i < 16; ++i) mfxSF.at (bf + 683 + i) = bnc.at (i);
+        for (int i = 0; i < 16; ++i) mfxSF.at (bf + 699 + i) = cel.at (i);
+        mfxSI.at (bi + 88) = plkS;
+        mfxSI.at (bi + 89) = plkDir;
+        mfxSI.at (bi + 90) = bnNext;
+        mfxSI.at (bi + 91) = celS;
+        mfxSI.at (bi + 92) = celGen;
+        for (int i = 0; i < 16; ++i) mfxSF.at (bf + 715 + i) = plg.at (i);
+        for (int i = 0; i < 288; ++i) mfxSF.at (bf + 731 + i) = plkB.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1019 + i) = pbX.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1027 + i) = pbY.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1035 + i) = pbVX.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1043 + i) = pbVY.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1051 + i) = pbCd.at (i);
+        for (int i = 0; i < 8; ++i) mfxSI.at (bi + 93 + i) = pbOn.at (i);
+        mfxSF.at (bf + 1059) = plkAcc;
+        mfxSF.at (bf + 1060) = plkTime;
+        mfxSF.at (bf + 1061) = plkViz;
+        for (int i = 0; i < 20; ++i) mfxSF.at (bf + 1062 + i) = hnbG.at (i);
+        for (int i = 0; i < 40; ++i) mfxSF.at (bf + 1082 + i) = hnbL.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1122 + i) = hnbEx.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1130 + i) = hnbEy.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1138 + i) = hnbX.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1146 + i) = hnbY.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1154 + i) = hnbVX.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1162 + i) = hnbVY.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1170 + i) = hnbCd.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1178 + i) = hnbAge.at (i);
+        for (int i = 0; i < 8; ++i) mfxSF.at (bf + 1186 + i) = hnbRest.at (i);
+        for (int i = 0; i < 8; ++i) mfxSI.at (bi + 101 + i) = hnbOn.at (i);
+        for (int i = 0; i < 8; ++i) mfxSI.at (bi + 109 + i) = hnbCnt.at (i);
+        for (int i = 0; i < 8; ++i) mfxSI.at (bi + 117 + i) = hnbSt.at (i);
+        mfxSF.at (bf + 1194) = hnbAcc;
+        mfxSF.at (bf + 1195) = hnbViz;
+        for (int i = 0; i < 16; ++i) mfxSF.at (bf + 1196 + i) = lmg.at (i);
+        for (int i = 0; i < 20; ++i) mfxSF.at (bf + 1212 + i) = lmW.at (i);
+        for (int i = 0; i < 64; ++i) mfxSF.at (bf + 1232 + i) = lmGrid.at (i);
+        for (int i = 0; i < 64; ++i) mfxSI.at (bi + 125 + i) = lmRt.at (i);
+        for (int i = 0; i < 4; ++i) mfxSI.at (bi + 189 + i) = lmX.at (i);
+        for (int i = 0; i < 4; ++i) mfxSI.at (bi + 193 + i) = lmY.at (i);
+        for (int i = 0; i < 4; ++i) mfxSI.at (bi + 197 + i) = lmD.at (i);
+        mfxSI.at (bi + 201) = lmDiv;
+        for (int i = 0; i < 64; ++i) mfxSF.at (bf + 1296 + i) = a3Note.at (i);
+        for (int i = 0; i < 64; ++i) mfxSF.at (bf + 1360 + i) = a3Acc.at (i);
+        for (int i = 0; i < 64; ++i) mfxSF.at (bf + 1424 + i) = a3Slide.at (i);
+        for (int i = 0; i < 64; ++i) mfxSF.at (bf + 1488 + i) = a3Gate.at (i);
+        mfxSF.at (bf + 1552) = a3Len;
+        mfxSI.at (bi + 202) = a3Prev ? 1 : 0;
+        mfxSI.at (bi + 203) = a3Hard ? 1 : 0;
+    }
+
+    void mfxIn (int k)
+    {
+        int bf = k * 1553;
+        int bi = k * 204;
+        int bd = k * 48;
+        arpOn = mfxSF.at (bf + 0);
+        arpMode = mfxSF.at (bf + 1);
+        arpOct = mfxSF.at (bf + 2);
+        arpSync = mfxSF.at (bf + 3);
+        arpDiv = mfxSF.at (bf + 4);
+        arpRate = mfxSF.at (bf + 5);
+        arpGate = mfxSF.at (bf + 6);
+        arpLatch = mfxSF.at (bf + 7);
+        for (int i = 0; i < 16; ++i) arpHN.at (i) = mfxSI.at (bi + 0 + i);
+        for (int i = 0; i < 16; ++i) arpHV.at (i) = mfxSF.at (bf + 8 + i);
+        for (int i = 0; i < 16; ++i) arpSN.at (i) = mfxSI.at (bi + 16 + i);
+        for (int i = 0; i < 16; ++i) arpSV.at (i) = mfxSF.at (bf + 24 + i);
+        arpN = mfxSI.at (bi + 32);
+        arpKeys = mfxSI.at (bi + 33);
+        arpCur = mfxSI.at (bi + 34);
+        arpStep = mfxSI.at (bi + 35);
+        arpPh = mfxSF.at (bf + 40);
+        arpCurVel = mfxSF.at (bf + 41);
+        for (int i = 0; i < 32; ++i) sqEu.at (i) = mfxSF.at (bf + 42 + i);
+        for (int i = 0; i < 16; ++i) sqGn.at (i) = mfxSF.at (bf + 74 + i);
+        sqMlLen = mfxSF.at (bf + 90);
+        for (int i = 0; i < 512; ++i) sqMl.at (i) = mfxSF.at (bf + 91 + i);
+        for (int i = 0; i < 16; ++i) sqN.at (i) = mfxSI.at (bi + 36 + i);
+        for (int i = 0; i < 16; ++i) sqEnd.at (i) = mfxSD.at (bd + 0 + i);
+        sqCnt = mfxSI.at (bi + 52);
+        for (int i = 0; i < 32; ++i) evN.at (i) = mfxSI.at (bi + 53 + i);
+        for (int i = 0; i < 32; ++i) evV.at (i) = mfxSF.at (bf + 603 + i);
+        for (int i = 0; i < 32; ++i) evT.at (i) = mfxSD.at (bd + 16 + i);
+        for (int i = 0; i < 32; ++i) evL.at (i) = mfxSF.at (bf + 635 + i);
+        evCnt = mfxSI.at (bi + 85);
+        gnReg = mfxSI.at (bi + 86);
+        gnDeg = mfxSI.at (bi + 87);
+        for (int i = 0; i < 16; ++i) plk.at (i) = mfxSF.at (bf + 667 + i);
+        for (int i = 0; i < 16; ++i) bnc.at (i) = mfxSF.at (bf + 683 + i);
+        for (int i = 0; i < 16; ++i) cel.at (i) = mfxSF.at (bf + 699 + i);
+        plkS = mfxSI.at (bi + 88);
+        plkDir = mfxSI.at (bi + 89);
+        bnNext = mfxSI.at (bi + 90);
+        celS = mfxSI.at (bi + 91);
+        celGen = mfxSI.at (bi + 92);
+        for (int i = 0; i < 16; ++i) plg.at (i) = mfxSF.at (bf + 715 + i);
+        for (int i = 0; i < 288; ++i) plkB.at (i) = mfxSF.at (bf + 731 + i);
+        for (int i = 0; i < 8; ++i) pbX.at (i) = mfxSF.at (bf + 1019 + i);
+        for (int i = 0; i < 8; ++i) pbY.at (i) = mfxSF.at (bf + 1027 + i);
+        for (int i = 0; i < 8; ++i) pbVX.at (i) = mfxSF.at (bf + 1035 + i);
+        for (int i = 0; i < 8; ++i) pbVY.at (i) = mfxSF.at (bf + 1043 + i);
+        for (int i = 0; i < 8; ++i) pbCd.at (i) = mfxSF.at (bf + 1051 + i);
+        for (int i = 0; i < 8; ++i) pbOn.at (i) = mfxSI.at (bi + 93 + i);
+        plkAcc = mfxSF.at (bf + 1059);
+        plkTime = mfxSF.at (bf + 1060);
+        plkViz = mfxSF.at (bf + 1061);
+        for (int i = 0; i < 20; ++i) hnbG.at (i) = mfxSF.at (bf + 1062 + i);
+        for (int i = 0; i < 40; ++i) hnbL.at (i) = mfxSF.at (bf + 1082 + i);
+        for (int i = 0; i < 8; ++i) hnbEx.at (i) = mfxSF.at (bf + 1122 + i);
+        for (int i = 0; i < 8; ++i) hnbEy.at (i) = mfxSF.at (bf + 1130 + i);
+        for (int i = 0; i < 8; ++i) hnbX.at (i) = mfxSF.at (bf + 1138 + i);
+        for (int i = 0; i < 8; ++i) hnbY.at (i) = mfxSF.at (bf + 1146 + i);
+        for (int i = 0; i < 8; ++i) hnbVX.at (i) = mfxSF.at (bf + 1154 + i);
+        for (int i = 0; i < 8; ++i) hnbVY.at (i) = mfxSF.at (bf + 1162 + i);
+        for (int i = 0; i < 8; ++i) hnbCd.at (i) = mfxSF.at (bf + 1170 + i);
+        for (int i = 0; i < 8; ++i) hnbAge.at (i) = mfxSF.at (bf + 1178 + i);
+        for (int i = 0; i < 8; ++i) hnbRest.at (i) = mfxSF.at (bf + 1186 + i);
+        for (int i = 0; i < 8; ++i) hnbOn.at (i) = mfxSI.at (bi + 101 + i);
+        for (int i = 0; i < 8; ++i) hnbCnt.at (i) = mfxSI.at (bi + 109 + i);
+        for (int i = 0; i < 8; ++i) hnbSt.at (i) = mfxSI.at (bi + 117 + i);
+        hnbAcc = mfxSF.at (bf + 1194);
+        hnbViz = mfxSF.at (bf + 1195);
+        for (int i = 0; i < 16; ++i) lmg.at (i) = mfxSF.at (bf + 1196 + i);
+        for (int i = 0; i < 20; ++i) lmW.at (i) = mfxSF.at (bf + 1212 + i);
+        for (int i = 0; i < 64; ++i) lmGrid.at (i) = mfxSF.at (bf + 1232 + i);
+        for (int i = 0; i < 64; ++i) lmRt.at (i) = mfxSI.at (bi + 125 + i);
+        for (int i = 0; i < 4; ++i) lmX.at (i) = mfxSI.at (bi + 189 + i);
+        for (int i = 0; i < 4; ++i) lmY.at (i) = mfxSI.at (bi + 193 + i);
+        for (int i = 0; i < 4; ++i) lmD.at (i) = mfxSI.at (bi + 197 + i);
+        lmDiv = mfxSI.at (bi + 201);
+        for (int i = 0; i < 64; ++i) a3Note.at (i) = mfxSF.at (bf + 1296 + i);
+        for (int i = 0; i < 64; ++i) a3Acc.at (i) = mfxSF.at (bf + 1360 + i);
+        for (int i = 0; i < 64; ++i) a3Slide.at (i) = mfxSF.at (bf + 1424 + i);
+        for (int i = 0; i < 64; ++i) a3Gate.at (i) = mfxSF.at (bf + 1488 + i);
+        a3Len = mfxSF.at (bf + 1552);
+        a3Prev = mfxSI.at (bi + 202) != 0;
+        a3Hard = mfxSI.at (bi + 203) != 0;
+    }
+
+    void mfxEnsure()
+    {
+        if (mfxReady) return;
+        mfxReady = true;
+        for (int k = 0; k < 6; ++k) mfxOut (k);   // every slot starts with the defaults (and the parameter values) of the variables
+    }
+
+    void mfxLoad (int k)
+    {
+        if (k == mfxLive) return;
+        mfxEnsure();
+        mfxOut (mfxLive);
+        mfxIn (k);
+        mfxLive = k;
+    }
+
+    void mfxEnter (int k)
+    {
+        mfxLoad (k);
+        mfxSrc = k;
+        mfxMaskCur = 63 & ~mfxMaskOff.at (k);
+    }
+
+    void mfxLeave()
+    {
+        mfxLoad (mfxSel);
+        mfxSrc = 6;
+        mfxMaskCur = 63;
+    }
+
+    void mfxSelect (int k)
+    {
+        k = clamp (k, 0, 5);
+        if (k == mfxSel) return;
+        mfxEnsure();
+        if (arpOn > 0.5f || arpCur >= 0 || sqCnt > 0 || evCnt > 0) mfxTickBits |= 1 << mfxSel;
+        mfxLoad (k);
+        mfxSel = k;
+        mfxTickBits &= ~(1 << k);
+    }
+
+    void mfxSetOn (float v)
+    {
+        if (v > 0.5f) mfxOnBits |= 1 << mfxSel;
+        else          mfxOnBits &= ~(1 << mfxSel);
+    }
+
+    int mfxFree()   // the oscillators that no active slot plays: the keys sound on them
+    {
+        int u = 0;
+        for (int k = 0; k < 6; ++k)
+            if (((mfxOnBits >> k) & 1) != 0) u |= 63 & ~mfxMaskOff.at (k);
+        return 63 & ~u;
+    }
+
+    void mfxPos (int v)   // the playhead / board events only of the slot the editor shows
+    {
+        if (mfxSrc == mfxSel) seqPos <- v;
+    }
+
+    void mfxTick (float dt)
+    {
+        mfxSrc = mfxSel;
+        mfxMaskCur = 63 & ~mfxMaskOff.at (mfxSel);
+        arpTick (dt);
+        mfxSrc = 6;
+        mfxMaskCur = 63;
+        mfxDiv++;
+
+        if (mfxDiv >= 16)
+        {
+            mfxDiv = 0;
+
+            if (mfxTickBits != 0)
+            {
+                for (int k = 0; k < 6; ++k)
+                    if (((mfxTickBits >> k) & 1) != 0 && k != mfxSel)
+                    {
+                        mfxEnter (k);
+                        arpTick (dt * 16.0f);
+                        if (arpOn < 0.5f && arpCur < 0 && sqCnt == 0 && evCnt == 0)
+                            mfxTickBits &= ~(1 << k);
+                    }
+
+                mfxLeave();
+            }
+        }
+    }
+
     // MOD-ARP: the voice start / release code of the MIDI handler, shared by the keys and the arpeggiator
     void voiceNoteOn (int nn, float vel)
     {
 
         // a note that is already sounding (held, not released) is not played a second time
         for (int dv = 0; dv < 8; ++dv)
-            if (voices.at (dv).active && voices.at (dv).noteNumber == nn && voices.at (dv).stage != 3)
+            if (voices.at (dv).active && voices.at (dv).noteNumber == nn && voices.at (dv).stage != 3 && voices.at (dv).osrc == mfxSrc)   // MOD-MFX
                 return;
 
         fxNoteSeq++;   // FX-FENV: retriggers the filter effect envelopes
         fxLastNote = nn;   // FX-KEYTRACK
         fxKeyDirty();
         float velGainV = (1.0f - velSens) + velSens * vel;
-        bool  monoMode = voiceMode > 0.5f || (arpOn > 0.5f && int (arpMode + 0.5f) == 5);   // MOD-ARP303: the 303 pattern plays mono
+        bool  monoMode = voiceMode > 0.5f || (mfxSrc < 6 && arpOn > 0.5f && int (arpMode + 0.5f) == 5);   // MOD-ARP303: the 303 pattern plays mono
         bool  legato   = monoMode && legatoOn > 0.5f && ! a3Hard;   // LEGATO: Mono with the switch off restarts the oscillators on every note (the pitch still glides)
 
         int v = 0;
@@ -68836,6 +69133,8 @@ processor Eisenpuls_Synth
         float target = float (std::notes::noteToFrequency (nn));
 
         voices.at (v).noteNumber = nn;
+        voices.at (v).omask = mfxMaskCur;   // MOD-MFX
+        voices.at (v).osrc = mfxSrc;
         voices.at (v).targetFreq = target;
 
         if (! (monoMode && wasActive) || a3Hard)
@@ -68963,7 +69262,7 @@ processor Eisenpuls_Synth
 
         for (int i = 0; i < 8; ++i)
         {
-            if (voices.at (i).active && voices.at (i).noteNumber == nn)
+            if (voices.at (i).active && voices.at (i).noteNumber == nn && voices.at (i).osrc == mfxSrc)   // MOD-MFX
             {
                 voices.at (i).stage = 3;
 
@@ -69408,7 +69707,7 @@ processor Eisenpuls_Synth
                     vel = min (1.0f, vel * 1.25f);
 
                 plkAddChord (nn, vel, float64 (st) + float64 (b) / float64 (balls), plk.at (8) / 100.0f, ct);
-                seqPos <- 2000000 + bin + 16 * rows + 256 * path;
+                mfxPos (2000000 + bin + 16 * rows + 256 * path);
             }
         }
     }
@@ -69570,7 +69869,7 @@ processor Eisenpuls_Synth
             evAdd (nn, vel * 0.5f, now + 0.12, len);
         }
 
-        seqPos <- 3000000 + e;
+        mfxPos (3000000 + e);
     }
 
     void plkStep (float h, float64 now)
@@ -69672,7 +69971,7 @@ processor Eisenpuls_Synth
 
             for (int b = 0; b < 8; ++b)
                 if (pbOn.at (b) != 0)
-                    seqPos <- 4000000 + ((b << 21) | (clamp (int (pbX.at (b) * 1023.0f), 0, 1023) << 11) | clamp (int (pbY.at (b) * 1023.0f), 0, 1023));
+                    mfxPos (4000000 + ((b << 21) | (clamp (int (pbX.at (b) * 1023.0f), 0, 1023) << 11) | clamp (int (pbY.at (b) * 1023.0f), 0, 1023)));
         }
     }
 
@@ -69763,14 +70062,14 @@ processor Eisenpuls_Synth
             plkAddChord (nn, vel, now, hnbG.at (8) / 100.0f, int (hnbG.at (10) + 0.5f));
         }
 
-        seqPos <- 3000000 + l;
+        mfxPos (3000000 + l);
         hnbCnt.at (l) = hnbCnt.at (l) + 1;
 
         if (hnbCnt.at (l) >= int (hnbG.at (14) + 0.5f))
         {
             hnbCnt.at (l) = 0;
             hnbSt.at (l)  = (hnbSt.at (l) + 1) % 4;
-            seqPos <- 30200000 + l * 8 + hnbSt.at (l);
+            mfxPos (30200000 + l * 8 + hnbSt.at (l));
         }
     }
 
@@ -69896,7 +70195,7 @@ processor Eisenpuls_Synth
 
             for (int b = 0; b < 8; ++b)
                 if (hnbOn.at (b) != 0)
-                    seqPos <- 4000000 + ((b << 21) | (clamp (int (hnbX.at (b) * 1023.0f), 0, 1023) << 11) | clamp (int (hnbY.at (b) * 1023.0f), 0, 1023));
+                    mfxPos (4000000 + ((b << 21) | (clamp (int (hnbX.at (b) * 1023.0f), 0, 1023) << 11) | clamp (int (hnbY.at (b) * 1023.0f), 0, 1023)));
         }
     }
 
@@ -69966,14 +70265,14 @@ processor Eisenpuls_Synth
                 if (lmg.at (8) > 0.5f)
                 {
                     lmRt.at (cell) = ar % 4 + 1;
-                    seqPos <- 30100000 + cell * 8 + lmRt.at (cell);
+                    mfxPos (30100000 + cell * 8 + lmRt.at (cell));
                 }
             }
 
             lmX.at (w) = x;
             lmY.at (w) = y;
             lmD.at (w) = d;
-            seqPos <- 30000000 + w * 100 + cell;
+            mfxPos (30000000 + w * 100 + cell);
         }
     }
 
@@ -70583,20 +70882,52 @@ processor Eisenpuls_Synth
 
         if (msg.isNoteOn())
         {
-            if (arpOn > 0.5f)
-                arpPress (msg.getNoteNumber(), msg.getFloatVelocity());
-            else
-                voiceNoteOn (msg.getNoteNumber(), msg.getFloatVelocity());
+            int   nn  = msg.getNoteNumber();
+            float vel = msg.getFloatVelocity();
+
+            if (mfxOnBits != 0)   // MOD-MFX: the active slots
+            {
+                for (int k = 0; k < 6; ++k)
+                    if (((mfxOnBits >> k) & 1) != 0)
+                    {
+                        mfxEnter (k);
+                        arpPress (nn, vel);
+                    }
+
+                mfxLeave();
+            }
+
+            int fr = mfxFree();   // the keys play the oscillators no slot uses
+
+            if (fr != 0)
+            {
+                mfxSrc = 6;
+                mfxMaskCur = fr;
+                voiceNoteOn (nn, vel);
+                mfxMaskCur = 63;
+            }
         }
         else if (msg.isNoteOff())
         {
             int nn = msg.getNoteNumber();
 
-            if (arpOn > 0.5f)
-                arpRelease (nn);
+            if (mfxOnBits != 0)
+            {
+                for (int k = 0; k < 6; ++k)
+                    if (((mfxOnBits >> k) & 1) != 0)
+                    {
+                        mfxEnter (k);
+                        arpRelease (nn);
 
-            if (arpOn < 0.5f || (arpCur != nn && ! sqHas (nn)))   // MOD-SQM: a sequencer note with the same number keeps sounding
-                voiceNoteOff (nn);
+                        if (arpCur != nn && ! sqHas (nn))   // MOD-SQM: a sequencer note with the same number keeps sounding
+                            voiceNoteOff (nn);
+                    }
+
+                mfxLeave();
+            }
+
+            mfxSrc = 6;
+            voiceNoteOff (nn);
         }
     }
 
@@ -74420,7 +74751,7 @@ processor Eisenpuls_Synth
 
             // ----- mod page: 10 LFOs + global matrix sums -----
             wtBuildTick();
-            arpTick (dt);   // MOD-ARP
+            mfxTick (dt);   // MOD-ARP / MOD-MFX
             ins_frame();    // INSPIRATOR-DSP
             updateModLfos (dt);
             envMask = 0;   // ENV2
@@ -74480,7 +74811,7 @@ processor Eisenpuls_Synth
                 float gc = 1.0f;
                 float gms = glideMs;
 
-                if (arpOn > 0.5f && int (arpMode + 0.5f) == 5)   // MOD-ARP303: a slide is at least 60 ms
+                if (voices.at (i).osrc == mfxSel && arpOn > 0.5f && int (arpMode + 0.5f) == 5)   // MOD-ARP303: a slide is at least 60 ms
                     gms = max (gms, 60.0f);
 
                 if (gms > 0.5f)
@@ -74581,7 +74912,9 @@ processor Eisenpuls_Synth
                     int   dB  = 6 + 9 * o;
                     float lvl = clamp (op.at (ob + 1) + vmod.at (dB + 1), 0.0f, 1.0f);
 
-                    if (lvl <= 0.0005f && ! fmUsed.at (o) && (vmodSrc & (1 << o)) == 0)   // MATFAST
+                    bool omuted = ((voices.at (i).omask >> o) & 1) == 0;   // MOD-MFX
+
+                    if ((lvl <= 0.0005f || omuted) && ! fmUsed.at (o) && (vmodSrc & (1 << o)) == 0)   // MATFAST
                     {
                         voices.at (i).fmPrev.at (o) = 0.0f;
                         continue;
@@ -74974,7 +75307,7 @@ processor Eisenpuls_Synth
                     // the matrix modulators are the processed slot outputs (after filter and distortion)
                     voices.at (i).fmPrev.at (o) = stereo ? (sL + sR) * 0.5f : sL;
 
-                    if (lvl <= 0.0005f)
+                    if (lvl <= 0.0005f || omuted)
                         continue;
 
                     // ----- level, pan, output route -----

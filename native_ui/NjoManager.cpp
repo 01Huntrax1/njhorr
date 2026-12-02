@@ -6,6 +6,7 @@
 #include "pages/PresetBrowserUi.h"
 #include "NjoFactory.h"
 #include "NjoManagerStore.h"
+#include "NjoMfx.h"
 #include "NjoLfo.h"
 #include "NjoFreq.h"
 
@@ -348,6 +349,7 @@ PresetRec ManagerBar::Impl::collectRec (const juce::String& name, const juce::St
     }
     if (ctx.lfoShapes) r.lfo = ctx.lfoShapes->toVar();
     if (ctx.freqShapes) r.frq = ctx.freqShapes->toVar();
+    if (ctx.mfx) r.mfx = ctx.mfx->toVar();
     return r;
 }
 
@@ -389,11 +391,13 @@ void ManagerBar::Impl::presetApply (const PresetRec& rec, const juce::String& la
     applying = true;
     for (auto& s : allSpecs())
     {
+        if (ctx.mfx && MfxRack::owns (s.num)) continue;   // the MIDI FX slots are loaded below
         auto it = rec.params.find (s.num);
         double v = it != rec.params.end() && std::isfinite (it->second) ? it->second : s.init;
         float f = juce::jlimit ((float) s.min, (float) s.max, (float) v);
         if (f != ctx.get (s.num)) ctx.set (s.num, f);   // only what differs: every set reaches the DSP and every widget (a full preset used to take seconds)
     }
+    if (ctx.mfx) ctx.mfx->load (rec.params, rec.mfx);
     if (ctx.lfoShapes) ctx.lfoShapes->fromVar (rec.lfo);
     if (ctx.freqShapes) ctx.freqShapes->fromVar (rec.frq);
     ctx.touchShapes();   // the drawn LFO / Freq shapes changed without a parameter change

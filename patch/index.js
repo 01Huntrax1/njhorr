@@ -3690,6 +3690,9 @@ const SPECS = (() => {
     L.push([3925, "Arp Rate",     0.25, 30, 6, "Hz", "sld", null, 1, "Rate"]);
     L.push([3926, "Arp Gate",     0.05, 1, 0.6, "", "sld", null, 1, "Gate"]);
     L.push([3927, "Arp Latch",    0, 1, 0, "", "btn", ["Off", "On"], 1, "Latch"]);
+    // MOD-MFX: MIDI FX rack: slot shown by the editor (7600) and the oscillator mask of every slot (7601..7606)
+    L.push([7600, "MIDI FX Slot", 0, 5, 0, "", "stp", null, 1, "Slot"]);
+    for (let i = 0; i < 6; i++) L.push([7601 + i, "MIDI FX " + (i + 1) + " Oscillators", 0, 63, 63, "", "stp", null, 1, "Oscillators"]);
     L.push([3928, "Seq Monitor (editor: 0 = none, 1-10 = sequencer shown)", 0, 10, 0, "", "stp", null, 1, "Monitor"]);   // MOD-SEQ3
     L.push([3929, "Seq Key Start (1 = the sequencers only run while a note sounds)", 0, 1, 1, "", "btn", ["Free", "Key"], 1, "Start"]);   // MOD-SEQ4
     // MOD-ARP303: 303 pattern of the arpeggiator

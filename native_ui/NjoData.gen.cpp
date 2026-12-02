@@ -5252,12 +5252,24 @@ static void allSpecs_116 (std::vector<Spec>& v)
         Spec { 3925, NJ_S("Arp Rate"), 0.25, 30.0, 6.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Rate"), {  } },
         Spec { 3926, NJ_S("Arp Gate"), 0.05, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Gate"), {  } },
         Spec { 3927, NJ_S("Arp Latch"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Latch"), {  } },
+        Spec { 7600, NJ_S("MIDI FX Slot"), 0.0, 5.0, 0.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Slot"), {  } },
+        Spec { 7601, NJ_S("MIDI FX 1 Oscillators"), 0.0, 63.0, 63.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Oscillators"), {  } },
+        Spec { 7602, NJ_S("MIDI FX 2 Oscillators"), 0.0, 63.0, 63.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Oscillators"), {  } },
+        Spec { 7603, NJ_S("MIDI FX 3 Oscillators"), 0.0, 63.0, 63.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Oscillators"), {  } },
+        Spec { 7604, NJ_S("MIDI FX 4 Oscillators"), 0.0, 63.0, 63.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Oscillators"), {  } },
+        Spec { 7605, NJ_S("MIDI FX 5 Oscillators"), 0.0, 63.0, 63.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Oscillators"), {  } },
+        Spec { 7606, NJ_S("MIDI FX 6 Oscillators"), 0.0, 63.0, 63.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Oscillators"), {  } },
         Spec { 3928, NJ_S("Seq Monitor (editor: 0 = none, 1-10 = sequencer shown)"), 0.0, 10.0, 0.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Monitor"), {  } },
         Spec { 3929, NJ_S("Seq Key Start (1 = the sequencers only run while a note sounds)"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Free"), NJ_S("Key") }, 1, NJ_S("Start"), {  } },
         Spec { 5200, NJ_S("303 Step 1 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5216, NJ_S("303 Step 1 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5232, NJ_S("303 Step 1 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5248, NJ_S("303 Step 1 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
+    });
+}
+static void allSpecs_117 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5201, NJ_S("303 Step 2 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5217, NJ_S("303 Step 2 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5233, NJ_S("303 Step 2 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
@@ -5265,11 +5277,6 @@ static void allSpecs_116 (std::vector<Spec>& v)
         Spec { 5202, NJ_S("303 Step 3 Note"), -12.0, 24.0, 12.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5218, NJ_S("303 Step 3 Accent"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5234, NJ_S("303 Step 3 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
-    });
-}
-static void allSpecs_117 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5250, NJ_S("303 Step 3 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5203, NJ_S("303 Step 4 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5219, NJ_S("303 Step 4 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
@@ -5303,6 +5310,11 @@ static void allSpecs_117 (std::vector<Spec>& v)
         Spec { 5226, NJ_S("303 Step 11 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5242, NJ_S("303 Step 11 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5258, NJ_S("303 Step 11 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
+    });
+}
+static void allSpecs_118 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5211, NJ_S("303 Step 12 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5227, NJ_S("303 Step 12 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5243, NJ_S("303 Step 12 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
@@ -5310,11 +5322,6 @@ static void allSpecs_117 (std::vector<Spec>& v)
         Spec { 5212, NJ_S("303 Step 13 Note"), -12.0, 24.0, 3.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5228, NJ_S("303 Step 13 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5244, NJ_S("303 Step 13 Slide"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
-    });
-}
-static void allSpecs_118 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5260, NJ_S("303 Step 13 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5213, NJ_S("303 Step 14 Note"), -12.0, 24.0, 5.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5229, NJ_S("303 Step 14 Accent"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
@@ -5348,6 +5355,11 @@ static void allSpecs_118 (std::vector<Spec>& v)
         Spec { 5517, NJ_S("303 Step 34 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5518, NJ_S("303 Step 35 Note"), -12.0, 24.0, 12.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5519, NJ_S("303 Step 36 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
+    });
+}
+static void allSpecs_119 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5520, NJ_S("303 Step 37 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5521, NJ_S("303 Step 38 Note"), -12.0, 24.0, 10.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5522, NJ_S("303 Step 39 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
@@ -5355,11 +5367,6 @@ static void allSpecs_118 (std::vector<Spec>& v)
         Spec { 5524, NJ_S("303 Step 41 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5525, NJ_S("303 Step 42 Note"), -12.0, 24.0, 12.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5526, NJ_S("303 Step 43 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
-    });
-}
-static void allSpecs_119 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5527, NJ_S("303 Step 44 Note"), -12.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5528, NJ_S("303 Step 45 Note"), -12.0, 24.0, 3.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5529, NJ_S("303 Step 46 Note"), -12.0, 24.0, 5.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
@@ -5393,6 +5400,11 @@ static void allSpecs_119 (std::vector<Spec>& v)
         Spec { 5557, NJ_S("303 Step 26 Accent"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5558, NJ_S("303 Step 27 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5559, NJ_S("303 Step 28 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
+    });
+}
+static void allSpecs_120 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5560, NJ_S("303 Step 29 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5561, NJ_S("303 Step 30 Accent"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5562, NJ_S("303 Step 31 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
@@ -5400,11 +5412,6 @@ static void allSpecs_119 (std::vector<Spec>& v)
         Spec { 5564, NJ_S("303 Step 33 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5565, NJ_S("303 Step 34 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5566, NJ_S("303 Step 35 Accent"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
-    });
-}
-static void allSpecs_120 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5567, NJ_S("303 Step 36 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5568, NJ_S("303 Step 37 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
         Spec { 5569, NJ_S("303 Step 38 Accent"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Accent"), {  } },
@@ -5438,6 +5445,11 @@ static void allSpecs_120 (std::vector<Spec>& v)
         Spec { 5597, NJ_S("303 Step 18 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5598, NJ_S("303 Step 19 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5599, NJ_S("303 Step 20 Slide"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
+    });
+}
+static void allSpecs_121 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5600, NJ_S("303 Step 21 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5601, NJ_S("303 Step 22 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5602, NJ_S("303 Step 23 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
@@ -5445,11 +5457,6 @@ static void allSpecs_120 (std::vector<Spec>& v)
         Spec { 5604, NJ_S("303 Step 25 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5605, NJ_S("303 Step 26 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5606, NJ_S("303 Step 27 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
-    });
-}
-static void allSpecs_121 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5607, NJ_S("303 Step 28 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5608, NJ_S("303 Step 29 Slide"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5609, NJ_S("303 Step 30 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
@@ -5483,6 +5490,11 @@ static void allSpecs_121 (std::vector<Spec>& v)
         Spec { 5637, NJ_S("303 Step 58 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5638, NJ_S("303 Step 59 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5639, NJ_S("303 Step 60 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
+    });
+}
+static void allSpecs_122 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5640, NJ_S("303 Step 61 Slide"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5641, NJ_S("303 Step 62 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
         Spec { 5642, NJ_S("303 Step 63 Slide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Slide"), {  } },
@@ -5490,11 +5502,6 @@ static void allSpecs_121 (std::vector<Spec>& v)
         Spec { 5644, NJ_S("303 Step 17 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5645, NJ_S("303 Step 18 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5646, NJ_S("303 Step 19 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
-    });
-}
-static void allSpecs_122 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5647, NJ_S("303 Step 20 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5648, NJ_S("303 Step 21 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5649, NJ_S("303 Step 22 Gate"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
@@ -5528,6 +5535,11 @@ static void allSpecs_122 (std::vector<Spec>& v)
         Spec { 5677, NJ_S("303 Step 50 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5678, NJ_S("303 Step 51 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5679, NJ_S("303 Step 52 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
+    });
+}
+static void allSpecs_123 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5680, NJ_S("303 Step 53 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5681, NJ_S("303 Step 54 Gate"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5682, NJ_S("303 Step 55 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
@@ -5535,11 +5547,6 @@ static void allSpecs_122 (std::vector<Spec>& v)
         Spec { 5684, NJ_S("303 Step 57 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5685, NJ_S("303 Step 58 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5686, NJ_S("303 Step 59 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
-    });
-}
-static void allSpecs_123 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5687, NJ_S("303 Step 60 Gate"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5688, NJ_S("303 Step 61 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 5689, NJ_S("303 Step 62 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
@@ -5573,6 +5580,11 @@ static void allSpecs_123 (std::vector<Spec>& v)
         Spec { 5737, NJ_S("Euclid Lane 4 Rotation"), 0.0, 63.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Rotation"), {  } },
         Spec { 5738, NJ_S("Euclid Lane 4 Offset"), -24.0, 24.0, -12.0, NJ_S("st"), NJ_S("knb"), {  }, 1, NJ_S("Offset"), {  } },
         Spec { 5739, NJ_S("Euclid Lane 4 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Prob"), {  } },
+    });
+}
+static void allSpecs_124 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5740, NJ_S("Euclid Lane 4 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 5750, NJ_S("Generative Type"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Turing Machine"), NJ_S("Random Walk") }, 1, NJ_S("Type"), {  } },
         Spec { 5751, NJ_S("Generative Scale"), 0.0, 11.0, 2.0, NJ_S(""), NJ_S("sel"), { NJ_S("Chromatic"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Dorian"), NJ_S("Phrygian"), NJ_S("Lydian"), NJ_S("Mixolydian"), NJ_S("Harm. Minor"), NJ_S("Pent. Major"), NJ_S("Pent. Minor"), NJ_S("Blues"), NJ_S("Whole Tone") }, 1, NJ_S("Scale"), {  } },
@@ -5580,11 +5592,6 @@ static void allSpecs_123 (std::vector<Spec>& v)
         Spec { 5753, NJ_S("Generative Shift"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("knb"), {  }, 1, NJ_S("Shift"), {  } },
         Spec { 5754, NJ_S("Generative Loop"), 2.0, 16.0, 8.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Loop"), {  } },
         Spec { 5755, NJ_S("Generative Mutation"), 0.0, 100.0, 20.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Mutation"), {  } },
-    });
-}
-static void allSpecs_124 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5756, NJ_S("Generative Max Step"), 1.0, 7.0, 2.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Max Step"), {  } },
         Spec { 5757, NJ_S("Generative Bias"), -100.0, 100.0, 0.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Bias"), {  } },
         Spec { 5758, NJ_S("Generative Rest"), 0.0, 100.0, 10.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Rest"), {  } },
@@ -5618,6 +5625,11 @@ static void allSpecs_124 (std::vector<Spec>& v)
         Spec { 6331, NJ_S("Bounce Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 6332, NJ_S("Bounce Rest"), 0.0, 100.0, 0.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Rest"), {  } },
         Spec { 6333, NJ_S("Bounce Direction"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Up"), NJ_S("Down"), NJ_S("Ping Pong") }, 1, NJ_S("Direction"), {  } },
+    });
+}
+static void allSpecs_125 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6340, NJ_S("Cellular Rule"), 0.0, 255.0, 90.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Rule"), {  } },
         Spec { 6341, NJ_S("Cellular Cells"), 4.0, 16.0, 8.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cells"), {  } },
         Spec { 6342, NJ_S("Cellular Scale"), 0.0, 11.0, 2.0, NJ_S(""), NJ_S("sel"), { NJ_S("Chromatic"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Dorian"), NJ_S("Phrygian"), NJ_S("Lydian"), NJ_S("Mixolydian"), NJ_S("Harm. Minor"), NJ_S("Pent. Major"), NJ_S("Pent. Minor"), NJ_S("Blues"), NJ_S("Whole Tone") }, 1, NJ_S("Scale"), {  } },
@@ -5625,11 +5637,6 @@ static void allSpecs_124 (std::vector<Spec>& v)
         Spec { 6344, NJ_S("Cellular Shift"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("knb"), {  }, 1, NJ_S("Shift"), {  } },
         Spec { 6345, NJ_S("Cellular Mutation"), 0.0, 100.0, 5.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Mutation"), {  } },
         Spec { 6346, NJ_S("Cellular Gate"), 10.0, 400.0, 70.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Gate"), {  } },
-    });
-}
-static void allSpecs_125 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6347, NJ_S("Cellular Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 6348, NJ_S("Cellular Max Notes"), 1.0, 8.0, 3.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Max Notes"), {  } },
         Spec { 6349, NJ_S("Cellular Rest"), 0.0, 100.0, 0.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Rest"), {  } },
@@ -5663,6 +5670,11 @@ static void allSpecs_125 (std::vector<Spec>& v)
         Spec { 6410, NJ_S("Plinko Obstacle 2 Y2"), 0.0, 1.0, 0.22, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
         Spec { 6411, NJ_S("Plinko Obstacle 2 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
         Spec { 6412, NJ_S("Plinko Obstacle 3 Type"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
+    });
+}
+static void allSpecs_126 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6413, NJ_S("Plinko Obstacle 3 X1"), 0.0, 1.0, 0.64, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
         Spec { 6414, NJ_S("Plinko Obstacle 3 Y1"), 0.0, 1.0, 0.22, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
         Spec { 6415, NJ_S("Plinko Obstacle 3 X2"), 0.0, 1.0, 0.64, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
@@ -5670,11 +5682,6 @@ static void allSpecs_125 (std::vector<Spec>& v)
         Spec { 6417, NJ_S("Plinko Obstacle 3 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
         Spec { 6418, NJ_S("Plinko Obstacle 4 Type"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
         Spec { 6419, NJ_S("Plinko Obstacle 4 X1"), 0.0, 1.0, 0.29, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
-    });
-}
-static void allSpecs_126 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6420, NJ_S("Plinko Obstacle 4 Y1"), 0.0, 1.0, 0.33999999999999997, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
         Spec { 6421, NJ_S("Plinko Obstacle 4 X2"), 0.0, 1.0, 0.29, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
         Spec { 6422, NJ_S("Plinko Obstacle 4 Y2"), 0.0, 1.0, 0.33999999999999997, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
@@ -5708,6 +5715,11 @@ static void allSpecs_126 (std::vector<Spec>& v)
         Spec { 6450, NJ_S("Plinko Obstacle 9 Y1"), 0.0, 1.0, 0.45999999999999996, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
         Spec { 6451, NJ_S("Plinko Obstacle 9 X2"), 0.0, 1.0, 0.36, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
         Spec { 6452, NJ_S("Plinko Obstacle 9 Y2"), 0.0, 1.0, 0.45999999999999996, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
+    });
+}
+static void allSpecs_127 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6453, NJ_S("Plinko Obstacle 9 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
         Spec { 6454, NJ_S("Plinko Obstacle 10 Type"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
         Spec { 6455, NJ_S("Plinko Obstacle 10 X1"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
@@ -5715,11 +5727,6 @@ static void allSpecs_126 (std::vector<Spec>& v)
         Spec { 6457, NJ_S("Plinko Obstacle 10 X2"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
         Spec { 6458, NJ_S("Plinko Obstacle 10 Y2"), 0.0, 1.0, 0.45999999999999996, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
         Spec { 6459, NJ_S("Plinko Obstacle 10 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
-    });
-}
-static void allSpecs_127 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6460, NJ_S("Plinko Obstacle 11 Type"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
         Spec { 6461, NJ_S("Plinko Obstacle 11 X1"), 0.0, 1.0, 0.64, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
         Spec { 6462, NJ_S("Plinko Obstacle 11 Y1"), 0.0, 1.0, 0.45999999999999996, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
@@ -5753,6 +5760,11 @@ static void allSpecs_127 (std::vector<Spec>& v)
         Spec { 6490, NJ_S("Plinko Obstacle 16 Type"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
         Spec { 6491, NJ_S("Plinko Obstacle 16 X1"), 0.0, 1.0, 0.5700000000000001, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
         Spec { 6492, NJ_S("Plinko Obstacle 16 Y1"), 0.0, 1.0, 0.58, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
+    });
+}
+static void allSpecs_128 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6493, NJ_S("Plinko Obstacle 16 X2"), 0.0, 1.0, 0.5700000000000001, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
         Spec { 6494, NJ_S("Plinko Obstacle 16 Y2"), 0.0, 1.0, 0.58, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
         Spec { 6495, NJ_S("Plinko Obstacle 16 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
@@ -5760,11 +5772,6 @@ static void allSpecs_127 (std::vector<Spec>& v)
         Spec { 6497, NJ_S("Plinko Obstacle 17 X1"), 0.0, 1.0, 0.71, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
         Spec { 6498, NJ_S("Plinko Obstacle 17 Y1"), 0.0, 1.0, 0.58, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
         Spec { 6499, NJ_S("Plinko Obstacle 17 X2"), 0.0, 1.0, 0.71, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
-    });
-}
-static void allSpecs_128 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6500, NJ_S("Plinko Obstacle 17 Y2"), 0.0, 1.0, 0.58, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
         Spec { 6501, NJ_S("Plinko Obstacle 17 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
         Spec { 6502, NJ_S("Plinko Obstacle 18 Type"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
@@ -5798,6 +5805,11 @@ static void allSpecs_128 (std::vector<Spec>& v)
         Spec { 6530, NJ_S("Plinko Obstacle 22 Y2"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
         Spec { 6531, NJ_S("Plinko Obstacle 22 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
         Spec { 6532, NJ_S("Plinko Obstacle 23 Type"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
+    });
+}
+static void allSpecs_129 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6533, NJ_S("Plinko Obstacle 23 X1"), 0.0, 1.0, 0.64, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
         Spec { 6534, NJ_S("Plinko Obstacle 23 Y1"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
         Spec { 6535, NJ_S("Plinko Obstacle 23 X2"), 0.0, 1.0, 0.64, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
@@ -5805,11 +5817,6 @@ static void allSpecs_128 (std::vector<Spec>& v)
         Spec { 6537, NJ_S("Plinko Obstacle 23 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
         Spec { 6538, NJ_S("Plinko Obstacle 24 Type"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
         Spec { 6539, NJ_S("Plinko Obstacle 24 X1"), 0.0, 1.0, 0.78, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
-    });
-}
-static void allSpecs_129 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6540, NJ_S("Plinko Obstacle 24 Y1"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
         Spec { 6541, NJ_S("Plinko Obstacle 24 X2"), 0.0, 1.0, 0.78, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
         Spec { 6542, NJ_S("Plinko Obstacle 24 Y2"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
@@ -5843,6 +5850,11 @@ static void allSpecs_129 (std::vector<Spec>& v)
         Spec { 6570, NJ_S("Plinko Obstacle 29 Y1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
         Spec { 6571, NJ_S("Plinko Obstacle 29 X2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
         Spec { 6572, NJ_S("Plinko Obstacle 29 Y2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
+    });
+}
+static void allSpecs_130 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6573, NJ_S("Plinko Obstacle 29 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
         Spec { 6574, NJ_S("Plinko Obstacle 30 Type"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
         Spec { 6575, NJ_S("Plinko Obstacle 30 X1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
@@ -5850,11 +5862,6 @@ static void allSpecs_129 (std::vector<Spec>& v)
         Spec { 6577, NJ_S("Plinko Obstacle 30 X2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
         Spec { 6578, NJ_S("Plinko Obstacle 30 Y2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
         Spec { 6579, NJ_S("Plinko Obstacle 30 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
-    });
-}
-static void allSpecs_130 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6580, NJ_S("Plinko Obstacle 31 Type"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
         Spec { 6581, NJ_S("Plinko Obstacle 31 X1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
         Spec { 6582, NJ_S("Plinko Obstacle 31 Y1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
@@ -5888,6 +5895,11 @@ static void allSpecs_130 (std::vector<Spec>& v)
         Spec { 6610, NJ_S("Plinko Obstacle 36 Type"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
         Spec { 6611, NJ_S("Plinko Obstacle 36 X1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
         Spec { 6612, NJ_S("Plinko Obstacle 36 Y1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
+    });
+}
+static void allSpecs_131 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6613, NJ_S("Plinko Obstacle 36 X2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
         Spec { 6614, NJ_S("Plinko Obstacle 36 Y2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
         Spec { 6615, NJ_S("Plinko Obstacle 36 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
@@ -5895,11 +5907,6 @@ static void allSpecs_130 (std::vector<Spec>& v)
         Spec { 6617, NJ_S("Plinko Obstacle 37 X1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
         Spec { 6618, NJ_S("Plinko Obstacle 37 Y1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
         Spec { 6619, NJ_S("Plinko Obstacle 37 X2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
-    });
-}
-static void allSpecs_131 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6620, NJ_S("Plinko Obstacle 37 Y2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
         Spec { 6621, NJ_S("Plinko Obstacle 37 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
         Spec { 6622, NJ_S("Plinko Obstacle 38 Type"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
@@ -5933,6 +5940,11 @@ static void allSpecs_131 (std::vector<Spec>& v)
         Spec { 6650, NJ_S("Plinko Obstacle 42 Y2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
         Spec { 6651, NJ_S("Plinko Obstacle 42 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
         Spec { 6652, NJ_S("Plinko Obstacle 43 Type"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
+    });
+}
+static void allSpecs_132 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6653, NJ_S("Plinko Obstacle 43 X1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
         Spec { 6654, NJ_S("Plinko Obstacle 43 Y1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
         Spec { 6655, NJ_S("Plinko Obstacle 43 X2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
@@ -5940,11 +5952,6 @@ static void allSpecs_131 (std::vector<Spec>& v)
         Spec { 6657, NJ_S("Plinko Obstacle 43 Kind"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kind"), {  } },
         Spec { 6658, NJ_S("Plinko Obstacle 44 Type"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Type"), {  } },
         Spec { 6659, NJ_S("Plinko Obstacle 44 X1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X1"), {  } },
-    });
-}
-static void allSpecs_132 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6660, NJ_S("Plinko Obstacle 44 Y1"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y1"), {  } },
         Spec { 6661, NJ_S("Plinko Obstacle 44 X2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X2"), {  } },
         Spec { 6662, NJ_S("Plinko Obstacle 44 Y2"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y2"), {  } },
@@ -5978,6 +5985,11 @@ static void allSpecs_132 (std::vector<Spec>& v)
         Spec { 6702, NJ_S("Hanenbow Gravity"), 20.0, 300.0, 100.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Gravity"), {  } },
         Spec { 6703, NJ_S("Hanenbow Jump"), 40.0, 200.0, 120.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Jump"), {  } },
         Spec { 6704, NJ_S("Hanenbow Bounce"), 20.0, 110.0, 60.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Bounce"), {  } },
+    });
+}
+static void allSpecs_133 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6705, NJ_S("Hanenbow Scale"), 0.0, 11.0, 8.0, NJ_S(""), NJ_S("sel"), { NJ_S("Chromatic"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Dorian"), NJ_S("Phrygian"), NJ_S("Lydian"), NJ_S("Mixolydian"), NJ_S("Harm. Minor"), NJ_S("Pent. Major"), NJ_S("Pent. Minor"), NJ_S("Blues"), NJ_S("Whole Tone") }, 1, NJ_S("Scale"), {  } },
         Spec { 6706, NJ_S("Hanenbow Range"), 12.0, 48.0, 24.0, NJ_S("st"), NJ_S("knb"), {  }, 1, NJ_S("Range"), {  } },
         Spec { 6707, NJ_S("Hanenbow Shift"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("knb"), {  }, 1, NJ_S("Shift"), {  } },
@@ -5985,11 +5997,6 @@ static void allSpecs_132 (std::vector<Spec>& v)
         Spec { 6709, NJ_S("Hanenbow Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 6710, NJ_S("Hanenbow Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6711, NJ_S("Hanenbow Rest"), 0.0, 100.0, 0.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Rest"), {  } },
-    });
-}
-static void allSpecs_133 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6712, NJ_S("Hanenbow Spawn X"), 0.0, 100.0, 7.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Spawn X"), {  } },
         Spec { 6713, NJ_S("Hanenbow Spread"), 0.0, 100.0, 5.0, NJ_S("%"), NJ_S("knb"), {  }, 1, NJ_S("Spread"), {  } },
         Spec { 6714, NJ_S("Hanenbow Hits"), 1.0, 8.0, 2.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Hits"), {  } },
@@ -6023,6 +6030,11 @@ static void allSpecs_133 (std::vector<Spec>& v)
         Spec { 6743, NJ_S("Hanenbow Leaf 5 Angle"), 0.0, 1.0, 0.84, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Angle"), {  } },
         Spec { 6744, NJ_S("Hanenbow Leaf 5 Note"), 0.0, 24.0, 7.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 6745, NJ_S("Hanenbow Leaf 6 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("On"), {  } },
+    });
+}
+static void allSpecs_134 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6746, NJ_S("Hanenbow Leaf 6 X"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X"), {  } },
         Spec { 6747, NJ_S("Hanenbow Leaf 6 Y"), 0.0, 1.0, 0.33, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y"), {  } },
         Spec { 6748, NJ_S("Hanenbow Leaf 6 Angle"), 0.0, 1.0, 0.84, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Angle"), {  } },
@@ -6030,11 +6042,6 @@ static void allSpecs_133 (std::vector<Spec>& v)
         Spec { 6750, NJ_S("Hanenbow Leaf 7 On"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("On"), {  } },
         Spec { 6751, NJ_S("Hanenbow Leaf 7 X"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X"), {  } },
         Spec { 6752, NJ_S("Hanenbow Leaf 7 Y"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y"), {  } },
-    });
-}
-static void allSpecs_134 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6753, NJ_S("Hanenbow Leaf 7 Angle"), 0.0, 1.0, 0.85, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Angle"), {  } },
         Spec { 6754, NJ_S("Hanenbow Leaf 7 Note"), 0.0, 24.0, 3.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 6755, NJ_S("Hanenbow Leaf 8 On"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("On"), {  } },
@@ -6068,6 +6075,11 @@ static void allSpecs_134 (std::vector<Spec>& v)
         Spec { 6792, NJ_S("Luminaria Walker 3 Y"), 0.0, 7.0, 6.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y"), {  } },
         Spec { 6793, NJ_S("Luminaria Walker 3 Direction"), 1.0, 4.0, 4.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Direction"), {  } },
         Spec { 6794, NJ_S("Luminaria Walker 3 Octave"), -2.0, 2.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Octave"), {  } },
+    });
+}
+static void allSpecs_135 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6795, NJ_S("Luminaria Walker 4 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("On"), {  } },
         Spec { 6796, NJ_S("Luminaria Walker 4 X"), 0.0, 7.0, 5.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("X"), {  } },
         Spec { 6797, NJ_S("Luminaria Walker 4 Y"), 0.0, 7.0, 5.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Y"), {  } },
@@ -6075,11 +6087,6 @@ static void allSpecs_134 (std::vector<Spec>& v)
         Spec { 6799, NJ_S("Luminaria Walker 4 Octave"), -2.0, 2.0, -1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Octave"), {  } },
         Spec { 6800, NJ_S("Luminaria Cell 1"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6801, NJ_S("Luminaria Cell 2"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
-    });
-}
-static void allSpecs_135 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6802, NJ_S("Luminaria Cell 3"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6803, NJ_S("Luminaria Cell 4"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6804, NJ_S("Luminaria Cell 5"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
@@ -6113,6 +6120,11 @@ static void allSpecs_135 (std::vector<Spec>& v)
         Spec { 6832, NJ_S("Luminaria Cell 33"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6833, NJ_S("Luminaria Cell 34"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6834, NJ_S("Luminaria Cell 35"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
+    });
+}
+static void allSpecs_136 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6835, NJ_S("Luminaria Cell 36"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6836, NJ_S("Luminaria Cell 37"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6837, NJ_S("Luminaria Cell 38"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
@@ -6120,11 +6132,6 @@ static void allSpecs_135 (std::vector<Spec>& v)
         Spec { 6839, NJ_S("Luminaria Cell 40"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6840, NJ_S("Luminaria Cell 41"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6841, NJ_S("Luminaria Cell 42"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
-    });
-}
-static void allSpecs_136 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6842, NJ_S("Luminaria Cell 43"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6843, NJ_S("Luminaria Cell 44"), 0.0, 4.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
         Spec { 6844, NJ_S("Luminaria Cell 45"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Cell"), {  } },
@@ -6158,6 +6165,11 @@ static void allSpecs_136 (std::vector<Spec>& v)
         Spec { 14008, NJ_S("Table EQ Band 3 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
         Spec { 14009, NJ_S("Table EQ Band 3 Frame"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Frame"), {  } },
         Spec { 14010, NJ_S("Table EQ Band 3 Amount"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Amount"), {  } },
+    });
+}
+static void allSpecs_137 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 14011, NJ_S("Table EQ Band 3 Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 14012, NJ_S("Table EQ Band 4 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
         Spec { 14013, NJ_S("Table EQ Band 4 Frame"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Frame"), {  } },
@@ -6165,11 +6177,6 @@ static void allSpecs_136 (std::vector<Spec>& v)
         Spec { 14015, NJ_S("Table EQ Band 4 Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 14016, NJ_S("Table EQ Band 5 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
         Spec { 14017, NJ_S("Table EQ Band 5 Frame"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Frame"), {  } },
-    });
-}
-static void allSpecs_137 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 14018, NJ_S("Table EQ Band 5 Amount"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Amount"), {  } },
         Spec { 14019, NJ_S("Table EQ Band 5 Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 14020, NJ_S("Table EQ Band 6 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
@@ -6203,6 +6210,11 @@ static void allSpecs_137 (std::vector<Spec>& v)
         Spec { 14048, NJ_S("Table EQ Band 13 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
         Spec { 14049, NJ_S("Table EQ Band 13 Frame"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Frame"), {  } },
         Spec { 14050, NJ_S("Table EQ Band 13 Amount"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Amount"), {  } },
+    });
+}
+static void allSpecs_138 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 14051, NJ_S("Table EQ Band 13 Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 14052, NJ_S("Table EQ Band 14 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
         Spec { 14053, NJ_S("Table EQ Band 14 Frame"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Frame"), {  } },
@@ -6210,11 +6222,6 @@ static void allSpecs_137 (std::vector<Spec>& v)
         Spec { 14055, NJ_S("Table EQ Band 14 Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 14056, NJ_S("Table EQ Band 15 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
         Spec { 14057, NJ_S("Table EQ Band 15 Frame"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Frame"), {  } },
-    });
-}
-static void allSpecs_138 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 14058, NJ_S("Table EQ Band 15 Amount"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Amount"), {  } },
         Spec { 14059, NJ_S("Table EQ Band 15 Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 14060, NJ_S("Table EQ Band 16 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
@@ -6248,6 +6255,11 @@ static void allSpecs_138 (std::vector<Spec>& v)
         Spec { 14088, NJ_S("Table EQ Band 23 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
         Spec { 14089, NJ_S("Table EQ Band 23 Frame"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Frame"), {  } },
         Spec { 14090, NJ_S("Table EQ Band 23 Amount"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Amount"), {  } },
+    });
+}
+static void allSpecs_139 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 14091, NJ_S("Table EQ Band 23 Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 14092, NJ_S("Table EQ Band 24 On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
         Spec { 14093, NJ_S("Table EQ Band 24 Frame"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Frame"), {  } },
@@ -6255,11 +6267,6 @@ static void allSpecs_138 (std::vector<Spec>& v)
         Spec { 14095, NJ_S("Table EQ Band 24 Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 5800, NJ_S("Melodic Length"), 1.0, 64.0, 16.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 5810, NJ_S("Melodic Step 1 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
-    });
-}
-static void allSpecs_139 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5811, NJ_S("Melodic Step 2 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5812, NJ_S("Melodic Step 3 Note"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5813, NJ_S("Melodic Step 4 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
@@ -6293,6 +6300,11 @@ static void allSpecs_139 (std::vector<Spec>& v)
         Spec { 5841, NJ_S("Melodic Step 32 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5842, NJ_S("Melodic Step 33 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5843, NJ_S("Melodic Step 34 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
+    });
+}
+static void allSpecs_140 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5844, NJ_S("Melodic Step 35 Note"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5845, NJ_S("Melodic Step 36 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5846, NJ_S("Melodic Step 37 Note"), -24.0, 24.0, 7.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
@@ -6300,11 +6312,6 @@ static void allSpecs_139 (std::vector<Spec>& v)
         Spec { 5848, NJ_S("Melodic Step 39 Note"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5849, NJ_S("Melodic Step 40 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5850, NJ_S("Melodic Step 41 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
-    });
-}
-static void allSpecs_140 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5851, NJ_S("Melodic Step 42 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5852, NJ_S("Melodic Step 43 Note"), -24.0, 24.0, 10.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
         Spec { 5853, NJ_S("Melodic Step 44 Note"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("stp"), {  }, 1, NJ_S("Note"), {  } },
@@ -6338,6 +6345,11 @@ static void allSpecs_140 (std::vector<Spec>& v)
         Spec { 5881, NJ_S("Melodic Step 8 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5882, NJ_S("Melodic Step 9 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5883, NJ_S("Melodic Step 10 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
+    });
+}
+static void allSpecs_141 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5884, NJ_S("Melodic Step 11 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5885, NJ_S("Melodic Step 12 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5886, NJ_S("Melodic Step 13 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
@@ -6345,11 +6357,6 @@ static void allSpecs_140 (std::vector<Spec>& v)
         Spec { 5888, NJ_S("Melodic Step 15 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5889, NJ_S("Melodic Step 16 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5890, NJ_S("Melodic Step 17 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
-    });
-}
-static void allSpecs_141 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5891, NJ_S("Melodic Step 18 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5892, NJ_S("Melodic Step 19 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5893, NJ_S("Melodic Step 20 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
@@ -6383,6 +6390,11 @@ static void allSpecs_141 (std::vector<Spec>& v)
         Spec { 5921, NJ_S("Melodic Step 48 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5922, NJ_S("Melodic Step 49 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5923, NJ_S("Melodic Step 50 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
+    });
+}
+static void allSpecs_142 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5924, NJ_S("Melodic Step 51 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5925, NJ_S("Melodic Step 52 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5926, NJ_S("Melodic Step 53 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
@@ -6390,11 +6402,6 @@ static void allSpecs_141 (std::vector<Spec>& v)
         Spec { 5928, NJ_S("Melodic Step 55 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5929, NJ_S("Melodic Step 56 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5930, NJ_S("Melodic Step 57 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
-    });
-}
-static void allSpecs_142 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5931, NJ_S("Melodic Step 58 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5932, NJ_S("Melodic Step 59 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 5933, NJ_S("Melodic Step 60 Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Velocity"), {  } },
@@ -6428,6 +6435,11 @@ static void allSpecs_142 (std::vector<Spec>& v)
         Spec { 5961, NJ_S("Melodic Step 24 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 5962, NJ_S("Melodic Step 25 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 5963, NJ_S("Melodic Step 26 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
+    });
+}
+static void allSpecs_143 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5964, NJ_S("Melodic Step 27 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 5965, NJ_S("Melodic Step 28 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 5966, NJ_S("Melodic Step 29 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
@@ -6435,11 +6447,6 @@ static void allSpecs_142 (std::vector<Spec>& v)
         Spec { 5968, NJ_S("Melodic Step 31 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 5969, NJ_S("Melodic Step 32 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 5970, NJ_S("Melodic Step 33 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
-    });
-}
-static void allSpecs_143 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5971, NJ_S("Melodic Step 34 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 5972, NJ_S("Melodic Step 35 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 5973, NJ_S("Melodic Step 36 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
@@ -6473,6 +6480,11 @@ static void allSpecs_143 (std::vector<Spec>& v)
         Spec { 6001, NJ_S("Melodic Step 64 Length"), 10.0, 400.0, 80.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 6002, NJ_S("Melodic Step 1 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6003, NJ_S("Melodic Step 2 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
+    });
+}
+static void allSpecs_144 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6004, NJ_S("Melodic Step 3 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6005, NJ_S("Melodic Step 4 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6006, NJ_S("Melodic Step 5 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
@@ -6480,11 +6492,6 @@ static void allSpecs_143 (std::vector<Spec>& v)
         Spec { 6008, NJ_S("Melodic Step 7 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6009, NJ_S("Melodic Step 8 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6010, NJ_S("Melodic Step 9 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
-    });
-}
-static void allSpecs_144 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6011, NJ_S("Melodic Step 10 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6012, NJ_S("Melodic Step 11 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6013, NJ_S("Melodic Step 12 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
@@ -6518,6 +6525,11 @@ static void allSpecs_144 (std::vector<Spec>& v)
         Spec { 6041, NJ_S("Melodic Step 40 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6042, NJ_S("Melodic Step 41 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6043, NJ_S("Melodic Step 42 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
+    });
+}
+static void allSpecs_145 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6044, NJ_S("Melodic Step 43 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6045, NJ_S("Melodic Step 44 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6046, NJ_S("Melodic Step 45 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
@@ -6525,11 +6537,6 @@ static void allSpecs_144 (std::vector<Spec>& v)
         Spec { 6048, NJ_S("Melodic Step 47 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6049, NJ_S("Melodic Step 48 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6050, NJ_S("Melodic Step 49 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
-    });
-}
-static void allSpecs_145 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6051, NJ_S("Melodic Step 50 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6052, NJ_S("Melodic Step 51 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
         Spec { 6053, NJ_S("Melodic Step 52 Chord"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("None"), NJ_S("Octave"), NJ_S("Fifth"), NJ_S("Major"), NJ_S("Minor"), NJ_S("Sus4"), NJ_S("Maj7"), NJ_S("Min7"), NJ_S("Dim") }, 1, NJ_S("Chord"), {  } },
@@ -6563,6 +6570,11 @@ static void allSpecs_145 (std::vector<Spec>& v)
         Spec { 6081, NJ_S("Melodic Step 16 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6082, NJ_S("Melodic Step 17 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6083, NJ_S("Melodic Step 18 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
+    });
+}
+static void allSpecs_146 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6084, NJ_S("Melodic Step 19 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6085, NJ_S("Melodic Step 20 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6086, NJ_S("Melodic Step 21 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
@@ -6570,11 +6582,6 @@ static void allSpecs_145 (std::vector<Spec>& v)
         Spec { 6088, NJ_S("Melodic Step 23 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6089, NJ_S("Melodic Step 24 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6090, NJ_S("Melodic Step 25 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
-    });
-}
-static void allSpecs_146 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6091, NJ_S("Melodic Step 26 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6092, NJ_S("Melodic Step 27 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6093, NJ_S("Melodic Step 28 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
@@ -6608,6 +6615,11 @@ static void allSpecs_146 (std::vector<Spec>& v)
         Spec { 6121, NJ_S("Melodic Step 56 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6122, NJ_S("Melodic Step 57 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6123, NJ_S("Melodic Step 58 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
+    });
+}
+static void allSpecs_147 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6124, NJ_S("Melodic Step 59 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6125, NJ_S("Melodic Step 60 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6126, NJ_S("Melodic Step 61 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
@@ -6615,11 +6627,6 @@ static void allSpecs_146 (std::vector<Spec>& v)
         Spec { 6128, NJ_S("Melodic Step 63 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6129, NJ_S("Melodic Step 64 Probability"), 0.0, 100.0, 100.0, NJ_S("%"), NJ_S("stp"), {  }, 1, NJ_S("Probability"), {  } },
         Spec { 6130, NJ_S("Melodic Step 1 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
-    });
-}
-static void allSpecs_147 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6131, NJ_S("Melodic Step 2 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 6132, NJ_S("Melodic Step 3 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 6133, NJ_S("Melodic Step 4 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
@@ -6653,6 +6660,11 @@ static void allSpecs_147 (std::vector<Spec>& v)
         Spec { 6161, NJ_S("Melodic Step 32 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 6162, NJ_S("Melodic Step 33 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 6163, NJ_S("Melodic Step 34 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
+    });
+}
+static void allSpecs_148 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6164, NJ_S("Melodic Step 35 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 6165, NJ_S("Melodic Step 36 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 6166, NJ_S("Melodic Step 37 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
@@ -6660,11 +6672,6 @@ static void allSpecs_147 (std::vector<Spec>& v)
         Spec { 6168, NJ_S("Melodic Step 39 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 6169, NJ_S("Melodic Step 40 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 6170, NJ_S("Melodic Step 41 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
-    });
-}
-static void allSpecs_148 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6171, NJ_S("Melodic Step 42 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 6172, NJ_S("Melodic Step 43 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 6173, NJ_S("Melodic Step 44 Ratchet"), 1.0, 4.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Ratchet"), {  } },
@@ -6698,6 +6705,11 @@ static void allSpecs_148 (std::vector<Spec>& v)
         Spec { 6201, NJ_S("Melodic Step 8 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6202, NJ_S("Melodic Step 9 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6203, NJ_S("Melodic Step 10 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
+    });
+}
+static void allSpecs_149 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6204, NJ_S("Melodic Step 11 Gate"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6205, NJ_S("Melodic Step 12 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6206, NJ_S("Melodic Step 13 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
@@ -6705,11 +6717,6 @@ static void allSpecs_148 (std::vector<Spec>& v)
         Spec { 6208, NJ_S("Melodic Step 15 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6209, NJ_S("Melodic Step 16 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6210, NJ_S("Melodic Step 17 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
-    });
-}
-static void allSpecs_149 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6211, NJ_S("Melodic Step 18 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6212, NJ_S("Melodic Step 19 Gate"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6213, NJ_S("Melodic Step 20 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
@@ -6743,6 +6750,11 @@ static void allSpecs_149 (std::vector<Spec>& v)
         Spec { 6241, NJ_S("Melodic Step 48 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6242, NJ_S("Melodic Step 49 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6243, NJ_S("Melodic Step 50 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
+    });
+}
+static void allSpecs_150 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 6244, NJ_S("Melodic Step 51 Gate"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6245, NJ_S("Melodic Step 52 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6246, NJ_S("Melodic Step 53 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
@@ -6750,11 +6762,6 @@ static void allSpecs_149 (std::vector<Spec>& v)
         Spec { 6248, NJ_S("Melodic Step 55 Gate"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6249, NJ_S("Melodic Step 56 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6250, NJ_S("Melodic Step 57 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
-    });
-}
-static void allSpecs_150 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 6251, NJ_S("Melodic Step 58 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6252, NJ_S("Melodic Step 59 Gate"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
         Spec { 6253, NJ_S("Melodic Step 60 Gate"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Gate"), {  } },
@@ -6788,6 +6795,11 @@ static void allSpecs_150 (std::vector<Spec>& v)
         Spec { 13337, NJ_S("Mod Env 3 Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel"), {  } },
         Spec { 13338, NJ_S("Mod Env 3 Key Track"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key"), {  } },
         Spec { 13339, NJ_S("Mod Env 3 Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Loop Off"), NJ_S("Loop On") }, 1, NJ_S("Loop"), {  } },
+    });
+}
+static void allSpecs_151 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 13340, NJ_S("Mod Env 3 Level"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 13348, NJ_S("Mod Env 4 Delay"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Delay"), {  } },
         Spec { 13349, NJ_S("Mod Env 4 Hold"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Hold"), {  } },
@@ -6795,11 +6807,6 @@ static void allSpecs_150 (std::vector<Spec>& v)
         Spec { 13351, NJ_S("Mod Env 4 Decay Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("D Curve"), {  } },
         Spec { 13352, NJ_S("Mod Env 4 Release Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("R Curve"), {  } },
         Spec { 13353, NJ_S("Mod Env 4 Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel"), {  } },
-    });
-}
-static void allSpecs_151 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 13354, NJ_S("Mod Env 4 Key Track"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key"), {  } },
         Spec { 13355, NJ_S("Mod Env 4 Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Loop Off"), NJ_S("Loop On") }, 1, NJ_S("Loop"), {  } },
         Spec { 13356, NJ_S("Mod Env 4 Level"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
@@ -6833,6 +6840,11 @@ static void allSpecs_151 (std::vector<Spec>& v)
         Spec { 13412, NJ_S("Mod Env 8 Delay"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Delay"), {  } },
         Spec { 13413, NJ_S("Mod Env 8 Hold"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Hold"), {  } },
         Spec { 13414, NJ_S("Mod Env 8 Attack Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A Curve"), {  } },
+    });
+}
+static void allSpecs_152 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 13415, NJ_S("Mod Env 8 Decay Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("D Curve"), {  } },
         Spec { 13416, NJ_S("Mod Env 8 Release Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("R Curve"), {  } },
         Spec { 13417, NJ_S("Mod Env 8 Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel"), {  } },
@@ -6840,11 +6852,6 @@ static void allSpecs_151 (std::vector<Spec>& v)
         Spec { 13419, NJ_S("Mod Env 8 Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Loop Off"), NJ_S("Loop On") }, 1, NJ_S("Loop"), {  } },
         Spec { 13420, NJ_S("Mod Env 8 Level"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 13428, NJ_S("Mod Env 9 Delay"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Delay"), {  } },
-    });
-}
-static void allSpecs_152 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 13429, NJ_S("Mod Env 9 Hold"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Hold"), {  } },
         Spec { 13430, NJ_S("Mod Env 9 Attack Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A Curve"), {  } },
         Spec { 13431, NJ_S("Mod Env 9 Decay Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("D Curve"), {  } },
@@ -6878,6 +6885,11 @@ static void allSpecs_152 (std::vector<Spec>& v)
         Spec { 13480, NJ_S("OSC 1 Filter Env Release Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("R Curve"), {  } },
         Spec { 13481, NJ_S("OSC 1 Filter Env Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel"), {  } },
         Spec { 13482, NJ_S("OSC 1 Filter Env Key Track"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key"), {  } },
+    });
+}
+static void allSpecs_153 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 13483, NJ_S("OSC 1 Filter Env Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Loop Off"), NJ_S("Loop On") }, 1, NJ_S("Loop"), {  } },
         Spec { 13484, NJ_S("OSC 1 Filter Env Level"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 13492, NJ_S("OSC 2 Filter Env Delay"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Delay"), {  } },
@@ -6885,11 +6897,6 @@ static void allSpecs_152 (std::vector<Spec>& v)
         Spec { 13494, NJ_S("OSC 2 Filter Env Attack Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A Curve"), {  } },
         Spec { 13495, NJ_S("OSC 2 Filter Env Decay Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("D Curve"), {  } },
         Spec { 13496, NJ_S("OSC 2 Filter Env Release Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("R Curve"), {  } },
-    });
-}
-static void allSpecs_153 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 13497, NJ_S("OSC 2 Filter Env Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel"), {  } },
         Spec { 13498, NJ_S("OSC 2 Filter Env Key Track"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key"), {  } },
         Spec { 13499, NJ_S("OSC 2 Filter Env Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Loop Off"), NJ_S("Loop On") }, 1, NJ_S("Loop"), {  } },
@@ -6923,6 +6930,11 @@ static void allSpecs_153 (std::vector<Spec>& v)
         Spec { 13548, NJ_S("OSC 5 Filter Env Level"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 13556, NJ_S("OSC 6 Filter Env Delay"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Delay"), {  } },
         Spec { 13557, NJ_S("OSC 6 Filter Env Hold"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Hold"), {  } },
+    });
+}
+static void allSpecs_154 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 13558, NJ_S("OSC 6 Filter Env Attack Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A Curve"), {  } },
         Spec { 13559, NJ_S("OSC 6 Filter Env Decay Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("D Curve"), {  } },
         Spec { 13560, NJ_S("OSC 6 Filter Env Release Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("R Curve"), {  } },
@@ -6930,11 +6942,6 @@ static void allSpecs_153 (std::vector<Spec>& v)
         Spec { 13562, NJ_S("OSC 6 Filter Env Key Track"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key"), {  } },
         Spec { 13563, NJ_S("OSC 6 Filter Env Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Loop Off"), NJ_S("Loop On") }, 1, NJ_S("Loop"), {  } },
         Spec { 13564, NJ_S("OSC 6 Filter Env Level"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
-    });
-}
-static void allSpecs_154 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 13000, NJ_S("LFO 1 Key Follow"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Key Off"), NJ_S("Key On") }, 1, NJ_S("Key"), {  } },
         Spec { 13010, NJ_S("LFO 1 Key Octave"), 0.0, 8.0, 4.0, NJ_S(""), NJ_S("sel"), { NJ_S("-4 oct"), NJ_S("-3 oct"), NJ_S("-2 oct"), NJ_S("-1 oct"), NJ_S("0"), NJ_S("+1 oct"), NJ_S("+2 oct"), NJ_S("+3 oct"), NJ_S("+4 oct") }, 1, NJ_S("Octave"), {  } },
         Spec { 13011, NJ_S("LFO 1 Key Semi"), 0.0, 24.0, 12.0, NJ_S(""), NJ_S("sel"), { NJ_S("-12 st"), NJ_S("-11 st"), NJ_S("-10 st"), NJ_S("-9 st"), NJ_S("-8 st"), NJ_S("-7 st"), NJ_S("-6 st"), NJ_S("-5 st"), NJ_S("-4 st"), NJ_S("-3 st"), NJ_S("-2 st"), NJ_S("-1 st"), NJ_S("0 st"), NJ_S("+1 st"), NJ_S("+2 st"), NJ_S("+3 st"), NJ_S("+4 st"), NJ_S("+5 st"), NJ_S("+6 st"), NJ_S("+7 st"), NJ_S("+8 st"), NJ_S("+9 st"), NJ_S("+10 st"), NJ_S("+11 st"), NJ_S("+12 st") }, 1, NJ_S("Semi"), {  } },
@@ -6968,6 +6975,11 @@ static void allSpecs_154 (std::vector<Spec>& v)
         Spec { 13039, NJ_S("LFO 3 Depth"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Depth"), {  } },
         Spec { 13040, NJ_S("LFO 3 Table Pos"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pos"), {  } },
         Spec { 13041, NJ_S("LFO 3 Interp"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Linear"), NJ_S("Cubic") }, 1, NJ_S("Interp"), {  } },
+    });
+}
+static void allSpecs_155 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 13048, NJ_S("LFO 4 Key Follow"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Key Off"), NJ_S("Key On") }, 1, NJ_S("Key"), {  } },
         Spec { 13058, NJ_S("LFO 4 Key Octave"), 0.0, 8.0, 4.0, NJ_S(""), NJ_S("sel"), { NJ_S("-4 oct"), NJ_S("-3 oct"), NJ_S("-2 oct"), NJ_S("-1 oct"), NJ_S("0"), NJ_S("+1 oct"), NJ_S("+2 oct"), NJ_S("+3 oct"), NJ_S("+4 oct") }, 1, NJ_S("Octave"), {  } },
         Spec { 13059, NJ_S("LFO 4 Key Semi"), 0.0, 24.0, 12.0, NJ_S(""), NJ_S("sel"), { NJ_S("-12 st"), NJ_S("-11 st"), NJ_S("-10 st"), NJ_S("-9 st"), NJ_S("-8 st"), NJ_S("-7 st"), NJ_S("-6 st"), NJ_S("-5 st"), NJ_S("-4 st"), NJ_S("-3 st"), NJ_S("-2 st"), NJ_S("-1 st"), NJ_S("0 st"), NJ_S("+1 st"), NJ_S("+2 st"), NJ_S("+3 st"), NJ_S("+4 st"), NJ_S("+5 st"), NJ_S("+6 st"), NJ_S("+7 st"), NJ_S("+8 st"), NJ_S("+9 st"), NJ_S("+10 st"), NJ_S("+11 st"), NJ_S("+12 st") }, 1, NJ_S("Semi"), {  } },
@@ -6975,11 +6987,6 @@ static void allSpecs_154 (std::vector<Spec>& v)
         Spec { 13051, NJ_S("LFO 4 Skew"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Skew"), {  } },
         Spec { 13052, NJ_S("LFO 4 Steps"), 0.0, 32.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Off"), NJ_S("2"), NJ_S("3"), NJ_S("4"), NJ_S("5"), NJ_S("6"), NJ_S("7"), NJ_S("8"), NJ_S("9"), NJ_S("10"), NJ_S("11"), NJ_S("12"), NJ_S("13"), NJ_S("14"), NJ_S("15"), NJ_S("16"), NJ_S("17"), NJ_S("18"), NJ_S("19"), NJ_S("20"), NJ_S("21"), NJ_S("22"), NJ_S("23"), NJ_S("24"), NJ_S("25"), NJ_S("26"), NJ_S("27"), NJ_S("28"), NJ_S("29"), NJ_S("30"), NJ_S("31"), NJ_S("32") }, 1, NJ_S("Steps"), {  } },
         Spec { 13053, NJ_S("LFO 4 Jitter"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Jitter"), {  } },
-    });
-}
-static void allSpecs_155 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 13054, NJ_S("LFO 4 Voice Spread"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spread"), {  } },
         Spec { 13055, NJ_S("LFO 4 Depth"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Depth"), {  } },
         Spec { 13056, NJ_S("LFO 4 Table Pos"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pos"), {  } },
@@ -7013,6 +7020,11 @@ static void allSpecs_155 (std::vector<Spec>& v)
         Spec { 13099, NJ_S("LFO 7 Skew"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Skew"), {  } },
         Spec { 13100, NJ_S("LFO 7 Steps"), 0.0, 32.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Off"), NJ_S("2"), NJ_S("3"), NJ_S("4"), NJ_S("5"), NJ_S("6"), NJ_S("7"), NJ_S("8"), NJ_S("9"), NJ_S("10"), NJ_S("11"), NJ_S("12"), NJ_S("13"), NJ_S("14"), NJ_S("15"), NJ_S("16"), NJ_S("17"), NJ_S("18"), NJ_S("19"), NJ_S("20"), NJ_S("21"), NJ_S("22"), NJ_S("23"), NJ_S("24"), NJ_S("25"), NJ_S("26"), NJ_S("27"), NJ_S("28"), NJ_S("29"), NJ_S("30"), NJ_S("31"), NJ_S("32") }, 1, NJ_S("Steps"), {  } },
         Spec { 13101, NJ_S("LFO 7 Jitter"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Jitter"), {  } },
+    });
+}
+static void allSpecs_156 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 13102, NJ_S("LFO 7 Voice Spread"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spread"), {  } },
         Spec { 13103, NJ_S("LFO 7 Depth"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Depth"), {  } },
         Spec { 13104, NJ_S("LFO 7 Table Pos"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pos"), {  } },
@@ -7020,11 +7032,6 @@ static void allSpecs_155 (std::vector<Spec>& v)
         Spec { 13112, NJ_S("LFO 8 Key Follow"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Key Off"), NJ_S("Key On") }, 1, NJ_S("Key"), {  } },
         Spec { 13122, NJ_S("LFO 8 Key Octave"), 0.0, 8.0, 4.0, NJ_S(""), NJ_S("sel"), { NJ_S("-4 oct"), NJ_S("-3 oct"), NJ_S("-2 oct"), NJ_S("-1 oct"), NJ_S("0"), NJ_S("+1 oct"), NJ_S("+2 oct"), NJ_S("+3 oct"), NJ_S("+4 oct") }, 1, NJ_S("Octave"), {  } },
         Spec { 13123, NJ_S("LFO 8 Key Semi"), 0.0, 24.0, 12.0, NJ_S(""), NJ_S("sel"), { NJ_S("-12 st"), NJ_S("-11 st"), NJ_S("-10 st"), NJ_S("-9 st"), NJ_S("-8 st"), NJ_S("-7 st"), NJ_S("-6 st"), NJ_S("-5 st"), NJ_S("-4 st"), NJ_S("-3 st"), NJ_S("-2 st"), NJ_S("-1 st"), NJ_S("0 st"), NJ_S("+1 st"), NJ_S("+2 st"), NJ_S("+3 st"), NJ_S("+4 st"), NJ_S("+5 st"), NJ_S("+6 st"), NJ_S("+7 st"), NJ_S("+8 st"), NJ_S("+9 st"), NJ_S("+10 st"), NJ_S("+11 st"), NJ_S("+12 st") }, 1, NJ_S("Semi"), {  } },
-    });
-}
-static void allSpecs_156 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 13114, NJ_S("LFO 8 Key Fine"), -100.0, 100.0, 0.0, NJ_S("ct"), NJ_S("sld"), {  }, 1, NJ_S("Fine"), {  } },
         Spec { 13115, NJ_S("LFO 8 Skew"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Skew"), {  } },
         Spec { 13116, NJ_S("LFO 8 Steps"), 0.0, 32.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Off"), NJ_S("2"), NJ_S("3"), NJ_S("4"), NJ_S("5"), NJ_S("6"), NJ_S("7"), NJ_S("8"), NJ_S("9"), NJ_S("10"), NJ_S("11"), NJ_S("12"), NJ_S("13"), NJ_S("14"), NJ_S("15"), NJ_S("16"), NJ_S("17"), NJ_S("18"), NJ_S("19"), NJ_S("20"), NJ_S("21"), NJ_S("22"), NJ_S("23"), NJ_S("24"), NJ_S("25"), NJ_S("26"), NJ_S("27"), NJ_S("28"), NJ_S("29"), NJ_S("30"), NJ_S("31"), NJ_S("32") }, 1, NJ_S("Steps"), {  } },
@@ -7058,6 +7065,11 @@ static void allSpecs_156 (std::vector<Spec>& v)
         Spec { 3111, NJ_S("LFO 1 Polarity"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
         Spec { 3112, NJ_S("LFO 2 Polarity"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
         Spec { 3113, NJ_S("LFO 3 Polarity"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
+    });
+}
+static void allSpecs_157 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3114, NJ_S("LFO 4 Polarity"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
         Spec { 3115, NJ_S("LFO 5 Polarity"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
         Spec { 3116, NJ_S("LFO 6 Polarity"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
@@ -7065,11 +7077,6 @@ static void allSpecs_156 (std::vector<Spec>& v)
         Spec { 3118, NJ_S("LFO 8 Polarity"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
         Spec { 3119, NJ_S("LFO 9 Polarity"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
         Spec { 3120, NJ_S("LFO 10 Polarity"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
-    });
-}
-static void allSpecs_157 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 3600, NJ_S("Seq 1 Step 1"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 1"), {  } },
         Spec { 3601, NJ_S("Seq 1 Step 2"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 2"), {  } },
         Spec { 3602, NJ_S("Seq 1 Step 3"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 3"), {  } },
@@ -7103,6 +7110,11 @@ static void allSpecs_157 (std::vector<Spec>& v)
         Spec { 5003, NJ_S("Seq 1 Step 4 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5004, NJ_S("Seq 1 Step 5 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5005, NJ_S("Seq 1 Step 6 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
+    });
+}
+static void allSpecs_158 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5006, NJ_S("Seq 1 Step 7 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5007, NJ_S("Seq 1 Step 8 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5008, NJ_S("Seq 1 Step 9 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
@@ -7110,11 +7122,6 @@ static void allSpecs_157 (std::vector<Spec>& v)
         Spec { 5010, NJ_S("Seq 1 Step 11 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5011, NJ_S("Seq 1 Step 12 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5012, NJ_S("Seq 1 Step 13 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
-    });
-}
-static void allSpecs_158 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5013, NJ_S("Seq 1 Step 14 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5014, NJ_S("Seq 1 Step 15 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5015, NJ_S("Seq 1 Step 16 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
@@ -7148,6 +7155,11 @@ static void allSpecs_158 (std::vector<Spec>& v)
         Spec { 5016, NJ_S("Seq 2 Step 1 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5017, NJ_S("Seq 2 Step 2 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5018, NJ_S("Seq 2 Step 3 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
+    });
+}
+static void allSpecs_159 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5019, NJ_S("Seq 2 Step 4 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5020, NJ_S("Seq 2 Step 5 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5021, NJ_S("Seq 2 Step 6 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
@@ -7155,11 +7167,6 @@ static void allSpecs_158 (std::vector<Spec>& v)
         Spec { 5023, NJ_S("Seq 2 Step 8 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5024, NJ_S("Seq 2 Step 9 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5025, NJ_S("Seq 2 Step 10 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
-    });
-}
-static void allSpecs_159 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5026, NJ_S("Seq 2 Step 11 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5027, NJ_S("Seq 2 Step 12 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5028, NJ_S("Seq 2 Step 13 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
@@ -7193,6 +7200,11 @@ static void allSpecs_159 (std::vector<Spec>& v)
         Spec { 3688, NJ_S("Seq 3 Time"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("x1"), NJ_S("x2"), NJ_S("x3"), NJ_S("x4") }, 1, NJ_S("Time"), {  } },
         Spec { 3689, NJ_S("Seq 3 Loop"), 1.0, 16.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Loop"), {  } },
         Spec { 3690, NJ_S("Seq 3 Hold"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Hold"), {  } },
+    });
+}
+static void allSpecs_160 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5032, NJ_S("Seq 3 Step 1 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5033, NJ_S("Seq 3 Step 2 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5034, NJ_S("Seq 3 Step 3 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
@@ -7200,11 +7212,6 @@ static void allSpecs_159 (std::vector<Spec>& v)
         Spec { 5036, NJ_S("Seq 3 Step 5 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5037, NJ_S("Seq 3 Step 6 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5038, NJ_S("Seq 3 Step 7 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
-    });
-}
-static void allSpecs_160 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5039, NJ_S("Seq 3 Step 8 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5040, NJ_S("Seq 3 Step 9 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5041, NJ_S("Seq 3 Step 10 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
@@ -7238,6 +7245,11 @@ static void allSpecs_160 (std::vector<Spec>& v)
         Spec { 3717, NJ_S("Seq 4 Direction"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Forward"), NJ_S("Backward"), NJ_S("Ping-Pong"), NJ_S("Random") }, 1, NJ_S("Direction"), {  } },
         Spec { 3718, NJ_S("Seq 4 Retrig"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Free"), NJ_S("Note") }, 1, NJ_S("Retrig"), {  } },
         Spec { 3719, NJ_S("Seq 4 Bipolar"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
+    });
+}
+static void allSpecs_161 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3720, NJ_S("Seq 4 Time"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("x1"), NJ_S("x2"), NJ_S("x3"), NJ_S("x4") }, 1, NJ_S("Time"), {  } },
         Spec { 3721, NJ_S("Seq 4 Loop"), 1.0, 16.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Loop"), {  } },
         Spec { 3722, NJ_S("Seq 4 Hold"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Hold"), {  } },
@@ -7245,11 +7257,6 @@ static void allSpecs_160 (std::vector<Spec>& v)
         Spec { 5049, NJ_S("Seq 4 Step 2 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5050, NJ_S("Seq 4 Step 3 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5051, NJ_S("Seq 4 Step 4 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
-    });
-}
-static void allSpecs_161 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5052, NJ_S("Seq 4 Step 5 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5053, NJ_S("Seq 4 Step 6 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5054, NJ_S("Seq 4 Step 7 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
@@ -7283,6 +7290,11 @@ static void allSpecs_161 (std::vector<Spec>& v)
         Spec { 3746, NJ_S("Seq 5 Sync"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Free"), NJ_S("Sync"), NJ_S("Spos") }, 1, NJ_S("Sync"), {  } },
         Spec { 3747, NJ_S("Seq 5 Division"), 0.0, 17.0, 11.0, NJ_S(""), NJ_S("sel"), { NJ_S("8/1"), NJ_S("4/1"), NJ_S("2/1"), NJ_S("1/1"), NJ_S("1/2."), NJ_S("1/2"), NJ_S("1/2T"), NJ_S("1/4."), NJ_S("1/4"), NJ_S("1/4T"), NJ_S("1/8."), NJ_S("1/8"), NJ_S("1/8T"), NJ_S("1/16."), NJ_S("1/16"), NJ_S("1/16T"), NJ_S("1/32"), NJ_S("1/32T") }, 1, NJ_S("Division"), {  } },
         Spec { 3748, NJ_S("Seq 5 Glide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Glide"), {  } },
+    });
+}
+static void allSpecs_162 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3749, NJ_S("Seq 5 Direction"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Forward"), NJ_S("Backward"), NJ_S("Ping-Pong"), NJ_S("Random") }, 1, NJ_S("Direction"), {  } },
         Spec { 3750, NJ_S("Seq 5 Retrig"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Free"), NJ_S("Note") }, 1, NJ_S("Retrig"), {  } },
         Spec { 3751, NJ_S("Seq 5 Bipolar"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
@@ -7290,11 +7302,6 @@ static void allSpecs_161 (std::vector<Spec>& v)
         Spec { 3753, NJ_S("Seq 5 Loop"), 1.0, 16.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Loop"), {  } },
         Spec { 3754, NJ_S("Seq 5 Hold"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Hold"), {  } },
         Spec { 5064, NJ_S("Seq 5 Step 1 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
-    });
-}
-static void allSpecs_162 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5065, NJ_S("Seq 5 Step 2 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5066, NJ_S("Seq 5 Step 3 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 5067, NJ_S("Seq 5 Step 4 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
@@ -7328,6 +7335,11 @@ static void allSpecs_162 (std::vector<Spec>& v)
         Spec { 3775, NJ_S("Seq 6 Step 16"), 0.0, 1.0, 0.9, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 16"), {  } },
         Spec { 3776, NJ_S("Seq 6 Length"), 1.0, 16.0, 8.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 3777, NJ_S("Seq 6 Rate"), 0.05, 40.0, 4.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Rate"), {  } },
+    });
+}
+static void allSpecs_163 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3778, NJ_S("Seq 6 Sync"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Free"), NJ_S("Sync"), NJ_S("Spos") }, 1, NJ_S("Sync"), {  } },
         Spec { 3779, NJ_S("Seq 6 Division"), 0.0, 17.0, 11.0, NJ_S(""), NJ_S("sel"), { NJ_S("8/1"), NJ_S("4/1"), NJ_S("2/1"), NJ_S("1/1"), NJ_S("1/2."), NJ_S("1/2"), NJ_S("1/2T"), NJ_S("1/4."), NJ_S("1/4"), NJ_S("1/4T"), NJ_S("1/8."), NJ_S("1/8"), NJ_S("1/8T"), NJ_S("1/16."), NJ_S("1/16"), NJ_S("1/16T"), NJ_S("1/32"), NJ_S("1/32T") }, 1, NJ_S("Division"), {  } },
         Spec { 3780, NJ_S("Seq 6 Glide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Glide"), {  } },
@@ -7335,11 +7347,6 @@ static void allSpecs_162 (std::vector<Spec>& v)
         Spec { 3782, NJ_S("Seq 6 Retrig"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Free"), NJ_S("Note") }, 1, NJ_S("Retrig"), {  } },
         Spec { 3783, NJ_S("Seq 6 Bipolar"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
         Spec { 3784, NJ_S("Seq 6 Time"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("x1"), NJ_S("x2"), NJ_S("x3"), NJ_S("x4") }, 1, NJ_S("Time"), {  } },
-    });
-}
-static void allSpecs_163 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 3785, NJ_S("Seq 6 Loop"), 1.0, 16.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Loop"), {  } },
         Spec { 3786, NJ_S("Seq 6 Hold"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Hold"), {  } },
         Spec { 5080, NJ_S("Seq 6 Step 1 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
@@ -7373,6 +7380,11 @@ static void allSpecs_163 (std::vector<Spec>& v)
         Spec { 3804, NJ_S("Seq 7 Step 13"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 13"), {  } },
         Spec { 3805, NJ_S("Seq 7 Step 14"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 14"), {  } },
         Spec { 3806, NJ_S("Seq 7 Step 15"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 15"), {  } },
+    });
+}
+static void allSpecs_164 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3807, NJ_S("Seq 7 Step 16"), 0.0, 1.0, 0.9, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 16"), {  } },
         Spec { 3808, NJ_S("Seq 7 Length"), 1.0, 16.0, 8.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 3809, NJ_S("Seq 7 Rate"), 0.05, 40.0, 4.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Rate"), {  } },
@@ -7380,11 +7392,6 @@ static void allSpecs_163 (std::vector<Spec>& v)
         Spec { 3811, NJ_S("Seq 7 Division"), 0.0, 17.0, 11.0, NJ_S(""), NJ_S("sel"), { NJ_S("8/1"), NJ_S("4/1"), NJ_S("2/1"), NJ_S("1/1"), NJ_S("1/2."), NJ_S("1/2"), NJ_S("1/2T"), NJ_S("1/4."), NJ_S("1/4"), NJ_S("1/4T"), NJ_S("1/8."), NJ_S("1/8"), NJ_S("1/8T"), NJ_S("1/16."), NJ_S("1/16"), NJ_S("1/16T"), NJ_S("1/32"), NJ_S("1/32T") }, 1, NJ_S("Division"), {  } },
         Spec { 3812, NJ_S("Seq 7 Glide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Glide"), {  } },
         Spec { 3813, NJ_S("Seq 7 Direction"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Forward"), NJ_S("Backward"), NJ_S("Ping-Pong"), NJ_S("Random") }, 1, NJ_S("Direction"), {  } },
-    });
-}
-static void allSpecs_164 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 3814, NJ_S("Seq 7 Retrig"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Free"), NJ_S("Note") }, 1, NJ_S("Retrig"), {  } },
         Spec { 3815, NJ_S("Seq 7 Bipolar"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Unipolar"), NJ_S("Bipolar") }, 1, NJ_S("Polarity"), {  } },
         Spec { 3816, NJ_S("Seq 7 Time"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("x1"), NJ_S("x2"), NJ_S("x3"), NJ_S("x4") }, 1, NJ_S("Time"), {  } },
@@ -7418,6 +7425,11 @@ static void allSpecs_164 (std::vector<Spec>& v)
         Spec { 3833, NJ_S("Seq 8 Step 10"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 10"), {  } },
         Spec { 3834, NJ_S("Seq 8 Step 11"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 11"), {  } },
         Spec { 3835, NJ_S("Seq 8 Step 12"), 0.0, 1.0, 0.75, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 12"), {  } },
+    });
+}
+static void allSpecs_165 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3836, NJ_S("Seq 8 Step 13"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 13"), {  } },
         Spec { 3837, NJ_S("Seq 8 Step 14"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 14"), {  } },
         Spec { 3838, NJ_S("Seq 8 Step 15"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 15"), {  } },
@@ -7425,11 +7437,6 @@ static void allSpecs_164 (std::vector<Spec>& v)
         Spec { 3840, NJ_S("Seq 8 Length"), 1.0, 16.0, 8.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 3841, NJ_S("Seq 8 Rate"), 0.05, 40.0, 4.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Rate"), {  } },
         Spec { 3842, NJ_S("Seq 8 Sync"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Free"), NJ_S("Sync"), NJ_S("Spos") }, 1, NJ_S("Sync"), {  } },
-    });
-}
-static void allSpecs_165 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 3843, NJ_S("Seq 8 Division"), 0.0, 17.0, 11.0, NJ_S(""), NJ_S("sel"), { NJ_S("8/1"), NJ_S("4/1"), NJ_S("2/1"), NJ_S("1/1"), NJ_S("1/2."), NJ_S("1/2"), NJ_S("1/2T"), NJ_S("1/4."), NJ_S("1/4"), NJ_S("1/4T"), NJ_S("1/8."), NJ_S("1/8"), NJ_S("1/8T"), NJ_S("1/16."), NJ_S("1/16"), NJ_S("1/16T"), NJ_S("1/32"), NJ_S("1/32T") }, 1, NJ_S("Division"), {  } },
         Spec { 3844, NJ_S("Seq 8 Glide"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Glide"), {  } },
         Spec { 3845, NJ_S("Seq 8 Direction"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Forward"), NJ_S("Backward"), NJ_S("Ping-Pong"), NJ_S("Random") }, 1, NJ_S("Direction"), {  } },
@@ -7463,6 +7470,11 @@ static void allSpecs_165 (std::vector<Spec>& v)
         Spec { 3862, NJ_S("Seq 9 Step 7"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 7"), {  } },
         Spec { 3863, NJ_S("Seq 9 Step 8"), 0.0, 1.0, 0.9, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 8"), {  } },
         Spec { 3864, NJ_S("Seq 9 Step 9"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 9"), {  } },
+    });
+}
+static void allSpecs_166 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3865, NJ_S("Seq 9 Step 10"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 10"), {  } },
         Spec { 3866, NJ_S("Seq 9 Step 11"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 11"), {  } },
         Spec { 3867, NJ_S("Seq 9 Step 12"), 0.0, 1.0, 0.75, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 12"), {  } },
@@ -7470,11 +7482,6 @@ static void allSpecs_165 (std::vector<Spec>& v)
         Spec { 3869, NJ_S("Seq 9 Step 14"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 14"), {  } },
         Spec { 3870, NJ_S("Seq 9 Step 15"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 15"), {  } },
         Spec { 3871, NJ_S("Seq 9 Step 16"), 0.0, 1.0, 0.9, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 16"), {  } },
-    });
-}
-static void allSpecs_166 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 3872, NJ_S("Seq 9 Length"), 1.0, 16.0, 8.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Length"), {  } },
         Spec { 3873, NJ_S("Seq 9 Rate"), 0.05, 40.0, 4.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Rate"), {  } },
         Spec { 3874, NJ_S("Seq 9 Sync"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Free"), NJ_S("Sync"), NJ_S("Spos") }, 1, NJ_S("Sync"), {  } },
@@ -7508,6 +7515,11 @@ static void allSpecs_166 (std::vector<Spec>& v)
         Spec { 3891, NJ_S("Seq 10 Step 4"), 0.0, 1.0, 0.75, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 4"), {  } },
         Spec { 3892, NJ_S("Seq 10 Step 5"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 5"), {  } },
         Spec { 3893, NJ_S("Seq 10 Step 6"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 6"), {  } },
+    });
+}
+static void allSpecs_167 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3894, NJ_S("Seq 10 Step 7"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 7"), {  } },
         Spec { 3895, NJ_S("Seq 10 Step 8"), 0.0, 1.0, 0.9, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 8"), {  } },
         Spec { 3896, NJ_S("Seq 10 Step 9"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 9"), {  } },
@@ -7515,11 +7527,6 @@ static void allSpecs_166 (std::vector<Spec>& v)
         Spec { 3898, NJ_S("Seq 10 Step 11"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 11"), {  } },
         Spec { 3899, NJ_S("Seq 10 Step 12"), 0.0, 1.0, 0.75, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 12"), {  } },
         Spec { 3900, NJ_S("Seq 10 Step 13"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 13"), {  } },
-    });
-}
-static void allSpecs_167 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 3901, NJ_S("Seq 10 Step 14"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 14"), {  } },
         Spec { 3902, NJ_S("Seq 10 Step 15"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 15"), {  } },
         Spec { 3903, NJ_S("Seq 10 Step 16"), 0.0, 1.0, 0.9, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Step 16"), {  } },
@@ -7553,6 +7560,11 @@ static void allSpecs_167 (std::vector<Spec>& v)
         Spec { 880, NJ_S("Bus 1 Level"), 0.0, 1.5, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bus 1"), {  } },
         Spec { 881, NJ_S("Bus 2 Level"), 0.0, 1.5, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bus 2"), {  } },
         Spec { 1000, NJ_S("OSC 1 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S("Physical"), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S("Waveguide"), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S("Modal Drum"), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
+    });
+}
+static void allSpecs_168 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1001, NJ_S("OSC 1 Level"), 0.0, 1.0, 0.8, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 1002, NJ_S("OSC 1 Pan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan"), {  } },
         Spec { 1003, NJ_S("OSC 1 Output"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Main"), NJ_S("Bus 1"), NJ_S("Bus 2") }, 1, NJ_S("Output"), {  } },
@@ -7560,11 +7572,6 @@ static void allSpecs_167 (std::vector<Spec>& v)
         Spec { 1005, NJ_S("OSC 1 Semi"), -12.0, 12.0, 0.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Semi"), {  } },
         Spec { 1006, NJ_S("OSC 1 Fine"), -100.0, 100.0, 0.0, NJ_S("ct"), NJ_S("sld"), {  }, 1, NJ_S("Fine"), {  } },
         Spec { 1007, NJ_S("OSC 1 Key Track"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Key Track"), {  } },
-    });
-}
-static void allSpecs_168 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1008, NJ_S("OSC 1 Start Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Phase"), {  } },
         Spec { 1009, NJ_S("OSC 1 Random Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Rand Phase"), {  } },
         Spec { 1010, NJ_S("OSC 1 WT Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
@@ -7598,6 +7605,11 @@ static void allSpecs_168 (std::vector<Spec>& v)
         Spec { 1038, NJ_S("OSC 1 Filter EG Attack"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
         Spec { 1039, NJ_S("OSC 1 Filter EG Decay"), 10.0, 5000.0, 300.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 1040, NJ_S("OSC 1 Filter EG Sustain"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sustain"), {  } },
+    });
+}
+static void allSpecs_169 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1041, NJ_S("OSC 1 Filter EG Release"), 5.0, 5000.0, 250.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Release"), {  } },
         Spec { 1042, NJ_S("OSC 1 Distortion Type"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Soft"), NJ_S("Tube"), NJ_S("Hard"), NJ_S("Fold"), NJ_S("Sine"), NJ_S("Crunch"), NJ_S("Wavedistortion") }, 1, NJ_S("Type"), {  } },
         Spec { 1043, NJ_S("OSC 1 Distortion Drive"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
@@ -7605,11 +7617,6 @@ static void allSpecs_168 (std::vector<Spec>& v)
         Spec { 1048, NJ_S("OSC 1 Frequency"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Frequency"), {  } },
         Spec { 1046, NJ_S("OSC 1 Wavefilter Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Table Pos"), {  } },
         Spec { 1047, NJ_S("OSC 1 Wavedistortion Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Table Pos"), {  } },
-    });
-}
-static void allSpecs_169 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1049, NJ_S("OSC 1 Wavefilter Mix"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
         Spec { 1050, NJ_S("OSC 1 Wavefilter Range"), 2.0, 14.0, 8.0, NJ_S("oct"), NJ_S("sld"), {  }, 1, NJ_S("Range"), {  } },
         Spec { 1051, NJ_S("OSC 1 Wavefilter Warp"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp"), {  } },
@@ -7643,6 +7650,11 @@ static void allSpecs_169 (std::vector<Spec>& v)
         Spec { 7023, NJ_S("Insp Edit Snare B"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Snare B"), {  } },
         Spec { 7024, NJ_S("Insp Edit Clap A"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Clap A"), {  } },
         Spec { 7025, NJ_S("Insp Edit Clap B"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Clap B"), {  } },
+    });
+}
+static void allSpecs_170 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7026, NJ_S("Insp Edit Hat A"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Hat A"), {  } },
         Spec { 7027, NJ_S("Insp Edit Hat B"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Hat B"), {  } },
         Spec { 7028, NJ_S("Insp Edit Open Hat A"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Open Hat A"), {  } },
@@ -7650,11 +7662,6 @@ static void allSpecs_169 (std::vector<Spec>& v)
         Spec { 7030, NJ_S("Insp Edit Rim A"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Rim A"), {  } },
         Spec { 7031, NJ_S("Insp Edit Rim B"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Rim B"), {  } },
         Spec { 7032, NJ_S("Insp Edit Tom A"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Tom A"), {  } },
-    });
-}
-static void allSpecs_170 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7033, NJ_S("Insp Edit Tom B"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Tom B"), {  } },
         Spec { 7034, NJ_S("Insp Edit Ride A"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Ride A"), {  } },
         Spec { 7035, NJ_S("Insp Edit Ride B"), 0.0, 16777215.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Edit Ride B"), {  } },
@@ -7688,6 +7695,11 @@ static void allSpecs_170 (std::vector<Spec>& v)
         Spec { 7063, NJ_S("Insp Bass Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Density"), {  } },
         Spec { 7064, NJ_S("Insp Bass Humanize"), 0.0, 100.0, 10.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Humanize"), {  } },
         Spec { 7065, NJ_S("Insp Bass Octave"), -2.0, 2.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Octave"), {  } },
+    });
+}
+static void allSpecs_171 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7066, NJ_S("Insp Bass Range"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Range"), {  } },
         Spec { 7067, NJ_S("Insp Bass Gate"), 10.0, 100.0, 80.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Gate"), {  } },
         Spec { 7068, NJ_S("Insp Bass Velocity"), 1.0, 127.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Velocity"), {  } },
@@ -7695,11 +7707,6 @@ static void allSpecs_170 (std::vector<Spec>& v)
         Spec { 7070, NJ_S("Insp Bass Dur Random"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Dur Random"), {  } },
         Spec { 7071, NJ_S("Insp Arp Complexity"), 0.0, 100.0, 40.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Complexity"), {  } },
         Spec { 7072, NJ_S("Insp Arp Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Density"), {  } },
-    });
-}
-static void allSpecs_171 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7073, NJ_S("Insp Arp Humanize"), 0.0, 100.0, 10.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Humanize"), {  } },
         Spec { 7074, NJ_S("Insp Arp Octave"), -2.0, 2.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Octave"), {  } },
         Spec { 7075, NJ_S("Insp Arp Range"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Range"), {  } },
@@ -7733,6 +7740,11 @@ static void allSpecs_171 (std::vector<Spec>& v)
         Spec { 7103, NJ_S("Insp Snare Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Snare Density"), {  } },
         Spec { 7104, NJ_S("Insp Clap Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Clap Density"), {  } },
         Spec { 7105, NJ_S("Insp Hat Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Hat Density"), {  } },
+    });
+}
+static void allSpecs_172 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7106, NJ_S("Insp Open Hat Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Open Hat Density"), {  } },
         Spec { 7107, NJ_S("Insp Rim Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Rim Density"), {  } },
         Spec { 7108, NJ_S("Insp Mid Tom Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Mid Tom Density"), {  } },
@@ -7740,11 +7752,6 @@ static void allSpecs_171 (std::vector<Spec>& v)
         Spec { 7110, NJ_S("Insp Pedal Hat Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Pedal Hat Density"), {  } },
         Spec { 7111, NJ_S("Insp Low Tom Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Low Tom Density"), {  } },
         Spec { 7112, NJ_S("Insp High Tom Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("High Tom Density"), {  } },
-    });
-}
-static void allSpecs_172 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7113, NJ_S("Insp Crash Density"), 0.0, 100.0, 50.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Crash Density"), {  } },
         Spec { 7114, NJ_S("Insp Push"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Push"), {  } },
         Spec { 7115, NJ_S("Insp Kick Note"), 0.0, 127.0, 36.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Kick Note"), {  } },
@@ -7778,6 +7785,11 @@ static void allSpecs_172 (std::vector<Spec>& v)
         Spec { 7143, NJ_S("Insp Ratchet"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Ratchet"), {  } },
         Spec { 7144, NJ_S("Insp Poly"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("A 12:5:7"), NJ_S("B 10:7:9"), NJ_S("C 14:5:11") }, 1, NJ_S("Poly"), {  } },
         Spec { 7200, NJ_S("MSEG1 Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("ADSR"), NJ_S("MSEG") }, 1, NJ_S("Mode"), {  } },
+    });
+}
+static void allSpecs_173 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7201, NJ_S("MSEG1 Nodes"), 2.0, 8.0, 3.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Nodes"), {  } },
         Spec { 7202, NJ_S("MSEG1 Sustain"), 0.0, 8.0, 2.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Sustain"), {  } },
         Spec { 7203, NJ_S("MSEG1 Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Loop"), {  } },
@@ -7785,11 +7797,6 @@ static void allSpecs_172 (std::vector<Spec>& v)
         Spec { 7205, NJ_S("MSEG1 Loop End"), 1.0, 8.0, 2.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Loop End"), {  } },
         Spec { 7206, NJ_S("MSEG1 Node 1 Time"), 0.0, 10000.0, 10.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7207, NJ_S("MSEG1 Node 1 Level"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
-    });
-}
-static void allSpecs_173 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7208, NJ_S("MSEG1 Node 1 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7209, NJ_S("MSEG1 Node 2 Time"), 0.0, 10000.0, 300.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7210, NJ_S("MSEG1 Node 2 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
@@ -7823,6 +7830,11 @@ static void allSpecs_173 (std::vector<Spec>& v)
         Spec { 7238, NJ_S("MSEG2 Node 1 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7239, NJ_S("MSEG2 Node 2 Time"), 0.0, 10000.0, 300.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7240, NJ_S("MSEG2 Node 2 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
+    });
+}
+static void allSpecs_174 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7241, NJ_S("MSEG2 Node 2 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7242, NJ_S("MSEG2 Node 3 Time"), 0.0, 10000.0, 300.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7243, NJ_S("MSEG2 Node 3 Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
@@ -7830,11 +7842,6 @@ static void allSpecs_173 (std::vector<Spec>& v)
         Spec { 7245, NJ_S("MSEG2 Node 4 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7246, NJ_S("MSEG2 Node 4 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7247, NJ_S("MSEG2 Node 4 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
-    });
-}
-static void allSpecs_174 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7248, NJ_S("MSEG2 Node 5 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7249, NJ_S("MSEG2 Node 5 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7250, NJ_S("MSEG2 Node 5 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
@@ -7868,6 +7875,11 @@ static void allSpecs_174 (std::vector<Spec>& v)
         Spec { 7278, NJ_S("MSEG3 Node 5 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7279, NJ_S("MSEG3 Node 5 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7280, NJ_S("MSEG3 Node 5 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
+    });
+}
+static void allSpecs_175 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7281, NJ_S("MSEG3 Node 6 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7282, NJ_S("MSEG3 Node 6 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7283, NJ_S("MSEG3 Node 6 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
@@ -7875,11 +7887,6 @@ static void allSpecs_174 (std::vector<Spec>& v)
         Spec { 7285, NJ_S("MSEG3 Node 7 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7286, NJ_S("MSEG3 Node 7 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7287, NJ_S("MSEG3 Node 8 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
-    });
-}
-static void allSpecs_175 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7288, NJ_S("MSEG3 Node 8 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7289, NJ_S("MSEG3 Node 8 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7290, NJ_S("MSEG4 Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("ADSR"), NJ_S("MSEG") }, 1, NJ_S("Mode"), {  } },
@@ -7913,6 +7920,11 @@ static void allSpecs_175 (std::vector<Spec>& v)
         Spec { 7318, NJ_S("MSEG4 Node 8 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7319, NJ_S("MSEG4 Node 8 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7320, NJ_S("MSEG5 Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("ADSR"), NJ_S("MSEG") }, 1, NJ_S("Mode"), {  } },
+    });
+}
+static void allSpecs_176 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7321, NJ_S("MSEG5 Nodes"), 2.0, 8.0, 3.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Nodes"), {  } },
         Spec { 7322, NJ_S("MSEG5 Sustain"), 0.0, 8.0, 2.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Sustain"), {  } },
         Spec { 7323, NJ_S("MSEG5 Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Loop"), {  } },
@@ -7920,11 +7932,6 @@ static void allSpecs_175 (std::vector<Spec>& v)
         Spec { 7325, NJ_S("MSEG5 Loop End"), 1.0, 8.0, 2.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Loop End"), {  } },
         Spec { 7326, NJ_S("MSEG5 Node 1 Time"), 0.0, 10000.0, 10.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7327, NJ_S("MSEG5 Node 1 Level"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
-    });
-}
-static void allSpecs_176 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7328, NJ_S("MSEG5 Node 1 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7329, NJ_S("MSEG5 Node 2 Time"), 0.0, 10000.0, 300.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7330, NJ_S("MSEG5 Node 2 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
@@ -7958,6 +7965,11 @@ static void allSpecs_176 (std::vector<Spec>& v)
         Spec { 7358, NJ_S("MSEG6 Node 1 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7359, NJ_S("MSEG6 Node 2 Time"), 0.0, 10000.0, 300.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7360, NJ_S("MSEG6 Node 2 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
+    });
+}
+static void allSpecs_177 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7361, NJ_S("MSEG6 Node 2 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7362, NJ_S("MSEG6 Node 3 Time"), 0.0, 10000.0, 300.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7363, NJ_S("MSEG6 Node 3 Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
@@ -7965,11 +7977,6 @@ static void allSpecs_176 (std::vector<Spec>& v)
         Spec { 7365, NJ_S("MSEG6 Node 4 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7366, NJ_S("MSEG6 Node 4 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7367, NJ_S("MSEG6 Node 4 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
-    });
-}
-static void allSpecs_177 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7368, NJ_S("MSEG6 Node 5 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7369, NJ_S("MSEG6 Node 5 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7370, NJ_S("MSEG6 Node 5 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
@@ -8003,6 +8010,11 @@ static void allSpecs_177 (std::vector<Spec>& v)
         Spec { 7398, NJ_S("MSEG7 Node 5 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7399, NJ_S("MSEG7 Node 5 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7400, NJ_S("MSEG7 Node 5 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
+    });
+}
+static void allSpecs_178 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7401, NJ_S("MSEG7 Node 6 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7402, NJ_S("MSEG7 Node 6 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7403, NJ_S("MSEG7 Node 6 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
@@ -8010,11 +8022,6 @@ static void allSpecs_177 (std::vector<Spec>& v)
         Spec { 7405, NJ_S("MSEG7 Node 7 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7406, NJ_S("MSEG7 Node 7 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7407, NJ_S("MSEG7 Node 8 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
-    });
-}
-static void allSpecs_178 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7408, NJ_S("MSEG7 Node 8 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7409, NJ_S("MSEG7 Node 8 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7410, NJ_S("MSEG8 Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("ADSR"), NJ_S("MSEG") }, 1, NJ_S("Mode"), {  } },
@@ -8048,6 +8055,11 @@ static void allSpecs_178 (std::vector<Spec>& v)
         Spec { 7438, NJ_S("MSEG8 Node 8 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7439, NJ_S("MSEG8 Node 8 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7440, NJ_S("MSEG9 Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("ADSR"), NJ_S("MSEG") }, 1, NJ_S("Mode"), {  } },
+    });
+}
+static void allSpecs_179 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7441, NJ_S("MSEG9 Nodes"), 2.0, 8.0, 3.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Nodes"), {  } },
         Spec { 7442, NJ_S("MSEG9 Sustain"), 0.0, 8.0, 2.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Sustain"), {  } },
         Spec { 7443, NJ_S("MSEG9 Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Loop"), {  } },
@@ -8055,11 +8067,6 @@ static void allSpecs_178 (std::vector<Spec>& v)
         Spec { 7445, NJ_S("MSEG9 Loop End"), 1.0, 8.0, 2.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Loop End"), {  } },
         Spec { 7446, NJ_S("MSEG9 Node 1 Time"), 0.0, 10000.0, 10.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7447, NJ_S("MSEG9 Node 1 Level"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
-    });
-}
-static void allSpecs_179 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7448, NJ_S("MSEG9 Node 1 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7449, NJ_S("MSEG9 Node 2 Time"), 0.0, 10000.0, 300.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7450, NJ_S("MSEG9 Node 2 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
@@ -8093,6 +8100,11 @@ static void allSpecs_179 (std::vector<Spec>& v)
         Spec { 7478, NJ_S("MSEG10 Node 1 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7479, NJ_S("MSEG10 Node 2 Time"), 0.0, 10000.0, 300.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7480, NJ_S("MSEG10 Node 2 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
+    });
+}
+static void allSpecs_180 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7481, NJ_S("MSEG10 Node 2 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 7482, NJ_S("MSEG10 Node 3 Time"), 0.0, 10000.0, 300.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7483, NJ_S("MSEG10 Node 3 Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
@@ -8100,11 +8112,6 @@ static void allSpecs_179 (std::vector<Spec>& v)
         Spec { 7485, NJ_S("MSEG10 Node 4 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7486, NJ_S("MSEG10 Node 4 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7487, NJ_S("MSEG10 Node 4 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
-    });
-}
-static void allSpecs_180 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7488, NJ_S("MSEG10 Node 5 Time"), 0.0, 10000.0, 100.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Time"), {  } },
         Spec { 7489, NJ_S("MSEG10 Node 5 Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 7490, NJ_S("MSEG10 Node 5 Curve"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Curve"), {  } },
@@ -8138,6 +8145,11 @@ static void allSpecs_180 (std::vector<Spec>& v)
         Spec { 7518, NJ_S("RND3 Sync"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Free"), NJ_S("Sync") }, 1, NJ_S("Sync"), {  } },
         Spec { 7519, NJ_S("RND3 Division"), 0.0, 17.0, 8.0, NJ_S(""), NJ_S("sel"), { NJ_S("8/1"), NJ_S("4/1"), NJ_S("2/1"), NJ_S("1/1"), NJ_S("1/2."), NJ_S("1/2"), NJ_S("1/2T"), NJ_S("1/4."), NJ_S("1/4"), NJ_S("1/4T"), NJ_S("1/8."), NJ_S("1/8"), NJ_S("1/8T"), NJ_S("1/16."), NJ_S("1/16"), NJ_S("1/16T"), NJ_S("1/32"), NJ_S("1/32T") }, 1, NJ_S(""), {  } },
         Spec { 7520, NJ_S("RND3 Smooth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Smooth"), {  } },
+    });
+}
+static void allSpecs_181 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7521, NJ_S("RND3 Distribution"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Uniform"), NJ_S("Gauss"), NJ_S("Binary"), NJ_S("Steps") }, 1, NJ_S("Distribution"), {  } },
         Spec { 7522, NJ_S("RND3 Polarity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Bipolar"), NJ_S("Unipolar") }, 1, NJ_S("Polarity"), {  } },
         Spec { 7523, NJ_S("RND3 Seed"), 0.0, 16.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Seed"), {  } },
@@ -8145,11 +8157,6 @@ static void allSpecs_180 (std::vector<Spec>& v)
         Spec { 7525, NJ_S("RND4 Rate"), 0.05, 50.0, 4.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Rate"), {  } },
         Spec { 7526, NJ_S("RND4 Sync"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Free"), NJ_S("Sync") }, 1, NJ_S("Sync"), {  } },
         Spec { 7527, NJ_S("RND4 Division"), 0.0, 17.0, 8.0, NJ_S(""), NJ_S("sel"), { NJ_S("8/1"), NJ_S("4/1"), NJ_S("2/1"), NJ_S("1/1"), NJ_S("1/2."), NJ_S("1/2"), NJ_S("1/2T"), NJ_S("1/4."), NJ_S("1/4"), NJ_S("1/4T"), NJ_S("1/8."), NJ_S("1/8"), NJ_S("1/8T"), NJ_S("1/16."), NJ_S("1/16"), NJ_S("1/16T"), NJ_S("1/32"), NJ_S("1/32T") }, 1, NJ_S(""), {  } },
-    });
-}
-static void allSpecs_181 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7528, NJ_S("RND4 Smooth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Smooth"), {  } },
         Spec { 7529, NJ_S("RND4 Distribution"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Uniform"), NJ_S("Gauss"), NJ_S("Binary"), NJ_S("Steps") }, 1, NJ_S("Distribution"), {  } },
         Spec { 7530, NJ_S("RND4 Polarity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Bipolar"), NJ_S("Unipolar") }, 1, NJ_S("Polarity"), {  } },
@@ -8183,6 +8190,11 @@ static void allSpecs_181 (std::vector<Spec>& v)
         Spec { 7558, NJ_S("RND8 Sync"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Free"), NJ_S("Sync") }, 1, NJ_S("Sync"), {  } },
         Spec { 7559, NJ_S("RND8 Division"), 0.0, 17.0, 8.0, NJ_S(""), NJ_S("sel"), { NJ_S("8/1"), NJ_S("4/1"), NJ_S("2/1"), NJ_S("1/1"), NJ_S("1/2."), NJ_S("1/2"), NJ_S("1/2T"), NJ_S("1/4."), NJ_S("1/4"), NJ_S("1/4T"), NJ_S("1/8."), NJ_S("1/8"), NJ_S("1/8T"), NJ_S("1/16."), NJ_S("1/16"), NJ_S("1/16T"), NJ_S("1/32"), NJ_S("1/32T") }, 1, NJ_S(""), {  } },
         Spec { 7560, NJ_S("RND8 Smooth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Smooth"), {  } },
+    });
+}
+static void allSpecs_182 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 7561, NJ_S("RND8 Distribution"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Uniform"), NJ_S("Gauss"), NJ_S("Binary"), NJ_S("Steps") }, 1, NJ_S("Distribution"), {  } },
         Spec { 7562, NJ_S("RND8 Polarity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Bipolar"), NJ_S("Unipolar") }, 1, NJ_S("Polarity"), {  } },
         Spec { 7563, NJ_S("RND8 Seed"), 0.0, 16.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Seed"), {  } },
@@ -8190,11 +8202,6 @@ static void allSpecs_181 (std::vector<Spec>& v)
         Spec { 7565, NJ_S("RND9 Rate"), 0.05, 50.0, 4.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Rate"), {  } },
         Spec { 7566, NJ_S("RND9 Sync"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Free"), NJ_S("Sync") }, 1, NJ_S("Sync"), {  } },
         Spec { 7567, NJ_S("RND9 Division"), 0.0, 17.0, 8.0, NJ_S(""), NJ_S("sel"), { NJ_S("8/1"), NJ_S("4/1"), NJ_S("2/1"), NJ_S("1/1"), NJ_S("1/2."), NJ_S("1/2"), NJ_S("1/2T"), NJ_S("1/4."), NJ_S("1/4"), NJ_S("1/4T"), NJ_S("1/8."), NJ_S("1/8"), NJ_S("1/8T"), NJ_S("1/16."), NJ_S("1/16"), NJ_S("1/16T"), NJ_S("1/32"), NJ_S("1/32T") }, 1, NJ_S(""), {  } },
-    });
-}
-static void allSpecs_182 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 7568, NJ_S("RND9 Smooth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("Smooth"), {  } },
         Spec { 7569, NJ_S("RND9 Distribution"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Uniform"), NJ_S("Gauss"), NJ_S("Binary"), NJ_S("Steps") }, 1, NJ_S("Distribution"), {  } },
         Spec { 7570, NJ_S("RND9 Polarity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Bipolar"), NJ_S("Unipolar") }, 1, NJ_S("Polarity"), {  } },
@@ -8228,6 +8235,11 @@ static void allSpecs_182 (std::vector<Spec>& v)
         Spec { 1073, NJ_S("OSC 2 Random Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Rand Phase"), {  } },
         Spec { 1074, NJ_S("OSC 2 WT Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
         Spec { 1075, NJ_S("OSC 2 WT Frame Size"), 0.0, 4.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("256"), NJ_S("512"), NJ_S("1024"), NJ_S("2048"), NJ_S("4096") }, 1, NJ_S("Frame Size"), {  } },
+    });
+}
+static void allSpecs_183 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1076, NJ_S("OSC 2 Root Note"), 0.0, 127.0, 60.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Root Note"), {  } },
         Spec { 1077, NJ_S("OSC 2 Unison Voices"), 1.0, 16.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Voices"), {  } },
         Spec { 1078, NJ_S("OSC 2 Unison Detune"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Detune"), {  } },
@@ -8235,11 +8247,6 @@ static void allSpecs_182 (std::vector<Spec>& v)
         Spec { 1080, NJ_S("OSC 2 Unison Width"), 0.0, 1.0, 0.75, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 1081, NJ_S("OSC 2 Unison Style"), 0.0, 5.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Lin"), NJ_S("Exp"), NJ_S("Inv"), NJ_S("Rnd"), NJ_S("Super"), NJ_S("Hyper") }, 1, NJ_S("Detune Curve"), {  } },
         Spec { 1092, NJ_S("OSC 2 Unison Drift"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drift"), {  } },
-    });
-}
-static void allSpecs_183 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1093, NJ_S("OSC 2 Unison Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Phase Spread"), {  } },
         Spec { 1082, NJ_S("OSC 2 Warp 1 Mode"), 0.0, 26.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Bend +"), NJ_S("Bend −"), NJ_S("Sync"), NJ_S("PWM"), NJ_S("Mirror"), NJ_S("Flip"), NJ_S("Quantize"), NJ_S("Fold"), NJ_S("Smear"), NJ_S("Ripple"), NJ_S("Stairs"), NJ_S("Fold Phase"), NJ_S("Clip"), NJ_S("Rectify"), NJ_S("Wrap"), NJ_S("Asym"), NJ_S("Drive"), NJ_S("Pinch"), NJ_S("Spread"), NJ_S("Slice"), NJ_S("Twin"), NJ_S("Cheby 3"), NJ_S("Cheby 5"), NJ_S("Deadzone"), NJ_S("Expand"), NJ_S("Compress") }, 1, NJ_S("Warp 1"), {  } },
         Spec { 1083, NJ_S("OSC 2 Warp 1 Amount"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp 1 Amt"), {  } },
@@ -8273,6 +8280,11 @@ static void allSpecs_183 (std::vector<Spec>& v)
         Spec { 1114, NJ_S("OSC 2 Wavefilter Range"), 2.0, 14.0, 8.0, NJ_S("oct"), NJ_S("sld"), {  }, 1, NJ_S("Range"), {  } },
         Spec { 1115, NJ_S("OSC 2 Wavefilter Warp"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp"), {  } },
         Spec { 1116, NJ_S("OSC 2 Wavefilter Contrast"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Contrast"), {  } },
+    });
+}
+static void allSpecs_184 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1117, NJ_S("OSC 2 Wavefilter Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 1118, NJ_S("OSC 2 Wavefilter Spread"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spread"), {  } },
         Spec { 1119, NJ_S("OSC 2 Wavefilter Gain Law"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Linear"), NJ_S("Bipolar"), NJ_S("dB") }, 1, NJ_S("Gain Law"), {  } },
@@ -8280,11 +8292,6 @@ static void allSpecs_183 (std::vector<Spec>& v)
         Spec { 1120, NJ_S("OSC 2 Resonator On"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("On"), {  } },
         Spec { 1121, NJ_S("OSC 2 Resonator Model"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
         Spec { 1122, NJ_S("OSC 2 Resonator Decay"), 0.02, 20.0, 1.0, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-    });
-}
-static void allSpecs_184 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1123, NJ_S("OSC 2 Resonator Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
         Spec { 1124, NJ_S("OSC 2 Resonator Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
         Spec { 1125, NJ_S("OSC 2 Resonator Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
@@ -8318,6 +8325,11 @@ static void allSpecs_184 (std::vector<Spec>& v)
         Spec { 1151, NJ_S("OSC 3 Sample Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Loop"), {  } },
         Spec { 1152, NJ_S("OSC 3 Terrain A"), 0.0, 11.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Sine Product"), NJ_S("Ripples"), NJ_S("Saddle"), NJ_S("Chebyshev"), NJ_S("Checker"), NJ_S("Spiral"), NJ_S("Diamond"), NJ_S("Interference"), NJ_S("Lattice"), NJ_S("Bumps"), NJ_S("Fractal"), NJ_S("Twist") }, 1, NJ_S("Terrain"), {  } },
         Spec { 1153, NJ_S("OSC 3 Terrain Scale"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Scale"), {  } },
+    });
+}
+static void allSpecs_185 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1154, NJ_S("OSC 3 Terrain Warp"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp"), {  } },
         Spec { 1155, NJ_S("OSC 3 Terrain Fold"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Fold"), {  } },
         Spec { 1158, NJ_S("OSC 3 Filter On"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Filter"), {  } },
@@ -8325,11 +8337,6 @@ static void allSpecs_184 (std::vector<Spec>& v)
         Spec { 1160, NJ_S("OSC 3 Filter Cutoff"), 20.0, 18000.0, 8000.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Cutoff"), {  } },
         Spec { 1161, NJ_S("OSC 3 Filter Resonance"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Resonance"), {  } },
         Spec { 1162, NJ_S("OSC 3 Filter Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-    });
-}
-static void allSpecs_185 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1163, NJ_S("OSC 3 Filter Key Track"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key Track"), {  } },
         Spec { 1164, NJ_S("OSC 3 Filter EG Int"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("EG Int"), {  } },
         Spec { 1165, NJ_S("OSC 3 Filter Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Velocity"), {  } },
@@ -8363,6 +8370,11 @@ static void allSpecs_185 (std::vector<Spec>& v)
         Spec { 1193, NJ_S("OSC 4 Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 1194, NJ_S("OSC 4 Pan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan"), {  } },
         Spec { 1195, NJ_S("OSC 4 Output"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Main"), NJ_S("Bus 1"), NJ_S("Bus 2") }, 1, NJ_S("Output"), {  } },
+    });
+}
+static void allSpecs_186 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1196, NJ_S("OSC 4 Octave"), -4.0, 4.0, 0.0, NJ_S("oct"), NJ_S("stp"), {  }, 1, NJ_S("Octave"), {  } },
         Spec { 1197, NJ_S("OSC 4 Semi"), -12.0, 12.0, 0.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Semi"), {  } },
         Spec { 1198, NJ_S("OSC 4 Fine"), -100.0, 100.0, 0.0, NJ_S("ct"), NJ_S("sld"), {  }, 1, NJ_S("Fine"), {  } },
@@ -8370,11 +8382,6 @@ static void allSpecs_185 (std::vector<Spec>& v)
         Spec { 1200, NJ_S("OSC 4 Start Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Phase"), {  } },
         Spec { 1201, NJ_S("OSC 4 Random Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Rand Phase"), {  } },
         Spec { 1202, NJ_S("OSC 4 WT Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
-    });
-}
-static void allSpecs_186 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1203, NJ_S("OSC 4 WT Frame Size"), 0.0, 4.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("256"), NJ_S("512"), NJ_S("1024"), NJ_S("2048"), NJ_S("4096") }, 1, NJ_S("Frame Size"), {  } },
         Spec { 1204, NJ_S("OSC 4 Root Note"), 0.0, 127.0, 60.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Root Note"), {  } },
         Spec { 1205, NJ_S("OSC 4 Unison Voices"), 1.0, 16.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Voices"), {  } },
@@ -8408,6 +8415,11 @@ static void allSpecs_186 (std::vector<Spec>& v)
         Spec { 1233, NJ_S("OSC 4 Filter EG Release"), 5.0, 5000.0, 250.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Release"), {  } },
         Spec { 1234, NJ_S("OSC 4 Distortion Type"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Soft"), NJ_S("Tube"), NJ_S("Hard"), NJ_S("Fold"), NJ_S("Sine"), NJ_S("Crunch"), NJ_S("Wavedistortion") }, 1, NJ_S("Type"), {  } },
         Spec { 1235, NJ_S("OSC 4 Distortion Drive"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
+    });
+}
+static void allSpecs_187 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1236, NJ_S("OSC 4 Distortion Mix"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
         Spec { 1240, NJ_S("OSC 4 Frequency"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Frequency"), {  } },
         Spec { 1238, NJ_S("OSC 4 Wavefilter Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Table Pos"), {  } },
@@ -8415,11 +8427,6 @@ static void allSpecs_186 (std::vector<Spec>& v)
         Spec { 1241, NJ_S("OSC 4 Wavefilter Mix"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
         Spec { 1242, NJ_S("OSC 4 Wavefilter Range"), 2.0, 14.0, 8.0, NJ_S("oct"), NJ_S("sld"), {  }, 1, NJ_S("Range"), {  } },
         Spec { 1243, NJ_S("OSC 4 Wavefilter Warp"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp"), {  } },
-    });
-}
-static void allSpecs_187 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1244, NJ_S("OSC 4 Wavefilter Contrast"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Contrast"), {  } },
         Spec { 1245, NJ_S("OSC 4 Wavefilter Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 1246, NJ_S("OSC 4 Wavefilter Spread"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spread"), {  } },
@@ -8453,6 +8460,11 @@ static void allSpecs_187 (std::vector<Spec>& v)
         Spec { 1273, NJ_S("OSC 5 Unison Style"), 0.0, 5.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Lin"), NJ_S("Exp"), NJ_S("Inv"), NJ_S("Rnd"), NJ_S("Super"), NJ_S("Hyper") }, 1, NJ_S("Detune Curve"), {  } },
         Spec { 1284, NJ_S("OSC 5 Unison Drift"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drift"), {  } },
         Spec { 1285, NJ_S("OSC 5 Unison Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Phase Spread"), {  } },
+    });
+}
+static void allSpecs_188 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1274, NJ_S("OSC 5 Warp 1 Mode"), 0.0, 26.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Bend +"), NJ_S("Bend −"), NJ_S("Sync"), NJ_S("PWM"), NJ_S("Mirror"), NJ_S("Flip"), NJ_S("Quantize"), NJ_S("Fold"), NJ_S("Smear"), NJ_S("Ripple"), NJ_S("Stairs"), NJ_S("Fold Phase"), NJ_S("Clip"), NJ_S("Rectify"), NJ_S("Wrap"), NJ_S("Asym"), NJ_S("Drive"), NJ_S("Pinch"), NJ_S("Spread"), NJ_S("Slice"), NJ_S("Twin"), NJ_S("Cheby 3"), NJ_S("Cheby 5"), NJ_S("Deadzone"), NJ_S("Expand"), NJ_S("Compress") }, 1, NJ_S("Warp 1"), {  } },
         Spec { 1275, NJ_S("OSC 5 Warp 1 Amount"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp 1 Amt"), {  } },
         Spec { 1276, NJ_S("OSC 5 Warp 2 Mode"), 0.0, 26.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Bend +"), NJ_S("Bend −"), NJ_S("Sync"), NJ_S("PWM"), NJ_S("Mirror"), NJ_S("Flip"), NJ_S("Quantize"), NJ_S("Fold"), NJ_S("Smear"), NJ_S("Ripple"), NJ_S("Stairs"), NJ_S("Fold Phase"), NJ_S("Clip"), NJ_S("Rectify"), NJ_S("Wrap"), NJ_S("Asym"), NJ_S("Drive"), NJ_S("Pinch"), NJ_S("Spread"), NJ_S("Slice"), NJ_S("Twin"), NJ_S("Cheby 3"), NJ_S("Cheby 5"), NJ_S("Deadzone"), NJ_S("Expand"), NJ_S("Compress") }, 1, NJ_S("Warp 2"), {  } },
@@ -8460,11 +8472,6 @@ static void allSpecs_187 (std::vector<Spec>& v)
         Spec { 1278, NJ_S("OSC 5 Sample Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Start"), {  } },
         Spec { 1279, NJ_S("OSC 5 Sample Loop"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Loop"), {  } },
         Spec { 1280, NJ_S("OSC 5 Terrain A"), 0.0, 11.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Sine Product"), NJ_S("Ripples"), NJ_S("Saddle"), NJ_S("Chebyshev"), NJ_S("Checker"), NJ_S("Spiral"), NJ_S("Diamond"), NJ_S("Interference"), NJ_S("Lattice"), NJ_S("Bumps"), NJ_S("Fractal"), NJ_S("Twist") }, 1, NJ_S("Terrain"), {  } },
-    });
-}
-static void allSpecs_188 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1281, NJ_S("OSC 5 Terrain Scale"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Scale"), {  } },
         Spec { 1282, NJ_S("OSC 5 Terrain Warp"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp"), {  } },
         Spec { 1283, NJ_S("OSC 5 Terrain Fold"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Fold"), {  } },
@@ -8498,6 +8505,11 @@ static void allSpecs_188 (std::vector<Spec>& v)
         Spec { 1313, NJ_S("OSC 5 Resonator Model"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
         Spec { 1314, NJ_S("OSC 5 Resonator Decay"), 0.02, 20.0, 1.0, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 1315, NJ_S("OSC 5 Resonator Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
+    });
+}
+static void allSpecs_189 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1316, NJ_S("OSC 5 Resonator Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
         Spec { 1317, NJ_S("OSC 5 Resonator Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 1318, NJ_S("OSC 5 Resonator Tune"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
@@ -8505,11 +8517,6 @@ static void allSpecs_188 (std::vector<Spec>& v)
         Spec { 1320, NJ_S("OSC 6 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S("Physical"), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S("Waveguide"), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S("Modal Drum"), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
         Spec { 1321, NJ_S("OSC 6 Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 1322, NJ_S("OSC 6 Pan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan"), {  } },
-    });
-}
-static void allSpecs_189 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1323, NJ_S("OSC 6 Output"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Main"), NJ_S("Bus 1"), NJ_S("Bus 2") }, 1, NJ_S("Output"), {  } },
         Spec { 1324, NJ_S("OSC 6 Octave"), -4.0, 4.0, 0.0, NJ_S("oct"), NJ_S("stp"), {  }, 1, NJ_S("Octave"), {  } },
         Spec { 1325, NJ_S("OSC 6 Semi"), -12.0, 12.0, 0.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Semi"), {  } },
@@ -8543,6 +8550,11 @@ static void allSpecs_189 (std::vector<Spec>& v)
         Spec { 1353, NJ_S("OSC 6 Filter Resonance"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Resonance"), {  } },
         Spec { 1354, NJ_S("OSC 6 Filter Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 1355, NJ_S("OSC 6 Filter Key Track"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key Track"), {  } },
+    });
+}
+static void allSpecs_190 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1356, NJ_S("OSC 6 Filter EG Int"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("EG Int"), {  } },
         Spec { 1357, NJ_S("OSC 6 Filter Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Velocity"), {  } },
         Spec { 1358, NJ_S("OSC 6 Filter EG Attack"), 0.0, 5000.0, 0.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
@@ -8550,11 +8562,6 @@ static void allSpecs_189 (std::vector<Spec>& v)
         Spec { 1360, NJ_S("OSC 6 Filter EG Sustain"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sustain"), {  } },
         Spec { 1361, NJ_S("OSC 6 Filter EG Release"), 5.0, 5000.0, 250.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Release"), {  } },
         Spec { 1362, NJ_S("OSC 6 Distortion Type"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Soft"), NJ_S("Tube"), NJ_S("Hard"), NJ_S("Fold"), NJ_S("Sine"), NJ_S("Crunch"), NJ_S("Wavedistortion") }, 1, NJ_S("Type"), {  } },
-    });
-}
-static void allSpecs_190 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1363, NJ_S("OSC 6 Distortion Drive"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 1364, NJ_S("OSC 6 Distortion Mix"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
         Spec { 1368, NJ_S("OSC 6 Frequency"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Frequency"), {  } },
@@ -8588,6 +8595,11 @@ static void allSpecs_190 (std::vector<Spec>& v)
         Spec { 1561, NJ_S("AM 1 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→2"), {  } },
         Spec { 1402, NJ_S("FM 1 to 3"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→3"), {  } },
         Spec { 1442, NJ_S("PM 1 to 3"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→3"), {  } },
+    });
+}
+static void allSpecs_191 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1482, NJ_S("PD 1 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→3"), {  } },
         Spec { 1522, NJ_S("RM 1 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→3"), {  } },
         Spec { 1562, NJ_S("AM 1 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→3"), {  } },
@@ -8595,11 +8607,6 @@ static void allSpecs_190 (std::vector<Spec>& v)
         Spec { 1443, NJ_S("PM 1 to 4"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→4"), {  } },
         Spec { 1483, NJ_S("PD 1 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→4"), {  } },
         Spec { 1523, NJ_S("RM 1 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→4"), {  } },
-    });
-}
-static void allSpecs_191 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1563, NJ_S("AM 1 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→4"), {  } },
         Spec { 1404, NJ_S("FM 1 to 5"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→5"), {  } },
         Spec { 1444, NJ_S("PM 1 to 5"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→5"), {  } },
@@ -8633,6 +8640,11 @@ static void allSpecs_191 (std::vector<Spec>& v)
         Spec { 1569, NJ_S("AM 2 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→4"), {  } },
         Spec { 1410, NJ_S("FM 2 to 5"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→5"), {  } },
         Spec { 1450, NJ_S("PM 2 to 5"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→5"), {  } },
+    });
+}
+static void allSpecs_192 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1490, NJ_S("PD 2 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→5"), {  } },
         Spec { 1530, NJ_S("RM 2 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→5"), {  } },
         Spec { 1570, NJ_S("AM 2 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→5"), {  } },
@@ -8640,11 +8652,6 @@ static void allSpecs_191 (std::vector<Spec>& v)
         Spec { 1451, NJ_S("PM 2 to 6"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→6"), {  } },
         Spec { 1491, NJ_S("PD 2 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→6"), {  } },
         Spec { 1531, NJ_S("RM 2 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→6"), {  } },
-    });
-}
-static void allSpecs_192 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1571, NJ_S("AM 2 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→6"), {  } },
         Spec { 1412, NJ_S("FM 3 to 1"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→1"), {  } },
         Spec { 1452, NJ_S("PM 3 to 1"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→1"), {  } },
@@ -8678,6 +8685,11 @@ static void allSpecs_192 (std::vector<Spec>& v)
         Spec { 1577, NJ_S("AM 3 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→6"), {  } },
         Spec { 1418, NJ_S("FM 4 to 1"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→1"), {  } },
         Spec { 1458, NJ_S("PM 4 to 1"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→1"), {  } },
+    });
+}
+static void allSpecs_193 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1498, NJ_S("PD 4 to 1"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→1"), {  } },
         Spec { 1538, NJ_S("RM 4 to 1"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→1"), {  } },
         Spec { 1578, NJ_S("AM 4 to 1"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→1"), {  } },
@@ -8685,11 +8697,6 @@ static void allSpecs_192 (std::vector<Spec>& v)
         Spec { 1459, NJ_S("PM 4 to 2"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→2"), {  } },
         Spec { 1499, NJ_S("PD 4 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→2"), {  } },
         Spec { 1539, NJ_S("RM 4 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→2"), {  } },
-    });
-}
-static void allSpecs_193 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1579, NJ_S("AM 4 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→2"), {  } },
         Spec { 1420, NJ_S("FM 4 to 3"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→3"), {  } },
         Spec { 1460, NJ_S("PM 4 to 3"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("4→3"), {  } },
@@ -8723,6 +8730,11 @@ static void allSpecs_193 (std::vector<Spec>& v)
         Spec { 1585, NJ_S("AM 5 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→2"), {  } },
         Spec { 1426, NJ_S("FM 5 to 3"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→3"), {  } },
         Spec { 1466, NJ_S("PM 5 to 3"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→3"), {  } },
+    });
+}
+static void allSpecs_194 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1506, NJ_S("PD 5 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→3"), {  } },
         Spec { 1546, NJ_S("RM 5 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→3"), {  } },
         Spec { 1586, NJ_S("AM 5 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→3"), {  } },
@@ -8730,11 +8742,6 @@ static void allSpecs_193 (std::vector<Spec>& v)
         Spec { 1467, NJ_S("PM 5 to 4"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→4"), {  } },
         Spec { 1507, NJ_S("PD 5 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→4"), {  } },
         Spec { 1547, NJ_S("RM 5 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→4"), {  } },
-    });
-}
-static void allSpecs_194 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1587, NJ_S("AM 5 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→4"), {  } },
         Spec { 1428, NJ_S("FM 5 to 5"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→5"), {  } },
         Spec { 1468, NJ_S("PM 5 to 5"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→5"), {  } },
@@ -8768,6 +8775,11 @@ static void allSpecs_194 (std::vector<Spec>& v)
         Spec { 1593, NJ_S("AM 6 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→4"), {  } },
         Spec { 1434, NJ_S("FM 6 to 5"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→5"), {  } },
         Spec { 1474, NJ_S("PM 6 to 5"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→5"), {  } },
+    });
+}
+static void allSpecs_195 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1514, NJ_S("PD 6 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→5"), {  } },
         Spec { 1554, NJ_S("RM 6 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→5"), {  } },
         Spec { 1594, NJ_S("AM 6 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→5"), {  } },
@@ -8775,11 +8787,6 @@ static void allSpecs_194 (std::vector<Spec>& v)
         Spec { 1475, NJ_S("PM 6 to 6"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→6"), {  } },
         Spec { 1515, NJ_S("PD 6 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→6"), {  } },
         Spec { 1555, NJ_S("RM 6 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→6"), {  } },
-    });
-}
-static void allSpecs_195 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1595, NJ_S("AM 6 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→6"), {  } },
         Spec { 2900, NJ_S("TZFM 1 to 1"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→1"), {  } },
         Spec { 2901, NJ_S("TZFM 1 to 2"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→2"), {  } },
@@ -8813,6 +8820,11 @@ static void allSpecs_195 (std::vector<Spec>& v)
         Spec { 2929, NJ_S("TZFM 5 to 6"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("5→6"), {  } },
         Spec { 2930, NJ_S("TZFM 6 to 1"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→1"), {  } },
         Spec { 2931, NJ_S("TZFM 6 to 2"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→2"), {  } },
+    });
+}
+static void allSpecs_196 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2932, NJ_S("TZFM 6 to 3"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→3"), {  } },
         Spec { 2933, NJ_S("TZFM 6 to 4"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→4"), {  } },
         Spec { 2934, NJ_S("TZFM 6 to 5"), 0.0, 400.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→5"), {  } },
@@ -8820,11 +8832,6 @@ static void allSpecs_195 (std::vector<Spec>& v)
         Spec { 5300, NJ_S("XF 1 to 1"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→1"), {  } },
         Spec { 5301, NJ_S("XF 1 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→2"), {  } },
         Spec { 5302, NJ_S("XF 1 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→3"), {  } },
-    });
-}
-static void allSpecs_196 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5303, NJ_S("XF 1 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→4"), {  } },
         Spec { 5304, NJ_S("XF 1 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→5"), {  } },
         Spec { 5305, NJ_S("XF 1 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→6"), {  } },
@@ -8858,6 +8865,11 @@ static void allSpecs_196 (std::vector<Spec>& v)
         Spec { 5333, NJ_S("XF 6 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→4"), {  } },
         Spec { 5334, NJ_S("XF 6 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→5"), {  } },
         Spec { 5335, NJ_S("XF 6 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→6"), {  } },
+    });
+}
+static void allSpecs_197 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5336, NJ_S("FD 1 to 1"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→1"), {  } },
         Spec { 5337, NJ_S("FD 1 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→2"), {  } },
         Spec { 5338, NJ_S("FD 1 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→3"), {  } },
@@ -8865,11 +8877,6 @@ static void allSpecs_196 (std::vector<Spec>& v)
         Spec { 5340, NJ_S("FD 1 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→5"), {  } },
         Spec { 5341, NJ_S("FD 1 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→6"), {  } },
         Spec { 5342, NJ_S("FD 2 to 1"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→1"), {  } },
-    });
-}
-static void allSpecs_197 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5343, NJ_S("FD 2 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→2"), {  } },
         Spec { 5344, NJ_S("FD 2 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→3"), {  } },
         Spec { 5345, NJ_S("FD 2 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→4"), {  } },
@@ -8903,6 +8910,11 @@ static void allSpecs_197 (std::vector<Spec>& v)
         Spec { 5373, NJ_S("XR 1 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→2"), {  } },
         Spec { 5374, NJ_S("XR 1 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→3"), {  } },
         Spec { 5375, NJ_S("XR 1 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→4"), {  } },
+    });
+}
+static void allSpecs_198 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5376, NJ_S("XR 1 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→5"), {  } },
         Spec { 5377, NJ_S("XR 1 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→6"), {  } },
         Spec { 5378, NJ_S("XR 2 to 1"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→1"), {  } },
@@ -8910,11 +8922,6 @@ static void allSpecs_197 (std::vector<Spec>& v)
         Spec { 5380, NJ_S("XR 2 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→3"), {  } },
         Spec { 5381, NJ_S("XR 2 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→4"), {  } },
         Spec { 5382, NJ_S("XR 2 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→5"), {  } },
-    });
-}
-static void allSpecs_198 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5383, NJ_S("XR 2 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→6"), {  } },
         Spec { 5384, NJ_S("XR 3 to 1"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→1"), {  } },
         Spec { 5385, NJ_S("XR 3 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→2"), {  } },
@@ -8948,6 +8955,11 @@ static void allSpecs_198 (std::vector<Spec>& v)
         Spec { 5413, NJ_S("CP 1 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("1→6"), {  } },
         Spec { 5414, NJ_S("CP 2 to 1"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→1"), {  } },
         Spec { 5415, NJ_S("CP 2 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→2"), {  } },
+    });
+}
+static void allSpecs_199 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 5416, NJ_S("CP 2 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→3"), {  } },
         Spec { 5417, NJ_S("CP 2 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→4"), {  } },
         Spec { 5418, NJ_S("CP 2 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("2→5"), {  } },
@@ -8955,11 +8967,6 @@ static void allSpecs_198 (std::vector<Spec>& v)
         Spec { 5420, NJ_S("CP 3 to 1"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→1"), {  } },
         Spec { 5421, NJ_S("CP 3 to 2"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→2"), {  } },
         Spec { 5422, NJ_S("CP 3 to 3"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→3"), {  } },
-    });
-}
-static void allSpecs_199 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 5423, NJ_S("CP 3 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→4"), {  } },
         Spec { 5424, NJ_S("CP 3 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→5"), {  } },
         Spec { 5425, NJ_S("CP 3 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("3→6"), {  } },
@@ -8993,6 +9000,11 @@ static void allSpecs_199 (std::vector<Spec>& v)
         Spec { 1709, NJ_S("OSC 1 Physical B Decay"), 0.02, 20.0, 1.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 1710, NJ_S("OSC 1 Physical B Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
         Spec { 1711, NJ_S("OSC 1 Physical B Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
+    });
+}
+static void allSpecs_200 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1712, NJ_S("OSC 1 Physical B Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 1713, NJ_S("OSC 1 Physical B Tune"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 1714, NJ_S("OSC 1 Physical A / B Balance"), 0.0, 1.0, 0.35, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A / B"), {  } },
@@ -9000,11 +9012,6 @@ static void allSpecs_199 (std::vector<Spec>& v)
         Spec { 1732, NJ_S("OSC 2 Physical Noise vs Mallet"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 1733, NJ_S("OSC 2 Physical Mallet Hardness"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hardness"), {  } },
         Spec { 1734, NJ_S("OSC 2 Physical Noise Time"), 2.0, 3000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Noise Time"), {  } },
-    });
-}
-static void allSpecs_200 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1735, NJ_S("OSC 2 Physical A Model"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
         Spec { 1736, NJ_S("OSC 2 Physical A Decay"), 0.02, 20.0, 2.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 1737, NJ_S("OSC 2 Physical A Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
@@ -9038,6 +9045,11 @@ static void allSpecs_200 (std::vector<Spec>& v)
         Spec { 1797, NJ_S("OSC 4 Physical Mallet Hardness"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hardness"), {  } },
         Spec { 1798, NJ_S("OSC 4 Physical Noise Time"), 2.0, 3000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Noise Time"), {  } },
         Spec { 1799, NJ_S("OSC 4 Physical A Model"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
+    });
+}
+static void allSpecs_201 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1800, NJ_S("OSC 4 Physical A Decay"), 0.02, 20.0, 2.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 1801, NJ_S("OSC 4 Physical A Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
         Spec { 1802, NJ_S("OSC 4 Physical A Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
@@ -9045,11 +9057,6 @@ static void allSpecs_200 (std::vector<Spec>& v)
         Spec { 1804, NJ_S("OSC 4 Physical B Model"), 0.0, 8.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
         Spec { 1805, NJ_S("OSC 4 Physical B Decay"), 0.02, 20.0, 1.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 1806, NJ_S("OSC 4 Physical B Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-    });
-}
-static void allSpecs_201 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1807, NJ_S("OSC 4 Physical B Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
         Spec { 1808, NJ_S("OSC 4 Physical B Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 1809, NJ_S("OSC 4 Physical B Tune"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
@@ -9083,6 +9090,11 @@ static void allSpecs_201 (std::vector<Spec>& v)
         Spec { 1869, NJ_S("OSC 6 Physical B Decay"), 0.02, 20.0, 1.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 1870, NJ_S("OSC 6 Physical B Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
         Spec { 1871, NJ_S("OSC 6 Physical B Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
+    });
+}
+static void allSpecs_202 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1872, NJ_S("OSC 6 Physical B Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 1873, NJ_S("OSC 6 Physical B Tune"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 1874, NJ_S("OSC 6 Physical A / B Balance"), 0.0, 1.0, 0.35, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A / B"), {  } },
@@ -9090,11 +9102,6 @@ static void allSpecs_201 (std::vector<Spec>& v)
         Spec { 1716, NJ_S("OSC 1 Juno Saw Level"), 0.0, 1.0, 0.8, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Saw"), {  } },
         Spec { 1717, NJ_S("OSC 1 Juno Pulse Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pulse"), {  } },
         Spec { 1718, NJ_S("OSC 1 Juno Pulse Width"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
-    });
-}
-static void allSpecs_202 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1719, NJ_S("OSC 1 Juno PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
         Spec { 1720, NJ_S("OSC 1 Juno PWM Rate"), 0.1, 20.0, 1.5, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
         Spec { 1721, NJ_S("OSC 1 Juno Sub Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sub"), {  } },
@@ -9128,6 +9135,11 @@ static void allSpecs_202 (std::vector<Spec>& v)
         Spec { 1815, NJ_S("OSC 4 Juno PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
         Spec { 1816, NJ_S("OSC 4 Juno PWM Rate"), 0.1, 20.0, 1.5, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
         Spec { 1817, NJ_S("OSC 4 Juno Sub Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sub"), {  } },
+    });
+}
+static void allSpecs_203 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1818, NJ_S("OSC 4 Juno Noise Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 1819, NJ_S("OSC 4 Juno Range"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("16'"), NJ_S("8'"), NJ_S("4'") }, 1, NJ_S("Range"), {  } },
         Spec { 1820, NJ_S("OSC 4 Juno Drift"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drift"), {  } },
@@ -9135,11 +9147,6 @@ static void allSpecs_202 (std::vector<Spec>& v)
         Spec { 1844, NJ_S("OSC 5 Juno Saw Level"), 0.0, 1.0, 0.8, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Saw"), {  } },
         Spec { 1845, NJ_S("OSC 5 Juno Pulse Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pulse"), {  } },
         Spec { 1846, NJ_S("OSC 5 Juno Pulse Width"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
-    });
-}
-static void allSpecs_203 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1847, NJ_S("OSC 5 Juno PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
         Spec { 1848, NJ_S("OSC 5 Juno PWM Rate"), 0.1, 20.0, 1.5, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
         Spec { 1849, NJ_S("OSC 5 Juno Sub Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sub"), {  } },
@@ -9173,6 +9180,11 @@ static void allSpecs_203 (std::vector<Spec>& v)
         Spec { 1793, NJ_S("OSC 3 Juno PWM Source"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("LFO"), NJ_S("Env"), NJ_S("Manual") }, 1, NJ_S("PWM Source"), {  } },
         Spec { 1794, NJ_S("OSC 3 Juno Vibrato"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vibrato"), {  } },
         Spec { 1822, NJ_S("OSC 4 Juno Pulse Wave"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Pulse 1"), NJ_S("Pulse 2"), NJ_S("Pulse 3") }, 1, NJ_S("Pulse Wave"), {  } },
+    });
+}
+static void allSpecs_204 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1823, NJ_S("OSC 4 Juno Saw Wave"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw 1"), NJ_S("Saw 2"), NJ_S("Saw 3"), NJ_S("Saw 4"), NJ_S("Saw 5") }, 1, NJ_S("Saw Wave"), {  } },
         Spec { 1824, NJ_S("OSC 4 Juno Sub Wave"), 0.0, 5.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Sub 1"), NJ_S("Sub 2"), NJ_S("Sub 3"), NJ_S("Sub 4"), NJ_S("Sub 5"), NJ_S("Sub 6") }, 1, NJ_S("Sub Wave"), {  } },
         Spec { 1825, NJ_S("OSC 4 Juno PWM Source"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("LFO"), NJ_S("Env"), NJ_S("Manual") }, 1, NJ_S("PWM Source"), {  } },
@@ -9180,11 +9192,6 @@ static void allSpecs_203 (std::vector<Spec>& v)
         Spec { 1854, NJ_S("OSC 5 Juno Pulse Wave"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Pulse 1"), NJ_S("Pulse 2"), NJ_S("Pulse 3") }, 1, NJ_S("Pulse Wave"), {  } },
         Spec { 1855, NJ_S("OSC 5 Juno Saw Wave"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw 1"), NJ_S("Saw 2"), NJ_S("Saw 3"), NJ_S("Saw 4"), NJ_S("Saw 5") }, 1, NJ_S("Saw Wave"), {  } },
         Spec { 1856, NJ_S("OSC 5 Juno Sub Wave"), 0.0, 5.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Sub 1"), NJ_S("Sub 2"), NJ_S("Sub 3"), NJ_S("Sub 4"), NJ_S("Sub 5"), NJ_S("Sub 6") }, 1, NJ_S("Sub Wave"), {  } },
-    });
-}
-static void allSpecs_204 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1857, NJ_S("OSC 5 Juno PWM Source"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("LFO"), NJ_S("Env"), NJ_S("Manual") }, 1, NJ_S("PWM Source"), {  } },
         Spec { 1858, NJ_S("OSC 5 Juno Vibrato"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vibrato"), {  } },
         Spec { 1886, NJ_S("OSC 6 Juno Pulse Wave"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Pulse 1"), NJ_S("Pulse 2"), NJ_S("Pulse 3") }, 1, NJ_S("Pulse Wave"), {  } },
@@ -9218,6 +9225,11 @@ static void allSpecs_204 (std::vector<Spec>& v)
         Spec { 1923, NJ_S("OSC 2 Kick Click Tone"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Click Tone"), {  } },
         Spec { 1924, NJ_S("OSC 2 Kick Noise Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 1925, NJ_S("OSC 2 Kick Drive"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
+    });
+}
+static void allSpecs_205 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1926, NJ_S("OSC 2 Kick Drive Curve"), 0.0, 5.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Hard Clip"), NJ_S("Tanh"), NJ_S("Atan"), NJ_S("Log"), NJ_S("Exp"), NJ_S("Poly") }, 1, NJ_S("Curve"), {  } },
         Spec { 1927, NJ_S("OSC 2 Kick Sub Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sub"), {  } },
         Spec { 1928, NJ_S("OSC 2 Kick Punch"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Punch"), {  } },
@@ -9225,11 +9237,6 @@ static void allSpecs_204 (std::vector<Spec>& v)
         Spec { 1930, NJ_S("OSC 2 Kick Click Decay"), 1.0, 40.0, 6.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Click Decay"), {  } },
         Spec { 1931, NJ_S("OSC 2 Kick Character"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Character"), {  } },
         Spec { 1932, NJ_S("OSC 3 Kick Mode"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Classic"), NJ_S("808"), NJ_S("Punch"), NJ_S("Hardstyle") }, 1, NJ_S("Mode"), {  } },
-    });
-}
-static void allSpecs_205 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1933, NJ_S("OSC 3 Kick Pitch Sweep"), 0.0, 6.0, 2.5, NJ_S("oct"), NJ_S("sld"), {  }, 1, NJ_S("Sweep"), {  } },
         Spec { 1934, NJ_S("OSC 3 Kick Sweep Time"), 5.0, 1000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Sweep Time"), {  } },
         Spec { 1935, NJ_S("OSC 3 Kick Sweep Curve"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Curve"), {  } },
@@ -9263,6 +9270,11 @@ static void allSpecs_205 (std::vector<Spec>& v)
         Spec { 1963, NJ_S("OSC 4 Kick Character"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Character"), {  } },
         Spec { 1964, NJ_S("OSC 5 Kick Mode"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Classic"), NJ_S("808"), NJ_S("Punch"), NJ_S("Hardstyle") }, 1, NJ_S("Mode"), {  } },
         Spec { 1965, NJ_S("OSC 5 Kick Pitch Sweep"), 0.0, 6.0, 2.5, NJ_S("oct"), NJ_S("sld"), {  }, 1, NJ_S("Sweep"), {  } },
+    });
+}
+static void allSpecs_206 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1966, NJ_S("OSC 5 Kick Sweep Time"), 5.0, 1000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Sweep Time"), {  } },
         Spec { 1967, NJ_S("OSC 5 Kick Sweep Curve"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 1968, NJ_S("OSC 5 Kick Decay"), 20.0, 3000.0, 450.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
@@ -9270,11 +9282,6 @@ static void allSpecs_205 (std::vector<Spec>& v)
         Spec { 1970, NJ_S("OSC 5 Kick Click Level"), 0.0, 1.0, 0.35, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Click"), {  } },
         Spec { 1971, NJ_S("OSC 5 Kick Click Tone"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Click Tone"), {  } },
         Spec { 1972, NJ_S("OSC 5 Kick Noise Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-    });
-}
-static void allSpecs_206 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1973, NJ_S("OSC 5 Kick Drive"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 1974, NJ_S("OSC 5 Kick Drive Curve"), 0.0, 5.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Hard Clip"), NJ_S("Tanh"), NJ_S("Atan"), NJ_S("Log"), NJ_S("Exp"), NJ_S("Poly") }, 1, NJ_S("Curve"), {  } },
         Spec { 1975, NJ_S("OSC 5 Kick Sub Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sub"), {  } },
@@ -9308,6 +9315,11 @@ static void allSpecs_206 (std::vector<Spec>& v)
         Spec { 2101, NJ_S("OSC 1 Terrain Orbit Center Y"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Center Y"), {  } },
         Spec { 2102, NJ_S("OSC 1 Terrain Orbit Radius X"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius X"), {  } },
         Spec { 2103, NJ_S("OSC 1 Terrain Orbit Radius Y"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius Y"), {  } },
+    });
+}
+static void allSpecs_207 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2104, NJ_S("OSC 1 Terrain Orbit Rotation"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Rotation"), {  } },
         Spec { 2105, NJ_S("OSC 1 Terrain Orbit Ratio"), 0.25, 8.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Y : X"), {  } },
         Spec { 2106, NJ_S("OSC 1 Terrain Orbit Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Phase"), {  } },
@@ -9315,11 +9327,6 @@ static void allSpecs_206 (std::vector<Spec>& v)
         Spec { 2108, NJ_S("OSC 1 Terrain Move Rate"), 0.05, 20.0, 1.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Move Rate"), {  } },
         Spec { 2109, NJ_S("OSC 1 Terrain Move Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Move Depth"), {  } },
         Spec { 2110, NJ_S("OSC 1 Terrain B"), 0.0, 11.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Sine Product"), NJ_S("Ripples"), NJ_S("Saddle"), NJ_S("Chebyshev"), NJ_S("Checker"), NJ_S("Spiral"), NJ_S("Diamond"), NJ_S("Interference"), NJ_S("Lattice"), NJ_S("Bumps"), NJ_S("Fractal"), NJ_S("Twist") }, 1, NJ_S("Terrain B"), {  } },
-    });
-}
-static void allSpecs_207 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2111, NJ_S("OSC 1 Terrain Morph A to B"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
         Spec { 2112, NJ_S("OSC 1 Terrain Smooth"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Smooth"), {  } },
         Spec { 2113, NJ_S("OSC 1 Terrain Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
@@ -9353,6 +9360,11 @@ static void allSpecs_207 (std::vector<Spec>& v)
         Spec { 2141, NJ_S("OSC 3 Terrain Move Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Move Depth"), {  } },
         Spec { 2142, NJ_S("OSC 3 Terrain B"), 0.0, 11.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Sine Product"), NJ_S("Ripples"), NJ_S("Saddle"), NJ_S("Chebyshev"), NJ_S("Checker"), NJ_S("Spiral"), NJ_S("Diamond"), NJ_S("Interference"), NJ_S("Lattice"), NJ_S("Bumps"), NJ_S("Fractal"), NJ_S("Twist") }, 1, NJ_S("Terrain B"), {  } },
         Spec { 2143, NJ_S("OSC 3 Terrain Morph A to B"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
+    });
+}
+static void allSpecs_208 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2144, NJ_S("OSC 3 Terrain Smooth"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Smooth"), {  } },
         Spec { 2145, NJ_S("OSC 3 Terrain Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2146, NJ_S("OSC 3 Terrain Bit Depth"), 2.0, 16.0, 16.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bits"), {  } },
@@ -9360,11 +9372,6 @@ static void allSpecs_207 (std::vector<Spec>& v)
         Spec { 2148, NJ_S("OSC 4 Terrain Orbit Center X"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Center X"), {  } },
         Spec { 2149, NJ_S("OSC 4 Terrain Orbit Center Y"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Center Y"), {  } },
         Spec { 2150, NJ_S("OSC 4 Terrain Orbit Radius X"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius X"), {  } },
-    });
-}
-static void allSpecs_208 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2151, NJ_S("OSC 4 Terrain Orbit Radius Y"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius Y"), {  } },
         Spec { 2152, NJ_S("OSC 4 Terrain Orbit Rotation"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Rotation"), {  } },
         Spec { 2153, NJ_S("OSC 4 Terrain Orbit Ratio"), 0.25, 8.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Y : X"), {  } },
@@ -9398,6 +9405,11 @@ static void allSpecs_208 (std::vector<Spec>& v)
         Spec { 2181, NJ_S("OSC 6 Terrain Orbit Center Y"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Center Y"), {  } },
         Spec { 2182, NJ_S("OSC 6 Terrain Orbit Radius X"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius X"), {  } },
         Spec { 2183, NJ_S("OSC 6 Terrain Orbit Radius Y"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius Y"), {  } },
+    });
+}
+static void allSpecs_209 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2184, NJ_S("OSC 6 Terrain Orbit Rotation"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Rotation"), {  } },
         Spec { 2185, NJ_S("OSC 6 Terrain Orbit Ratio"), 0.25, 8.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Y : X"), {  } },
         Spec { 2186, NJ_S("OSC 6 Terrain Orbit Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Phase"), {  } },
@@ -9405,11 +9417,6 @@ static void allSpecs_208 (std::vector<Spec>& v)
         Spec { 2188, NJ_S("OSC 6 Terrain Move Rate"), 0.05, 20.0, 1.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Move Rate"), {  } },
         Spec { 2189, NJ_S("OSC 6 Terrain Move Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Move Depth"), {  } },
         Spec { 2190, NJ_S("OSC 6 Terrain B"), 0.0, 11.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Sine Product"), NJ_S("Ripples"), NJ_S("Saddle"), NJ_S("Chebyshev"), NJ_S("Checker"), NJ_S("Spiral"), NJ_S("Diamond"), NJ_S("Interference"), NJ_S("Lattice"), NJ_S("Bumps"), NJ_S("Fractal"), NJ_S("Twist") }, 1, NJ_S("Terrain B"), {  } },
-    });
-}
-static void allSpecs_209 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2191, NJ_S("OSC 6 Terrain Morph A to B"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
         Spec { 2192, NJ_S("OSC 6 Terrain Smooth"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Smooth"), {  } },
         Spec { 2193, NJ_S("OSC 6 Terrain Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
@@ -9443,6 +9450,11 @@ static void allSpecs_209 (std::vector<Spec>& v)
         Spec { 2225, NJ_S("OSC 2 Waveguide Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
         Spec { 2226, NJ_S("OSC 2 Waveguide Body"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body"), {  } },
         Spec { 2227, NJ_S("OSC 2 Waveguide Body Tune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body Tune"), {  } },
+    });
+}
+static void allSpecs_210 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2228, NJ_S("OSC 2 Waveguide Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Excite"), {  } },
         Spec { 2229, NJ_S("OSC 2 Waveguide Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2230, NJ_S("OSC 2 Waveguide Tension"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
@@ -9450,11 +9462,6 @@ static void allSpecs_209 (std::vector<Spec>& v)
         Spec { 2232, NJ_S("OSC 3 Waveguide Model"), 0.0, 16.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Karplus-Strong"), NJ_S("Bowed String"), NJ_S("Clarinet"), NJ_S("Banded Waveguide"), NJ_S("Drum"), NJ_S("Lute"), NJ_S("Psaltery"), NJ_S("Dulcimer"), NJ_S("Rebec"), NJ_S("Hurdy-Gurdy"), NJ_S("Shawm"), NJ_S("Crumhorn"), NJ_S("Bagpipe"), NJ_S("Recorder"), NJ_S("Tabor"), NJ_S("Handbell"), NJ_S("Medieval Harp") }, 1, NJ_S("Model"), {  } },
         Spec { 2233, NJ_S("OSC 3 Waveguide Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 2234, NJ_S("OSC 3 Waveguide Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tone"), {  } },
-    });
-}
-static void allSpecs_210 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2235, NJ_S("OSC 3 Waveguide Excite"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Excite"), {  } },
         Spec { 2236, NJ_S("OSC 3 Waveguide Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
         Spec { 2237, NJ_S("OSC 3 Waveguide Noise"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
@@ -9488,6 +9495,11 @@ static void allSpecs_210 (std::vector<Spec>& v)
         Spec { 2265, NJ_S("OSC 5 Waveguide Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 2266, NJ_S("OSC 5 Waveguide Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tone"), {  } },
         Spec { 2267, NJ_S("OSC 5 Waveguide Excite"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Excite"), {  } },
+    });
+}
+static void allSpecs_211 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2268, NJ_S("OSC 5 Waveguide Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
         Spec { 2269, NJ_S("OSC 5 Waveguide Noise"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 2270, NJ_S("OSC 5 Waveguide Nonlinear"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Nonlinear"), {  } },
@@ -9495,11 +9507,6 @@ static void allSpecs_210 (std::vector<Spec>& v)
         Spec { 2272, NJ_S("OSC 5 Waveguide Attack"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
         Spec { 2273, NJ_S("OSC 5 Waveguide Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
         Spec { 2274, NJ_S("OSC 5 Waveguide Body"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body"), {  } },
-    });
-}
-static void allSpecs_211 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2275, NJ_S("OSC 5 Waveguide Body Tune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body Tune"), {  } },
         Spec { 2276, NJ_S("OSC 5 Waveguide Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Excite"), {  } },
         Spec { 2277, NJ_S("OSC 5 Waveguide Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
@@ -9533,6 +9540,11 @@ static void allSpecs_211 (std::vector<Spec>& v)
         Spec { 2309, NJ_S("OSC 1 JP Tri Mod Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Depth"), {  } },
         Spec { 2310, NJ_S("OSC 1 JP Tri Mod Ratio"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Ratio"), {  } },
         Spec { 2311, NJ_S("OSC 1 JP Spectrum Tilt"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
+    });
+}
+static void allSpecs_212 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2312, NJ_S("OSC 1 JP Spectrum Peak"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Peak"), {  } },
         Spec { 2313, NJ_S("OSC 1 JP Noise Mix"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 2314, NJ_S("OSC 1 JP Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
@@ -9540,11 +9552,6 @@ static void allSpecs_211 (std::vector<Spec>& v)
         Spec { 2316, NJ_S("OSC 2 JP Waveform"), 0.0, 8.0, 6.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw"), NJ_S("Square"), NJ_S("Triangle"), NJ_S("Sine"), NJ_S("Noise"), NJ_S("Spectrum"), NJ_S("Super Saw"), NJ_S("Feedback Osc"), NJ_S("Tri Mod") }, 1, NJ_S("Waveform"), {  } },
         Spec { 2317, NJ_S("OSC 2 JP Pulse Width"), 0.05, 0.95, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pulse Width"), {  } },
         Spec { 2318, NJ_S("OSC 2 JP PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
-    });
-}
-static void allSpecs_212 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2319, NJ_S("OSC 2 JP PWM Rate"), 0.05, 20.0, 1.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
         Spec { 2320, NJ_S("OSC 2 JP Super Saw Detune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Detune"), {  } },
         Spec { 2321, NJ_S("OSC 2 JP Super Saw Mix"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
@@ -9578,6 +9585,11 @@ static void allSpecs_212 (std::vector<Spec>& v)
         Spec { 2349, NJ_S("OSC 4 JP Pulse Width"), 0.05, 0.95, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pulse Width"), {  } },
         Spec { 2350, NJ_S("OSC 4 JP PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
         Spec { 2351, NJ_S("OSC 4 JP PWM Rate"), 0.05, 20.0, 1.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
+    });
+}
+static void allSpecs_213 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2352, NJ_S("OSC 4 JP Super Saw Detune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Detune"), {  } },
         Spec { 2353, NJ_S("OSC 4 JP Super Saw Mix"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
         Spec { 2354, NJ_S("OSC 4 JP Stereo Width"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
@@ -9585,11 +9597,6 @@ static void allSpecs_212 (std::vector<Spec>& v)
         Spec { 2356, NJ_S("OSC 4 JP Feedback Color"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Color"), {  } },
         Spec { 2357, NJ_S("OSC 4 JP Tri Mod Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Depth"), {  } },
         Spec { 2358, NJ_S("OSC 4 JP Tri Mod Ratio"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Ratio"), {  } },
-    });
-}
-static void allSpecs_213 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2359, NJ_S("OSC 4 JP Spectrum Tilt"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 2360, NJ_S("OSC 4 JP Spectrum Peak"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Peak"), {  } },
         Spec { 2361, NJ_S("OSC 4 JP Noise Mix"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
@@ -9623,6 +9630,11 @@ static void allSpecs_213 (std::vector<Spec>& v)
         Spec { 2389, NJ_S("OSC 6 JP Tri Mod Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Depth"), {  } },
         Spec { 2390, NJ_S("OSC 6 JP Tri Mod Ratio"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Ratio"), {  } },
         Spec { 2391, NJ_S("OSC 6 JP Spectrum Tilt"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
+    });
+}
+static void allSpecs_214 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2392, NJ_S("OSC 6 JP Spectrum Peak"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Peak"), {  } },
         Spec { 2393, NJ_S("OSC 6 JP Noise Mix"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 2394, NJ_S("OSC 6 JP Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
@@ -9630,11 +9642,6 @@ static void allSpecs_213 (std::vector<Spec>& v)
         Spec { 2400, NJ_S("OSC 1 Granular Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
         Spec { 2401, NJ_S("OSC 1 Granular Grain Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
         Spec { 2402, NJ_S("OSC 1 Granular Density"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Density"), {  } },
-    });
-}
-static void allSpecs_214 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2403, NJ_S("OSC 1 Granular Spray"), 0.0, 1.0, 0.1, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spray"), {  } },
         Spec { 2404, NJ_S("OSC 1 Granular Pitch Spread"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pitch Spread"), {  } },
         Spec { 2405, NJ_S("OSC 1 Granular Pan Spread"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan Spread"), {  } },
@@ -9668,6 +9675,11 @@ static void allSpecs_214 (std::vector<Spec>& v)
         Spec { 2441, NJ_S("OSC 3 Granular Timing"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Timing Jitter"), {  } },
         Spec { 2442, NJ_S("OSC 3 Granular Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2443, NJ_S("OSC 3 Granular Velocity"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Position"), {  } },
+    });
+}
+static void allSpecs_215 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2448, NJ_S("OSC 4 Granular Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
         Spec { 2449, NJ_S("OSC 4 Granular Grain Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
         Spec { 2450, NJ_S("OSC 4 Granular Density"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Density"), {  } },
@@ -9675,11 +9687,6 @@ static void allSpecs_214 (std::vector<Spec>& v)
         Spec { 2452, NJ_S("OSC 4 Granular Pitch Spread"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pitch Spread"), {  } },
         Spec { 2453, NJ_S("OSC 4 Granular Pan Spread"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan Spread"), {  } },
         Spec { 2454, NJ_S("OSC 4 Granular Window"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Window"), {  } },
-    });
-}
-static void allSpecs_215 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2455, NJ_S("OSC 4 Granular Reverse"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reverse"), {  } },
         Spec { 2456, NJ_S("OSC 4 Granular Scan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Scan"), {  } },
         Spec { 2457, NJ_S("OSC 4 Granular Timing"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Timing Jitter"), {  } },
@@ -9713,6 +9720,11 @@ static void allSpecs_215 (std::vector<Spec>& v)
         Spec { 2501, NJ_S("OSC 1 Additive Spectrum B"), 0.0, 7.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw"), NJ_S("Square"), NJ_S("Triangle"), NJ_S("Organ"), NJ_S("Bell"), NJ_S("Vowel"), NJ_S("Brass"), NJ_S("Hollow") }, 1, NJ_S("Spectrum B"), {  } },
         Spec { 2502, NJ_S("OSC 1 Additive Morph"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
         Spec { 2503, NJ_S("OSC 1 Additive Partials"), 1.0, 64.0, 32.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Partials"), {  } },
+    });
+}
+static void allSpecs_216 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2504, NJ_S("OSC 1 Additive Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 2505, NJ_S("OSC 1 Additive Odd / Even"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Odd / Even"), {  } },
         Spec { 2506, NJ_S("OSC 1 Additive Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
@@ -9720,11 +9732,6 @@ static void allSpecs_215 (std::vector<Spec>& v)
         Spec { 2508, NJ_S("OSC 1 Additive Formant Gain"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Form. Gain"), {  } },
         Spec { 2509, NJ_S("OSC 1 Additive Shimmer"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shimmer"), {  } },
         Spec { 2510, NJ_S("OSC 1 Additive Shimmer Rate"), 0.1, 20.0, 2.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Shim. Rate"), {  } },
-    });
-}
-static void allSpecs_216 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2511, NJ_S("OSC 1 Additive Partial Decay"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Partial Decay"), {  } },
         Spec { 2512, NJ_S("OSC 1 Additive Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2513, NJ_S("OSC 1 Additive Stereo Spread"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
@@ -9758,6 +9765,11 @@ static void allSpecs_216 (std::vector<Spec>& v)
         Spec { 2543, NJ_S("OSC 3 Additive Partial Decay"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Partial Decay"), {  } },
         Spec { 2544, NJ_S("OSC 3 Additive Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2545, NJ_S("OSC 3 Additive Stereo Spread"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
+    });
+}
+static void allSpecs_217 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2546, NJ_S("OSC 3 Additive Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Bright"), {  } },
         Spec { 2548, NJ_S("OSC 4 Additive Spectrum A"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw"), NJ_S("Square"), NJ_S("Triangle"), NJ_S("Organ"), NJ_S("Bell"), NJ_S("Vowel"), NJ_S("Brass"), NJ_S("Hollow") }, 1, NJ_S("Spectrum A"), {  } },
         Spec { 2549, NJ_S("OSC 4 Additive Spectrum B"), 0.0, 7.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw"), NJ_S("Square"), NJ_S("Triangle"), NJ_S("Organ"), NJ_S("Bell"), NJ_S("Vowel"), NJ_S("Brass"), NJ_S("Hollow") }, 1, NJ_S("Spectrum B"), {  } },
@@ -9765,11 +9777,6 @@ static void allSpecs_216 (std::vector<Spec>& v)
         Spec { 2551, NJ_S("OSC 4 Additive Partials"), 1.0, 64.0, 32.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Partials"), {  } },
         Spec { 2552, NJ_S("OSC 4 Additive Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 2553, NJ_S("OSC 4 Additive Odd / Even"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Odd / Even"), {  } },
-    });
-}
-static void allSpecs_217 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2554, NJ_S("OSC 4 Additive Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 2555, NJ_S("OSC 4 Additive Formant"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Formant"), {  } },
         Spec { 2556, NJ_S("OSC 4 Additive Formant Gain"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Form. Gain"), {  } },
@@ -9803,6 +9810,11 @@ static void allSpecs_217 (std::vector<Spec>& v)
         Spec { 2586, NJ_S("OSC 6 Additive Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 2587, NJ_S("OSC 6 Additive Formant"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Formant"), {  } },
         Spec { 2588, NJ_S("OSC 6 Additive Formant Gain"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Form. Gain"), {  } },
+    });
+}
+static void allSpecs_218 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2589, NJ_S("OSC 6 Additive Shimmer"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shimmer"), {  } },
         Spec { 2590, NJ_S("OSC 6 Additive Shimmer Rate"), 0.1, 20.0, 2.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Shim. Rate"), {  } },
         Spec { 2591, NJ_S("OSC 6 Additive Partial Decay"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Partial Decay"), {  } },
@@ -9810,11 +9822,6 @@ static void allSpecs_217 (std::vector<Spec>& v)
         Spec { 2593, NJ_S("OSC 6 Additive Stereo Spread"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 2594, NJ_S("OSC 6 Additive Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Bright"), {  } },
         Spec { 2600, NJ_S("OSC 1 Drum Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-    });
-}
-static void allSpecs_218 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2601, NJ_S("OSC 1 Drum Head Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Head Tone"), {  } },
         Spec { 2602, NJ_S("OSC 1 Drum Hit Position"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit Position"), {  } },
         Spec { 2603, NJ_S("OSC 1 Drum Stick"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stick"), {  } },
@@ -9848,6 +9855,11 @@ static void allSpecs_218 (std::vector<Spec>& v)
         Spec { 2631, NJ_S("OSC 2 Drum Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
         Spec { 2632, NJ_S("OSC 3 Drum Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 2633, NJ_S("OSC 3 Drum Head Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Head Tone"), {  } },
+    });
+}
+static void allSpecs_219 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2634, NJ_S("OSC 3 Drum Hit Position"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit Position"), {  } },
         Spec { 2635, NJ_S("OSC 3 Drum Stick"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stick"), {  } },
         Spec { 2636, NJ_S("OSC 3 Drum Edge"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Edge"), {  } },
@@ -9855,11 +9867,6 @@ static void allSpecs_218 (std::vector<Spec>& v)
         Spec { 2638, NJ_S("OSC 3 Drum Reso Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Tune"), {  } },
         Spec { 2639, NJ_S("OSC 3 Drum Shell"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell"), {  } },
         Spec { 2640, NJ_S("OSC 3 Drum Shell Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell Depth"), {  } },
-    });
-}
-static void allSpecs_219 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2641, NJ_S("OSC 3 Drum Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
         Spec { 2642, NJ_S("OSC 3 Drum Snare Tension"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare Tension"), {  } },
         Spec { 2643, NJ_S("OSC 3 Drum Sympathetic"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sympathetic"), {  } },
@@ -9893,6 +9900,11 @@ static void allSpecs_219 (std::vector<Spec>& v)
         Spec { 2671, NJ_S("OSC 5 Drum Shell"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell"), {  } },
         Spec { 2672, NJ_S("OSC 5 Drum Shell Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell Depth"), {  } },
         Spec { 2673, NJ_S("OSC 5 Drum Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
+    });
+}
+static void allSpecs_220 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2674, NJ_S("OSC 5 Drum Snare Tension"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare Tension"), {  } },
         Spec { 2675, NJ_S("OSC 5 Drum Sympathetic"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sympathetic"), {  } },
         Spec { 2676, NJ_S("OSC 5 Drum Tension"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
@@ -9900,11 +9912,6 @@ static void allSpecs_219 (std::vector<Spec>& v)
         Spec { 2678, NJ_S("OSC 5 Drum Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2679, NJ_S("OSC 5 Drum Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
         Spec { 2680, NJ_S("OSC 6 Drum Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-    });
-}
-static void allSpecs_220 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2681, NJ_S("OSC 6 Drum Head Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Head Tone"), {  } },
         Spec { 2682, NJ_S("OSC 6 Drum Hit Position"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit Position"), {  } },
         Spec { 2683, NJ_S("OSC 6 Drum Stick"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stick"), {  } },
@@ -9938,6 +9945,11 @@ static void allSpecs_220 (std::vector<Spec>& v)
         Spec { 2715, NJ_S("OSC 1 Spectral Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Pos"), {  } },
         Spec { 2716, NJ_S("OSC 2 Spectral Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Resynth"), NJ_S("Spectrum") }, 1, NJ_S("Mode"), {  } },
         Spec { 2717, NJ_S("OSC 2 Spectral Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
+    });
+}
+static void allSpecs_221 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2718, NJ_S("OSC 2 Spectral Position B"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position B"), {  } },
         Spec { 2719, NJ_S("OSC 2 Spectral Morph"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
         Spec { 2720, NJ_S("OSC 2 Spectral Scan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Scan"), {  } },
@@ -9945,11 +9957,6 @@ static void allSpecs_220 (std::vector<Spec>& v)
         Spec { 2722, NJ_S("OSC 2 Spectral Shift"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shift"), {  } },
         Spec { 2723, NJ_S("OSC 2 Spectral Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 2724, NJ_S("OSC 2 Spectral Harmonics"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Harmonics"), {  } },
-    });
-}
-static void allSpecs_221 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2725, NJ_S("OSC 2 Spectral Odd Even"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Odd / Even"), {  } },
         Spec { 2726, NJ_S("OSC 2 Spectral Comb"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Comb"), {  } },
         Spec { 2727, NJ_S("OSC 2 Spectral Contrast"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Contrast"), {  } },
@@ -9983,6 +9990,11 @@ static void allSpecs_221 (std::vector<Spec>& v)
         Spec { 2755, NJ_S("OSC 4 Spectral Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 2756, NJ_S("OSC 4 Spectral Harmonics"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Harmonics"), {  } },
         Spec { 2757, NJ_S("OSC 4 Spectral Odd Even"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Odd / Even"), {  } },
+    });
+}
+static void allSpecs_222 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2758, NJ_S("OSC 4 Spectral Comb"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Comb"), {  } },
         Spec { 2759, NJ_S("OSC 4 Spectral Contrast"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Contrast"), {  } },
         Spec { 2760, NJ_S("OSC 4 Spectral Jitter"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Jitter"), {  } },
@@ -9990,11 +10002,6 @@ static void allSpecs_221 (std::vector<Spec>& v)
         Spec { 2762, NJ_S("OSC 4 Spectral Width"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 2763, NJ_S("OSC 4 Spectral Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Pos"), {  } },
         Spec { 2764, NJ_S("OSC 5 Spectral Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Resynth"), NJ_S("Spectrum") }, 1, NJ_S("Mode"), {  } },
-    });
-}
-static void allSpecs_222 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2765, NJ_S("OSC 5 Spectral Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
         Spec { 2766, NJ_S("OSC 5 Spectral Position B"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position B"), {  } },
         Spec { 2767, NJ_S("OSC 5 Spectral Morph"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
@@ -10028,6 +10035,11 @@ static void allSpecs_222 (std::vector<Spec>& v)
         Spec { 2795, NJ_S("OSC 6 Spectral Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Pos"), {  } },
         Spec { 2800, NJ_S("OSC 1 SoundFont Gain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 2801, NJ_S("OSC 1 SoundFont Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel Sens"), {  } },
+    });
+}
+static void allSpecs_223 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2802, NJ_S("OSC 1 SoundFont Attack"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
         Spec { 2803, NJ_S("OSC 1 SoundFont Decay"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 2804, NJ_S("OSC 1 SoundFont Sustain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sustain"), {  } },
@@ -10035,11 +10047,6 @@ static void allSpecs_222 (std::vector<Spec>& v)
         Spec { 2806, NJ_S("OSC 1 SoundFont Loop"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Zone"), NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Loop"), {  } },
         Spec { 2807, NJ_S("OSC 1 SoundFont Stereo"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stereo"), {  } },
         Spec { 2808, NJ_S("OSC 1 SoundFont Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Start"), {  } },
-    });
-}
-static void allSpecs_223 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2809, NJ_S("OSC 1 SoundFont Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2816, NJ_S("OSC 2 SoundFont Gain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 2817, NJ_S("OSC 2 SoundFont Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel Sens"), {  } },
@@ -10073,6 +10080,11 @@ static void allSpecs_223 (std::vector<Spec>& v)
         Spec { 2857, NJ_S("OSC 4 SoundFont Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2864, NJ_S("OSC 5 SoundFont Gain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 2865, NJ_S("OSC 5 SoundFont Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel Sens"), {  } },
+    });
+}
+static void allSpecs_224 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2866, NJ_S("OSC 5 SoundFont Attack"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
         Spec { 2867, NJ_S("OSC 5 SoundFont Decay"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 2868, NJ_S("OSC 5 SoundFont Sustain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sustain"), {  } },
@@ -10080,11 +10092,6 @@ static void allSpecs_223 (std::vector<Spec>& v)
         Spec { 2870, NJ_S("OSC 5 SoundFont Loop"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Zone"), NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Loop"), {  } },
         Spec { 2871, NJ_S("OSC 5 SoundFont Stereo"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stereo"), {  } },
         Spec { 2872, NJ_S("OSC 5 SoundFont Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Start"), {  } },
-    });
-}
-static void allSpecs_224 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2873, NJ_S("OSC 5 SoundFont Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2880, NJ_S("OSC 6 SoundFont Gain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 2881, NJ_S("OSC 6 SoundFont Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel Sens"), {  } },
@@ -10118,6 +10125,11 @@ static void allSpecs_224 (std::vector<Spec>& v)
         Spec { 3519, NJ_S("OSC 2 Bagpipe Bore Shape"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bore Shape"), {  } },
         Spec { 3520, NJ_S("OSC 2 Bagpipe Coupling"), 0.0, 1.0, 0.22, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Coupling"), {  } },
         Spec { 3521, NJ_S("OSC 2 Bagpipe Bore"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bore"), {  } },
+    });
+}
+static void allSpecs_225 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3522, NJ_S("OSC 2 Bagpipe Fluctuation"), 0.0, 1.0, 0.18, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Fluct."), {  } },
         Spec { 3523, NJ_S("OSC 2 Bagpipe Air"), 0.0, 1.0, 0.05, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Air"), {  } },
         Spec { 3524, NJ_S("OSC 2 Bagpipe Colour Mix"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Colour Mix"), {  } },
@@ -10125,11 +10137,6 @@ static void allSpecs_224 (std::vector<Spec>& v)
         Spec { 3526, NJ_S("OSC 2 Bagpipe Drone Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drone Level"), {  } },
         Spec { 3527, NJ_S("OSC 2 Bagpipe Drone Chord"), 0.0, 4.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Octaves"), NJ_S("Oct + Fifth"), NJ_S("Fifth"), NJ_S("Minor") }, 1, NJ_S("Drones"), {  } },
         Spec { 3528, NJ_S("OSC 2 Bagpipe Drone Key"), 0.0, 11.0, 9.0, NJ_S(""), NJ_S("sel"), { NJ_S("C"), NJ_S("C#"), NJ_S("D"), NJ_S("D#"), NJ_S("E"), NJ_S("F"), NJ_S("F#"), NJ_S("G"), NJ_S("G#"), NJ_S("A"), NJ_S("A#"), NJ_S("B") }, 1, NJ_S("Key"), {  } },
-    });
-}
-static void allSpecs_225 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 3529, NJ_S("OSC 2 Bagpipe Strike-In"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Strike-In"), {  } },
         Spec { 3530, NJ_S("OSC 2 Bagpipe Vibrato"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vibrato"), {  } },
         Spec { 3531, NJ_S("OSC 2 Bagpipe Blow"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Blow"), {  } },
@@ -10163,6 +10170,11 @@ static void allSpecs_225 (std::vector<Spec>& v)
         Spec { 3559, NJ_S("OSC 4 Bagpipe Drone Chord"), 0.0, 4.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Octaves"), NJ_S("Oct + Fifth"), NJ_S("Fifth"), NJ_S("Minor") }, 1, NJ_S("Drones"), {  } },
         Spec { 3560, NJ_S("OSC 4 Bagpipe Drone Key"), 0.0, 11.0, 9.0, NJ_S(""), NJ_S("sel"), { NJ_S("C"), NJ_S("C#"), NJ_S("D"), NJ_S("D#"), NJ_S("E"), NJ_S("F"), NJ_S("F#"), NJ_S("G"), NJ_S("G#"), NJ_S("A"), NJ_S("A#"), NJ_S("B") }, 1, NJ_S("Key"), {  } },
         Spec { 3561, NJ_S("OSC 4 Bagpipe Strike-In"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Strike-In"), {  } },
+    });
+}
+static void allSpecs_226 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3562, NJ_S("OSC 4 Bagpipe Vibrato"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vibrato"), {  } },
         Spec { 3563, NJ_S("OSC 4 Bagpipe Blow"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Blow"), {  } },
         Spec { 3564, NJ_S("OSC 5 Bagpipe Scale"), 0.0, 2.0, 2.0, NJ_S(""), NJ_S("sel"), { NJ_S("Equal"), NJ_S("Just"), NJ_S("Highland") }, 1, NJ_S("Scale"), {  } },
@@ -10170,11 +10182,6 @@ static void allSpecs_225 (std::vector<Spec>& v)
         Spec { 3566, NJ_S("OSC 5 Bagpipe Reed Type"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reed Type"), {  } },
         Spec { 3567, NJ_S("OSC 5 Bagpipe Bore Shape"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bore Shape"), {  } },
         Spec { 3568, NJ_S("OSC 5 Bagpipe Coupling"), 0.0, 1.0, 0.22, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Coupling"), {  } },
-    });
-}
-static void allSpecs_226 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 3569, NJ_S("OSC 5 Bagpipe Bore"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bore"), {  } },
         Spec { 3570, NJ_S("OSC 5 Bagpipe Fluctuation"), 0.0, 1.0, 0.18, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Fluct."), {  } },
         Spec { 3571, NJ_S("OSC 5 Bagpipe Air"), 0.0, 1.0, 0.05, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Air"), {  } },
@@ -10208,6 +10215,11 @@ static void allSpecs_226 (std::vector<Spec>& v)
         Spec { 12303, NJ_S("OSC 1 Sample Loop Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Forward"), NJ_S("Ping-Pong") }, 1, NJ_S("Loop Mode"), {  } },
         Spec { 12304, NJ_S("OSC 1 Sample Loop Crossfade"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Crossfade"), {  } },
         Spec { 12305, NJ_S("OSC 1 Sample Reverse"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Reverse"), {  } },
+    });
+}
+static void allSpecs_227 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 12306, NJ_S("OSC 1 Sample Interpolation"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Linear"), NJ_S("Cubic") }, 1, NJ_S("Interp"), {  } },
         Spec { 12307, NJ_S("OSC 1 Sample Gain"), -24.0, 12.0, 0.0, NJ_S("dB"), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 12308, NJ_S("OSC 1 Sample Vel Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Start"), {  } },
@@ -10215,11 +10227,6 @@ static void allSpecs_226 (std::vector<Spec>& v)
         Spec { 12310, NJ_S("OSC 1 Sample Width"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 12316, NJ_S("OSC 2 Sample End"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("End"), {  } },
         Spec { 12317, NJ_S("OSC 2 Sample Loop Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Loop Start"), {  } },
-    });
-}
-static void allSpecs_227 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 12318, NJ_S("OSC 2 Sample Loop End"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Loop End"), {  } },
         Spec { 12319, NJ_S("OSC 2 Sample Loop Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Forward"), NJ_S("Ping-Pong") }, 1, NJ_S("Loop Mode"), {  } },
         Spec { 12320, NJ_S("OSC 2 Sample Loop Crossfade"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Crossfade"), {  } },
@@ -10253,6 +10260,11 @@ static void allSpecs_227 (std::vector<Spec>& v)
         Spec { 12358, NJ_S("OSC 4 Sample Width"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 12364, NJ_S("OSC 5 Sample End"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("End"), {  } },
         Spec { 12365, NJ_S("OSC 5 Sample Loop Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Loop Start"), {  } },
+    });
+}
+static void allSpecs_228 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 12366, NJ_S("OSC 5 Sample Loop End"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Loop End"), {  } },
         Spec { 12367, NJ_S("OSC 5 Sample Loop Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Forward"), NJ_S("Ping-Pong") }, 1, NJ_S("Loop Mode"), {  } },
         Spec { 12368, NJ_S("OSC 5 Sample Loop Crossfade"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Crossfade"), {  } },
@@ -10260,11 +10272,6 @@ static void allSpecs_227 (std::vector<Spec>& v)
         Spec { 12370, NJ_S("OSC 5 Sample Interpolation"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Linear"), NJ_S("Cubic") }, 1, NJ_S("Interp"), {  } },
         Spec { 12371, NJ_S("OSC 5 Sample Gain"), -24.0, 12.0, 0.0, NJ_S("dB"), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 12372, NJ_S("OSC 5 Sample Vel Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Start"), {  } },
-    });
-}
-static void allSpecs_228 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 12373, NJ_S("OSC 5 Sample Slices"), 1.0, 64.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Slices"), {  } },
         Spec { 12374, NJ_S("OSC 5 Sample Width"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 12380, NJ_S("OSC 6 Sample End"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("End"), {  } },
@@ -10298,6 +10305,11 @@ static void allSpecs_228 (std::vector<Spec>& v)
         Spec { 12565, NJ_S("OSC 5 Warp 3 Amount"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp 3 Amt"), {  } },
         Spec { 12566, NJ_S("OSC 5 WT Morph"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Fade"), NJ_S("Smooth"), NJ_S("Stepped") }, 1, NJ_S("Morph"), {  } },
         Spec { 12567, NJ_S("OSC 5 WT Tone"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tone"), {  } },
+    });
+}
+static void allSpecs_229 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 12580, NJ_S("OSC 6 Warp 3 Mode"), 0.0, 26.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Bend +"), NJ_S("Bend −"), NJ_S("Sync"), NJ_S("PWM"), NJ_S("Mirror"), NJ_S("Flip"), NJ_S("Quantize"), NJ_S("Fold"), NJ_S("Smear"), NJ_S("Ripple"), NJ_S("Stairs"), NJ_S("Fold Phase"), NJ_S("Clip"), NJ_S("Rectify"), NJ_S("Wrap"), NJ_S("Asym"), NJ_S("Drive"), NJ_S("Pinch"), NJ_S("Spread"), NJ_S("Slice"), NJ_S("Twin"), NJ_S("Cheby 3"), NJ_S("Cheby 5"), NJ_S("Deadzone"), NJ_S("Expand"), NJ_S("Compress") }, 1, NJ_S("Warp 3"), {  } },
         Spec { 12581, NJ_S("OSC 6 Warp 3 Amount"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp 3 Amt"), {  } },
         Spec { 12582, NJ_S("OSC 6 WT Morph"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Fade"), NJ_S("Smooth"), NJ_S("Stepped") }, 1, NJ_S("Morph"), {  } },
@@ -10305,11 +10317,6 @@ static void allSpecs_228 (std::vector<Spec>& v)
         Spec { 4800, NJ_S("OSC 1 Swarm Partials"), 2.0, 16.0, 12.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Partials"), {  } },
         Spec { 4801, NJ_S("OSC 1 Swarm Order"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Order"), {  } },
         Spec { 4802, NJ_S("OSC 1 Swarm Repel"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Repel"), {  } },
-    });
-}
-static void allSpecs_229 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 4803, NJ_S("OSC 1 Swarm Wander"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Wander"), {  } },
         Spec { 4804, NJ_S("OSC 1 Swarm Speed"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Speed"), {  } },
         Spec { 4805, NJ_S("OSC 1 Swarm Spread"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spread"), {  } },
@@ -10343,6 +10350,11 @@ static void allSpecs_229 (std::vector<Spec>& v)
         Spec { 4851, NJ_S("OSC 4 Swarm Wander"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Wander"), {  } },
         Spec { 4852, NJ_S("OSC 4 Swarm Speed"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Speed"), {  } },
         Spec { 4853, NJ_S("OSC 4 Swarm Spread"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spread"), {  } },
+    });
+}
+static void allSpecs_230 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 4854, NJ_S("OSC 4 Swarm Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 4855, NJ_S("OSC 4 Swarm Stretch"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stretch"), {  } },
         Spec { 4856, NJ_S("OSC 4 Swarm Shimmer"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shimmer"), {  } },
@@ -10350,11 +10362,6 @@ static void allSpecs_229 (std::vector<Spec>& v)
         Spec { 4864, NJ_S("OSC 5 Swarm Partials"), 2.0, 16.0, 12.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Partials"), {  } },
         Spec { 4865, NJ_S("OSC 5 Swarm Order"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Order"), {  } },
         Spec { 4866, NJ_S("OSC 5 Swarm Repel"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Repel"), {  } },
-    });
-}
-static void allSpecs_230 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 4867, NJ_S("OSC 5 Swarm Wander"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Wander"), {  } },
         Spec { 4868, NJ_S("OSC 5 Swarm Speed"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Speed"), {  } },
         Spec { 4869, NJ_S("OSC 5 Swarm Spread"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spread"), {  } },

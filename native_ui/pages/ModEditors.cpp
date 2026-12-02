@@ -14,6 +14,7 @@
 #include "InspPanel.h"
 #include "MidiFxEditors.h"
 #include "PresetBrowserUi.h"
+#include "../NjoMfx.h"
 
 namespace njo
 {
@@ -1963,6 +1964,56 @@ namespace njo
         }
     };
 
+    // ------------------------------------------------------------------ MIDI FX rack bar: the six slots and the oscillators of the shown slot
+    struct MfxBar : juce::Component
+    {
+        Ctx& c; juce::Rectangle<int> slotR[6], oscR[6], hint;
+        explicit MfxBar (Ctx& cc) : c (cc) { setMouseCursor (juce::MouseCursor::PointingHandCursor); }
+        MfxRack* rack() const { return c.mfx.get(); }
+        void resized() override
+        {
+            auto r = getLocalBounds(); r.removeFromLeft (62);
+            for (int k = 0; k < 6; ++k) { slotR[k] = r.removeFromLeft (92).reduced (1, 0); }
+            r.removeFromLeft (14); r.removeFromLeft (64);
+            for (int o = 0; o < 6; ++o) oscR[o] = r.removeFromLeft (26).reduced (1, 0);
+            r.removeFromLeft (10); hint = r;
+        }
+        void paint (juce::Graphics& g) override
+        {
+            auto* rk = rack(); if (rk == nullptr) return;
+            static const char* modes[15] = { "ARP UP", "ARP DOWN", "ARP U/D", "ARP RND", "ARP PLAYED", "303", "EUCLID", "MELODIC", "GENERATIVE", "GALTON", "BOUNCE", "CELLULAR", "PLINKO", "HANENBOW", "LUMINARIA" };
+            g.setColour (red); g.setFont (impact (10.0f)); g.drawText ("MIDI FX", 0, 0, 58, getHeight(), juce::Justification::centredLeft);
+            int used = 0;
+            for (int k = 0; k < 6; ++k)
+            {
+                const bool on = rk->slotOn (k), cur = k == rk->selected();
+                paintButton (g, slotR[k].toFloat().reduced (0.5f), cur, false, false, 3.0f);
+                g.setColour (on ? juce::Colour (0xff62e07a) : juce::Colour (0xff3a3d41)); g.fillEllipse ((float) slotR[k].getX() + 6.0f, (float) slotR[k].getCentreY() - 3.0f, 6.0f, 6.0f);
+                g.setColour (cur ? juce::Colour (0xff101112) : (on ? ink : dim)); g.setFont (font (8.5f, true));
+                g.drawText (juce::String (k + 1) + " " + (on ? modes[juce::jlimit (0, 14, rk->slotMode (k))] : "OFF"), slotR[k].withTrimmedLeft (16), juce::Justification::centredLeft, true);
+                if (on) used |= rk->mask (k);
+            }
+            g.setColour (dim); g.setFont (font (8.5f, true));
+            g.drawText ("PLAYS ON", slotR[5].getRight() + 14, 0, 64, getHeight(), juce::Justification::centredLeft);
+            const int m = rk->mask (rk->selected());
+            for (int o = 0; o < 6; ++o)
+            {
+                const bool on = ((m >> o) & 1) != 0;
+                paintButton (g, oscR[o].toFloat().reduced (0.5f), on, false, false, 3.0f);
+                g.setColour (on ? juce::Colour (0xff101112) : ink); g.setFont (font (9.0f, true)); g.drawText (juce::String (o + 1), oscR[o], juce::Justification::centred);
+            }
+            juce::String keys; for (int o = 0; o < 6; ++o) if (((used >> o) & 1) == 0) keys += juce::String (o + 1) + " ";
+            g.setColour (dim.withAlpha (0.85f)); g.setFont (font (8.5f));
+            g.drawText ("keys play OSC " + (keys.isEmpty() ? juce::String ("-") : keys.trim()) + " directly", hint, juce::Justification::centredLeft, true);
+        }
+        void mouseUp (const juce::MouseEvent& e) override
+        {
+            auto* rk = rack(); if (rk == nullptr || ! getLocalBounds().contains (e.getPosition())) return;
+            for (int k = 0; k < 6; ++k) if (slotR[k].contains (e.getPosition())) { rk->select (k); repaint(); return; }
+            for (int o = 0; o < 6; ++o) if (oscR[o].contains (e.getPosition())) { const int s = rk->selected(); rk->setMask (s, rk->mask (s) ^ (1 << o)); repaint(); return; }
+        }
+    };
+
     // ------------------------------------------------------------------ page: sequencers + arpeggiator
     struct SeqArpPage::Impl
     {
@@ -1973,6 +2024,7 @@ namespace njo
         EuclidEditor eu; MelodicEditor ml; GenEditor gn;
         midifx::Plinko plk; midifx::Bounce bnc; midifx::Cellular cel; midifx::Board brd; midifx::Hanenbow hnb; midifx::Luminaria lum;
         InspPanel insp;
+        std::unique_ptr<MfxBar> rack;
         struct Tab : juce::Component { juce::String text; bool on = false; std::function<void()> click; void paint (juce::Graphics& g) override { paintButton (g, getLocalBounds().toFloat().reduced (0.5f), on, false, false, 3.0f); g.setColour (on ? juce::Colour (0xff101112) : ink); g.setFont (font (9.0f, true)); g.drawText (text, getLocalBounds(), juce::Justification::centred); } void mouseUp (const juce::MouseEvent& e) override { if (getLocalBounds().contains (e.getPosition()) && click) click(); } } tabSeq, tabInsp;
         bool inspView = false; Tab tabFx[6];
         std::function<void (bool)> showView;
@@ -1997,6 +2049,7 @@ namespace njo
         I.bank.reset (new A3Bank (c, *this)); addChildComponent (*I.bank);
         addChildComponent (I.eu); addChildComponent (I.ml); addChildComponent (I.gn); addChildComponent (I.plk); addChildComponent (I.bnc); addChildComponent (I.cel); addChildComponent (I.brd); addChildComponent (I.hnb); addChildComponent (I.lum);
         addChildComponent (I.insp);
+        I.rack.reset (new MfxBar (c)); addAndMakeVisible (*I.rack);
         I.tabSeq.text = "SEQUENCER / ARP"; I.tabInsp.text = "INSPIRATOR"; I.tabSeq.on = true;
         I.tabFx[0].text = "PLINKO"; I.tabFx[1].text = "GALTON"; I.tabFx[2].text = "BOUNCE"; I.tabFx[3].text = "CELLULAR"; I.tabFx[4].text = "HANENBOW"; I.tabFx[5].text = "LUMINARIA";
         auto showView = [this] (bool insp)
@@ -2040,6 +2093,7 @@ namespace njo
     SeqArpPage::~SeqArpPage() { if (impl->ctxp) impl->ctxp->removeListener (this); }
     void SeqArpPage::paramChanged (int num, float v)
     {
+        if (impl->rack && (num == ARP_BASE || num == ARP_BASE + 1 || (num >= MfxRack::SEL && num <= MfxRack::MASK + 5))) impl->rack->repaint();
         if (num != ARP_BASE + 1) return;
         int m = juce::roundToInt (v);
         if (m < 5 || m > 14) m = 0;
@@ -2077,6 +2131,8 @@ namespace njo
             auto tb = b.removeFromTop (22); b.removeFromTop (4);
             I.tabSeq.setBounds (tb.removeFromLeft (130)); tb.removeFromLeft (4); I.tabInsp.setBounds (tb.removeFromLeft (110)); tb.removeFromLeft (14); for (int q = 0; q < 6; ++q) { I.tabFx[q].setBounds (tb.removeFromLeft (q == 3 ? 90 : q >= 4 ? 96 : 76)); tb.removeFromLeft (4); }
         }
+        I.rack->setVisible (! I.inspView);
+        if (! I.inspView) { I.rack->setBounds (b.removeFromTop (22)); b.removeFromTop (4); }
         if (I.inspView) { I.insp.setBounds (b); I.arpRect = {}; return; }
         if (I.mode >= 9)   // Plinko / Bounce / Cellular: the whole page
         {
