@@ -241,6 +241,325 @@ namespace njo
         return n;
     }
 
+
+    // ------------------------------------------------------------------ factory samples: synthesised here (no recordings, no licences), mono 16 bit / 44.1 kHz
+    namespace
+    {
+        constexpr double SR = 44100.0;
+        struct Rng { uint32_t s = 2463534242u; double next() { s ^= s << 13; s ^= s >> 17; s ^= s << 5; return (double) s / 2147483648.0 - 1.0; } };
+
+        struct OnePole { double a = 0, z = 0; void lp (double hz) { a = 1.0 - std::exp (-2.0 * PI * hz / SR); } double run (double x) { z += a * (x - z); return z; } };
+        struct Reso   // state variable filter: lp / bp / hp
+        {
+            double f = 0, q = 1, lo = 0, bd = 0;
+            void set (double hz, double res) { f = 2.0 * std::sin (PI * std::min (hz, SR * 0.17) / SR);   // above that the filter is not stable
+            q = 1.0 / std::max (res, 0.5); }
+            void run (double x, double& l, double& b, double& h) { lo += f * bd; h = x - lo - q * bd; bd += f * h; l = lo; b = bd; }
+        };
+
+        using Sig = std::vector<float>;
+        Sig blank (double sec) { return Sig ((size_t) (sec * SR), 0.0f); }
+        double ex (double t, double tau) { return std::exp (-t / tau); }
+        double midiHz (double n) { return 440.0 * std::pow (2.0, (n - 69.0) / 12.0); }
+
+        Sig finish (Sig x, double peak = 0.89, double fadeSec = -1.0)
+        {
+            if (fadeSec < 0) fadeSec = std::min (0.25, std::max (0.006, 0.1 * (double) x.size() / SR));   // a longer fade-out for longer samples: nothing ends with a click
+            double m = 0; for (float v : x) m = std::max (m, (double) std::abs (v));
+            if (m > 1e-9) for (auto& v : x) v = (float) (v / m * peak);
+            const size_t f = std::min (x.size(), (size_t) (fadeSec * SR));
+            for (size_t i = 0; i < f; ++i) { const float g = (float) i / (float) f; x[x.size() - 1 - i] *= g * g; }
+            return x;
+        }
+
+        // kick: sine with a pitch drop; click = noise burst, drive = soft clip
+        Sig kick (double f0, double f1, double pitchTau, double ampTau, double drive, double click, double len = 0.9)
+        {
+            Sig x = blank (len); Rng r; double ph = 0;
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR, f = f1 + (f0 - f1) * ex (t, pitchTau);
+                ph += 2.0 * PI * f / SR;
+                double v = std::sin (ph) * ex (t, ampTau) + click * r.next() * ex (t, 0.002);
+                x[i] = (float) std::tanh (v * drive);
+            }
+            return finish (x);
+        }
+
+        Sig snare (double body, double noiseAmt, double noiseTau, double hp, double len = 0.5)
+        {
+            Sig x = blank (len); Rng r; Reso f; f.set (hp, 0.9); double ph = 0;
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR; ph += 2.0 * PI * (body + 70.0 * ex (t, 0.02)) / SR;
+                double l, b, h; f.run (r.next(), l, b, h);
+                x[i] = (float) (0.7 * std::sin (ph) * ex (t, 0.07) + noiseAmt * h * ex (t, noiseTau));
+            }
+            return finish (x);
+        }
+
+        Sig clap (int bursts, double tail, double bpHz)
+        {
+            Sig x = blank (0.45); Rng r; Reso f; f.set (bpHz, 3.0);
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR; double e = 0;
+                for (int k = 0; k < bursts; ++k) { const double tk = t - k * 0.011; if (tk >= 0) e += ex (tk, 0.004); }
+                e += ex (std::max (0.0, t - bursts * 0.011), tail) * (t >= bursts * 0.011 ? 1.0 : 0.0);
+                double l, b, h; f.run (r.next(), l, b, h);
+                x[i] = (float) (b * e);
+            }
+            return finish (x);
+        }
+
+        // hi-hat: six detuned square oscillators (the classic metallic cluster) + noise through a high pass
+        Sig hat (double tau, double len, double bright = 1.0)
+        {
+            static const double F[6] = { 205.3, 304.4, 369.6, 522.7, 540.0, 800.0 };
+            Sig x = blank (len); Rng r; Reso f; f.set (7000.0 * bright, 1.0); double ph[6] = {};
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR; double m = 0;
+                for (int k = 0; k < 6; ++k) { ph[k] += F[k] * 2.0 / SR; m += (std::fmod (ph[k], 1.0) < 0.5 ? 1.0 : -1.0); }
+                double l, b, h; f.run (m * 0.2 + r.next() * 0.5, l, b, h);
+                x[i] = (float) (h * ex (t, tau));
+            }
+            return finish (x);
+        }
+
+        Sig tom (double f0)
+        {
+            Sig x = blank (0.7); Rng r; double ph = 0;
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR; ph += 2.0 * PI * (f0 * (1.0 + 0.6 * ex (t, 0.03))) / SR;
+                x[i] = (float) (std::sin (ph) * ex (t, 0.17) + 0.15 * r.next() * ex (t, 0.004));
+            }
+            return finish (x);
+        }
+
+        Sig rim()
+        {
+            Sig x = blank (0.15); Rng r;
+            for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; x[i] = (float) (0.6 * std::sin (2 * PI * 1750 * t) * ex (t, 0.006) + 0.5 * std::sin (2 * PI * 480 * t) * ex (t, 0.012) + 0.2 * r.next() * ex (t, 0.002)); }
+            return finish (x);
+        }
+
+        Sig cowbell()
+        {
+            Sig x = blank (0.6);
+            for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; auto sq = [&] (double f) { return std::fmod (t * f, 1.0) < 0.5 ? 1.0 : -1.0; }; x[i] = (float) ((sq (562) + sq (845)) * 0.5 * (0.35 * ex (t, 0.4) + 0.65 * ex (t, 0.03))); }
+            Reso f; f.set (1500, 2.5); for (auto& v : x) { double l, b, h; f.run (v, l, b, h); v = (float) b; }
+            return finish (x);
+        }
+
+        Sig shaker (double len, double attack)
+        {
+            Sig x = blank (len); Rng r; Reso f; f.set (6500, 1.2);
+            for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; double l, b, h; f.run (r.next(), l, b, h); x[i] = (float) (b * (t / attack) * ex (t, len * 0.28) * (t < attack ? 1.0 : ex (t - attack, len * 0.22) / ex (0.0, 1.0))); }
+            return finish (x);
+        }
+
+        Sig crash (double len)
+        {
+            Sig x = blank (len); Rng r; Reso f; f.set (5500, 0.8);
+            static const double F[8] = { 340, 520, 765, 1120, 1670, 2290, 3300, 4100 }; double ph[8] = {};
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR; double m = 0;
+                for (int k = 0; k < 8; ++k) { ph[k] += F[k] * 2.0 / SR; m += (std::fmod (ph[k], 1.0) < 0.5 ? 1.0 : -1.0) * 0.12; }
+                double l, b, h; f.run (r.next() * 0.6 + m, l, b, h);
+                x[i] = (float) (h * (0.55 * ex (t, len * 0.45) + 0.45 * ex (t, 0.05)));
+            }
+            return finish (x);
+        }
+
+        // sine-based bass hit with a few harmonics, optional FM
+        Sig bassHit (double hz, double tau, double harm, double fm)
+        {
+            Sig x = blank (1.2); double ph = 0;
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR; ph += 2.0 * PI * hz / SR;
+                const double m = std::sin (ph * 2.0) * fm * ex (t, tau * 0.5);
+                x[i] = (float) (std::tanh ((std::sin (ph + m) + harm * std::sin (2 * ph + m)) * 1.4) * ex (t, tau));
+            }
+            return finish (x);
+        }
+
+        // Karplus-Strong string
+        Sig pluck (double hz, double damp, double len, double bright)
+        {
+            const int N = std::max (2, (int) std::lround (SR / hz)); std::vector<double> d ((size_t) N); Rng r; OnePole lp; lp.lp (bright);
+            for (auto& v : d) v = lp.run (r.next());
+            Sig x = blank (len); double prev = 0; size_t p = 0;
+            for (size_t i = 0; i < x.size(); ++i) { const double cur = d[p]; d[p] = damp * 0.5 * (cur + prev); prev = cur; x[i] = (float) cur; p = (p + 1) % (size_t) N; }
+            return finish (x);
+        }
+
+        // two operator FM voice (bells, electric pianos, kalimba)
+        Sig fmVoice (double hz, double ratio, double idx, double idxTau, double ampTau, double len, double fb = 0.0)
+        {
+            Sig x = blank (len); double pc = 0, pm = 0, last = 0;
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR; pm += 2.0 * PI * hz * ratio / SR; pc += 2.0 * PI * hz / SR;
+                const double m = std::sin (pm + fb * last) * idx * ex (t, idxTau); last = m;
+                x[i] = (float) (std::sin (pc + m) * ex (t, ampTau) * (1.0 - std::exp (-t / 0.002)));
+            }
+            return finish (x);
+        }
+
+        // detuned saw stack through a resonant low pass with a slow filter movement (pads, strings, brass)
+        Sig sawStack (double hz, int voices, double detuneCents, double cutLo, double cutHi, double attack, double len, double res = 0.9)
+        {
+            Sig x = blank (len); std::vector<double> ph ((size_t) voices), fr ((size_t) voices); Reso f1, f2;
+            for (int v = 0; v < voices; ++v) { fr[(size_t) v] = hz * std::pow (2.0, (voices > 1 ? (v / (double) (voices - 1) - 0.5) * detuneCents : 0.0) / 1200.0); ph[(size_t) v] = v * 0.137; }
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR; double m = 0;
+                for (int v = 0; v < voices; ++v) { ph[(size_t) v] += fr[(size_t) v] / SR; m += 2.0 * std::fmod (ph[(size_t) v], 1.0) - 1.0; }
+                const double cut = cutLo + (cutHi - cutLo) * std::sin (PI * std::min (1.0, t / len)); double l, b, h;
+                f1.set (cut, res); f1.run (m / voices, l, b, h); f2.set (cut, res); double l2; f2.run (l, l2, b, h);
+                x[i] = (float) (l2 * (1.0 - std::exp (-t / attack)));
+            }
+            return finish (x);
+        }
+
+        // formant "aah / ooh" choir: pulse train through three band passes
+        Sig choir (double hz, const double (&F)[3], double len)
+        {
+            Sig x = blank (len); Reso f[3]; double ph = 0; Rng r;
+            static const double G[3] = { 1.0, 0.7, 0.4 };
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR; const double vib = 1.0 + 0.006 * std::sin (2 * PI * 5.2 * t) * std::min (1.0, t * 2);
+                ph += hz * vib / SR; const double src = (2.0 * std::fmod (ph, 1.0) - 1.0) * 0.6 + r.next() * 0.05; double o = 0;
+                for (int k = 0; k < 3; ++k) { double l, b, h; f[k].set (F[k], 9.0); f[k].run (src, l, b, h); o += b * G[k]; }
+                x[i] = (float) (o * (1.0 - std::exp (-t / 0.25)));
+            }
+            return finish (x);
+        }
+
+        Sig noiseSweep (double len, bool up, double q, double fLo, double fHi, bool swell)
+        {
+            Sig x = blank (len); Rng r; Reso f;
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / len / SR, u = up ? t : 1.0 - t; double l, b, h;
+                f.set (fLo * std::pow (fHi / fLo, u), q); f.run (r.next(), l, b, h);
+                x[i] = (float) (b * (swell ? std::pow (u, 1.5) : std::sin (PI * std::min (1.0, t))));
+            }
+            return finish (x, 0.8);
+        }
+
+        Sig laser (double f0, double f1, double len)
+        {
+            Sig x = blank (len); double ph = 0;
+            for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; ph += 2 * PI * (f1 + (f0 - f1) * ex (t, len * 0.2)) / SR; x[i] = (float) (std::sin (ph + 2.0 * std::sin (ph * 0.5)) * ex (t, len * 0.5)); }
+            return finish (x);
+        }
+
+        Sig impact()
+        {
+            Sig x = blank (2.4); Rng r; Reso f; double ph = 0;
+            for (size_t i = 0; i < x.size(); ++i)
+            {
+                const double t = (double) i / SR; ph += 2 * PI * (38.0 + 90.0 * ex (t, 0.06)) / SR; double l, b, h; f.set (400.0 + 6000.0 * ex (t, 0.25), 0.8); f.run (r.next(), l, b, h);
+                x[i] = (float) (std::tanh (1.6 * std::sin (ph) * ex (t, 0.9)) * 0.9 + l * ex (t, 0.5) * 0.6);
+            }
+            return finish (x);
+        }
+
+        Sig vinyl (double len)
+        {
+            Sig x = blank (len); Rng r; Reso f; f.set (2500, 0.7);
+            for (size_t i = 0; i < x.size(); ++i) { double l, b, h; f.run (r.next(), l, b, h); const double pop = std::abs (r.next()) > 0.9995 ? r.next() * 1.5 : 0.0; x[i] = (float) (0.04 * h + pop + 0.02 * l * 0.3); }
+            return finish (x, 0.7);
+        }
+
+        Sig windNoise (double len)
+        {
+            Sig x = blank (len); Rng r; Reso f; double lfo = 0;
+            for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; lfo = 600.0 + 350.0 * std::sin (2 * PI * 0.31 * t) + 200.0 * std::sin (2 * PI * 0.77 * t + 1.0); double l, b, h; f.set (lfo, 2.2); f.run (r.next(), l, b, h); x[i] = (float) (b * (0.6 + 0.4 * std::sin (2 * PI * 0.23 * t))); }
+            return finish (x, 0.8);
+        }
+    }
+
+    std::vector<FactorySample> makeFactorySamples()
+    {
+        std::vector<FactorySample> o;
+        auto add = [&] (const char* folder, const char* name, Sig s) { o.push_back ({ folder, name, std::move (s) }); };
+        const double C3 = midiHz (48), C4 = midiHz (60);
+        static const double AH[3] = { 800, 1150, 2900 }, OO[3] = { 325, 700, 2530 }, EE[3] = { 400, 1600, 2700 };
+
+        add ("Drums/Kick", "808 Kick",    kick (150, 44, 0.035, 0.45, 1.3, 0.0, 1.2));
+        add ("Drums/Kick", "Punch Kick",  kick (220, 52, 0.02, 0.22, 2.2, 0.35, 0.5));
+        add ("Drums/Kick", "Deep Kick",   kick (110, 38, 0.06, 0.55, 1.1, 0.0, 1.4));
+        add ("Drums/Kick", "Click Kick",  kick (300, 58, 0.012, 0.16, 2.8, 0.8, 0.4));
+        add ("Drums/Snare", "Tight Snare", snare (190, 0.7, 0.07, 1800));
+        add ("Drums/Snare", "Fat Snare",   snare (150, 0.9, 0.16, 1200, 0.7));
+        add ("Drums/Snare", "Snap Snare",  snare (250, 0.8, 0.045, 3000, 0.3));
+        add ("Drums/Clap", "Clap 909",  clap (4, 0.12, 1250));
+        add ("Drums/Clap", "Clap Room", clap (6, 0.22, 900));
+        add ("Drums/Hat", "Closed Hat", hat (0.03, 0.2));
+        add ("Drums/Hat", "Open Hat",   hat (0.22, 0.9));
+        add ("Drums/Hat", "Pedal Hat",  hat (0.07, 0.35, 0.8));
+        add ("Drums/Hat", "Bright Hat", hat (0.045, 0.3, 1.2));
+        add ("Drums/Tom", "Tom Low",  tom (82));
+        add ("Drums/Tom", "Tom Mid",  tom (120));
+        add ("Drums/Tom", "Tom High", tom (175));
+        add ("Drums/Percussion", "Rimshot",  rim());
+        add ("Drums/Percussion", "Cowbell",  cowbell());
+        add ("Drums/Percussion", "Shaker",   shaker (0.28, 0.02));
+        add ("Drums/Percussion", "Tambourine", shaker (0.5, 0.004));
+        add ("Drums/Percussion", "Crash",    crash (2.2));
+        add ("Bass", "Sub Hit",   bassHit (C3 / 2, 0.8, 0.0, 0.0));
+        add ("Bass", "Round Bass", bassHit (C3, 0.5, 0.5, 0.0));
+        add ("Bass", "FM Bass",   bassHit (C3, 0.35, 0.3, 2.5));
+        add ("Bass", "Reese Bass", sawStack (C3, 3, 40, 300, 1400, 0.01, 1.6, 1.4));
+        add ("Tonal", "Pluck C4",     pluck (C4, 0.996, 2.0, 7000));
+        add ("Tonal", "Harp C4",      pluck (C4, 0.9985, 3.0, 4500));
+        add ("Tonal", "Bell C4",      fmVoice (C4, 3.5, 3.0, 1.2, 1.6, 2.6));
+        add ("Tonal", "Glass C5",     fmVoice (C4 * 2, 5.04, 1.6, 0.8, 1.1, 2.0));
+        add ("Tonal", "Marimba C4",   fmVoice (C4, 4.0, 1.4, 0.06, 0.45, 1.2));
+        add ("Tonal", "Kalimba C5",   fmVoice (C4 * 2, 5.4, 1.1, 0.04, 0.7, 1.6));
+        add ("Tonal", "Electric Piano C4", fmVoice (C4, 1.0, 1.8, 0.55, 1.5, 2.4, 0.2));
+        add ("Tonal", "Organ C4",     fmVoice (C4, 2.0, 0.6, 100.0, 100.0, 2.0));
+        add ("Pads", "Saw Pad C3",    sawStack (C3, 5, 24, 500, 3000, 0.5, 3.5));
+        add ("Pads", "Warm Strings C3", sawStack (C3, 7, 30, 700, 2400, 0.35, 3.0, 0.7));
+        add ("Pads", "Brass Stab C3", sawStack (C3, 3, 10, 400, 4200, 0.03, 1.1, 0.9));
+        add ("Pads", "Choir Ah C3",   choir (C3, AH, 3.5));
+        add ("Pads", "Choir Oo C3",   choir (C3, OO, 3.5));
+        add ("Pads", "Choir Ee C3",   choir (C3, EE, 3.5));
+        add ("FX", "Riser",       noiseSweep (3.0, true, 2.5, 200, 9000, true));
+        add ("FX", "Downlifter",  noiseSweep (3.0, false, 2.5, 200, 9000, false));
+        add ("FX", "Sweep",       noiseSweep (2.0, true, 6.0, 300, 6000, false));
+        add ("FX", "Impact",      impact());
+        add ("FX", "Laser",       laser (4200, 300, 0.5));
+        add ("FX", "Zap",         laser (2600, 120, 0.25));
+        add ("FX", "Wind",        windNoise (6.0));
+        add ("FX", "Vinyl Crackle", vinyl (5.0));
+        return o;
+    }
+
+    int installFactorySamples (const juce::File& root)
+    {
+        auto dir = root.getChildFile ("Samples").getChildFile ("Factory");
+        auto marker = dir.getChildFile (".factory-1");
+        if (marker.existsAsFile()) return 0;
+        if (! dir.createDirectory()) return 0;
+        int n = 0;
+        for (auto& s : makeFactorySamples())
+        {
+            auto d = dir.getChildFile (s.folder);
+            auto f = d.getChildFile (s.name + ".wav");
+            if (d.createDirectory() && ! f.existsAsFile() && writeWav (f, s.samples)) ++n;
+        }
+        marker.replaceWithText ("factory samples installed; delete this file to install them again\n");
+        return n;
+    }
+
     int installFactoryPresets (const juce::File& root)
     {
         auto dir = root.getChildFile ("Presets").getChildFile ("Factory");

@@ -34,6 +34,25 @@ int main (int argc, char** argv)
     CHECK (dir.getChildFile ("PWM.wav").existsAsFile() && dir.getChildFile ("Vowels.wav").getSize() == 33 * 2048 * 2 + 44);
     dir.getChildFile ("PWM.wav").deleteFile();
     CHECK (njo::installFactoryWavetables (root) == 0 && ! dir.getChildFile ("PWM.wav").existsAsFile());   // a deleted file stays deleted
+    // factory samples
+    {
+        auto samples = njo::makeFactorySamples();
+        CHECK (samples.size() == 47);
+        for (auto& f : samples)
+        {
+            double pk = 0, e = 0; bool finite = true; const size_t n = f.samples.size();
+            for (float v : f.samples) { if (! std::isfinite (v)) finite = false; pk = std::max (pk, (double) std::abs (v)); e += (double) v * v; }
+            const double rms = std::sqrt (e / (double) std::max<size_t> (1, n)), sec = (double) n / 44100.0;
+            // the last 2 ms must be silent
+            double tail = 0; for (size_t i = n - 88; i < n; ++i) tail = std::max (tail, (double) std::abs (f.samples[i]));
+            std::printf ("%-28s %-18s %.2fs peak %.2f rms %.3f tail %.3f\n", f.folder.toRawUTF8(), f.name.toRawUTF8(), sec, pk, rms, tail);
+            CHECK (finite && pk > 0.6 && pk < 0.95 && rms > 0.01 && sec > 0.1 && sec < 7.0);
+            CHECK (tail < 0.02);   // ends silent: no click
+        }
+        CHECK (njo::installFactorySamples (root) == 47);
+        CHECK (root.getChildFile ("Samples/Factory/Drums/Kick/808 Kick.wav").existsAsFile());
+        CHECK (njo::installFactorySamples (root) == 0);
+    }
     root.deleteRecursively();
     std::printf (fails ? "FAILED\n" : "ALL OK\n");
     return fails ? 1 : 0;
