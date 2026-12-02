@@ -1036,14 +1036,7 @@ void ManagerBar::Impl::showVaultMenu (int kind, int osc, juce::Component* anchor
         libTree (*mb, sub, k, {}, tgt);
         bool any = false; for (auto& r : lib) if (r.kind == k) { any = true; break; }
         if (! any && folderCache[Store::areaOf (k)].empty()) mb->item (sub, "(empty - use Add files)", [] {}, false);
-        if (i == 0 && kind >= 0)   // the kind of the oscillator page: listed directly
-        {
-            menu.addSeparator();
-            if (! any && folderCache[Store::areaOf (k)].empty()) mb->item (menu, k == 0 ? "(no wavetables yet - use Add files)" : "(no samples yet - use Add files)", [] {}, false);
-            else libTree (*mb, menu, k, {}, tgt);
-            menu.addSeparator();
-        }
-        else menu.addSubMenu (k == 0 ? "Wavetables" : "Samples", sub);
+        menu.addSubMenu (k == 0 ? "Wavetables" : "Samples", sub);   // the two main folders; a click opens their sub folders
     }
     menu.addSeparator();
 
