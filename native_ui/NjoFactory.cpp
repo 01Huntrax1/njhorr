@@ -2,6 +2,7 @@
 #include "NjoFactoryPresets.h"
 #include <cmath>
 #include <complex>
+#include <functional>
 
 namespace njo
 {
@@ -115,6 +116,7 @@ namespace njo
             return out;
         }
 
+        Vec cyc2 (const std::function<double (double, double)>& fn, double k) { Vec x ((size_t) N); for (int n = 0; n < N; ++n) x[(size_t) n] = fn (2 * PI * n / N, k); return x; }
         Vec cyc (double (*fn) (double)) { Vec x ((size_t) N); for (int n = 0; n < N; ++n) x[(size_t) n] = fn (2 * PI * n / N); return x; }
 
         Vec syncFrame (double r)
@@ -222,14 +224,55 @@ namespace njo
             for (auto& row : w) { Vec a ((size_t) H + 1, 0.0); for (int j = 0; j < 9; ++j) a[(size_t) bars[j]] = row[j]; f.push_back (frame (a)); }
             add (out, "Organ", f);
         }
+        // ---- set 2 (appended: a start installs only the tables after those the marker counts)
+        using Fn = std::function<double (double, double)>;   // (t in 0..2pi, k in 0..1) -> value
+        auto sweep = [&] (const char* name, int frames, Fn fn) { std::vector<Vec> f; for (int i = 0; i < frames; ++i) f.push_back (fromWave (cyc2 (fn, (double) i / (frames - 1)))); add (out, name, f); };
+        auto sawf = [] (double t) { return 2.0 * (t / (2 * PI) - std::floor (t / (2 * PI))) - 1.0; };
+        const Vec pul2 = pulse (0.2);
+        add (out, "Triangle to Square", morph (tri, sq, 32));
+        add (out, "Sine to Pulse",      morph (sine, pul2, 32));
+        sweep ("Saw Stack", 64, [&] (double t, double k) { double a = 0; for (int j = 0; j < 4; ++j) a += sawf (t + j * k * 1.2); return a; });
+        { Vec hr = fromWave (cyc ([] (double t) { return std::max (std::sin (t), 0.0) * 2 - 0.6; })); add (out, "Half Wave", morph (sine, hr, 32)); }
+        sweep ("Staircase", 32, [&] (double t, double k) { const double n = 2 + 30 * k; return std::floor (sawf (t) * n * 0.5 + 0.5) / (n * 0.5); });
+        { std::vector<Vec> f; for (int i = 0; i < 64; ++i) f.push_back (pulse (0.5 * std::pow (0.04, (double) i / 63))); add (out, "Pulse Trail", f); }
+
+        sweep ("Ring Mod",   32, [] (double t, double k) { return std::sin (t) * std::sin (t * (1 + std::round (k * 15))); });
+        sweep ("Phase Distortion", 64, [&] (double t, double k) { const double p = t / (2 * PI), a = 0.5 - 0.46 * k; const double q = p < a ? 0.5 * p / a : 0.5 + 0.5 * (p - a) / (1 - a); return std::sin (2 * PI * q); });
+        sweep ("Wavefold",   64, [] (double t, double k) { double x = std::sin (t) * (1 + 6 * k); x = std::fmod (x + 1, 4.0); if (x < 0) x += 4.0; return x < 2 ? x - 1 : 3 - x; });
+        sweep ("Bit Crush",  32, [] (double t, double k) { const double l = std::max (1.0, std::round (32 * std::pow (0.06, k))); return std::round (std::sin (t) * l) / l; });
+        sweep ("FM 2 to 1",  64, [] (double t, double k) { return std::sin (t + 6 * k * std::sin (2 * t)); });
+        sweep ("FM 3 to 1",  64, [] (double t, double k) { return std::sin (t + 5 * k * std::sin (3 * t)); });
+        sweep ("Feedback FM", 64, [] (double t, double k) { double y = 0; for (int it = 0; it < 24; ++it) y = std::sin (t + 2.6 * k * y); return y; });
+        sweep ("AM Sweep",   32, [] (double t, double k) { return std::sin (t) * (1 + std::sin (t * (2 + std::round (k * 10)))) * 0.5; });
+        { std::vector<Vec> f; for (int i = 0; i < 32; ++i) { Vec a = ampSaw(); const double c = 1 + 7.0 * i / 31; for (int k = 1; k < H; ++k) a[(size_t) k] *= 0.5 + 0.5 * std::cos (2 * PI * k / c); f.push_back (frame (a)); } add (out, "Comb Saw", f); }
+
+        { std::vector<Vec> f; for (int i = 0; i < 48; ++i) { Vec a = ampSaw(); const double c = 130.0 + 2400.0 * i / 47; for (int k = 0; k <= H; ++k) a[(size_t) k] *= 0.04 + std::exp (-0.5 * std::pow ((k * 110.0 - c) / 260.0, 2.0)) * 1.5; f.push_back (frame (a)); } add (out, "Formant Sweep", f); }
+        { Vec a ((size_t) H + 1, 0.0); for (int k = 2; k <= H; k += 2) a[(size_t) k] = 1.0 / k; Vec b = a; b[1] = 1.0; std::vector<Vec> f; for (int i = 0; i < 32; ++i) { Vec c = a; c[1] = 1.0 - (double) i / 31; for (int k = 2; k <= H; k += 2) c[(size_t) k] *= std::min (1.0, (i + 1) / 32.0 * 3); f.push_back (frame (c)); } add (out, "Even Harmonics", f); }
+        { std::vector<Vec> f; for (int i = 0; i < 32; ++i) { Vec a ((size_t) H + 1, 0.0); const double pw = 2.2 * i / 31; for (int k = 1; k < H; ++k) a[(size_t) k] = std::pow ((double) k, -pw); f.push_back (frame (a)); } add (out, "Spectral Tilt", f); }
+        { std::vector<Vec> f; for (int i = 0; i < 64; ++i) { Vec a = ampSaw(); const double c = 2 + 60.0 * i / 63; for (int k = 0; k <= H; ++k) a[(size_t) k] /= std::sqrt (1 + std::pow (k / c, 8.0)); f.push_back (frame (a)); } add (out, "Filtered Saw", f); }
+        { std::vector<Vec> f; static const int P[8] = { 1, 2, 3, 5, 7, 9, 11, 14 }; for (int i = 0; i < 32; ++i) { Vec a ((size_t) H + 1, 0.0); for (int j = 0; j < 8; ++j) a[(size_t) P[j]] = std::exp (-(double) j * (0.1 + 0.5 * (1 - i / 31.0))) * (j % 2 ? 0.8 : 1.0); f.push_back (frame (a)); } add (out, "Bell Partials", f); }
+        { std::vector<Vec> f; for (int i = 0; i < 32; ++i) { Vec a ((size_t) H + 1, 0.0); const int sp = 1 + i / 4; for (int k = sp; k < H; k += sp) a[(size_t) k] = 1.0 / std::sqrt ((double) (k / sp)); f.push_back (frame (a)); } add (out, "Harmonic Comb", f); }
+        { std::vector<Vec> f; for (int i = 0; i < 48; ++i) { Vec a = ampSq(); const double c = 1 + 40.0 * i / 47; for (int k = 0; k <= H; ++k) a[(size_t) k] /= std::sqrt (1 + std::pow (k / c, 6.0)); f.push_back (frame (a)); } add (out, "Soft Square", f); }
+        {
+            uint32_t seed = 12345u; auto rnd = [&] { seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5; return (double) (seed & 0xffff) / 65535.0; };
+            std::vector<Vec> keys; for (int j = 0; j < 8; ++j) { Vec a ((size_t) H + 1, 0.0); for (int k = 1; k <= 24; ++k) a[(size_t) k] = rnd() * rnd() / std::sqrt ((double) k); keys.push_back (frame (a)); }
+            std::vector<Vec> f; for (int j = 0; j < 7; ++j) { auto m = morph (keys[(size_t) j], keys[(size_t) j + 1], 9); f.insert (f.end(), m.begin(), j == 6 ? m.end() : m.end() - 1); } add (out, "Random Spectra", f);
+            std::vector<Vec> g; Vec ph ((size_t) H + 1, 0.0); const Vec sa = ampSaw(); for (int i = 0; i < 32; ++i) { for (int k = 1; k < H; ++k) ph[(size_t) k] += (rnd() - 0.5) * 0.9; g.push_back (frame (sa, &ph)); } add (out, "Random Phases", g);
+            std::vector<Vec> h; for (int i = 0; i < 16; ++i) { std::vector<double> lv; const int n = 4 + i; for (int j = 0; j < n; ++j) lv.push_back (rnd() * 2 - 1); h.push_back (fromWave (cyc2 ([&] (double t, double) { return lv[(size_t) (std::min (0.9999, t / (2 * PI)) * n)]; }, 0))); } add (out, "Glitch Steps", h);
+            std::vector<Vec> nz; for (int i = 0; i < 16; ++i) { Vec a ((size_t) H + 1, 0.0), p ((size_t) H + 1, 0.0); for (int k = 1; k < H; ++k) { a[(size_t) k] = 1.0 / std::pow ((double) k, 0.35); p[(size_t) k] = rnd() * 2 * PI; } nz.push_back (frame (a, &p)); } add (out, "Noise Cycles", nz);
+        }
         return out;
     }
 
     // folder of a factory wavetable inside Wavetables/Factory
     juce::String factoryTableFolder (const juce::String& name)
     {
-        if (name == "PWM" || name == "Hard Sync" || name == "FM Sine" || name == "Resonant Saw") return "Modulated";
-        if (name == "Harmonics" || name == "Odd Harmonics" || name == "Organ" || name == "Vowels") return "Harmonic";
+        for (auto n : { "PWM", "Hard Sync", "FM Sine", "Resonant Saw", "Ring Mod", "Phase Distortion", "Wavefold", "Bit Crush", "FM 2 to 1", "FM 3 to 1", "Feedback FM", "AM Sweep", "Comb Saw" })
+            if (name == n) return "Modulated";
+        for (auto n : { "Harmonics", "Odd Harmonics", "Organ", "Vowels", "Formant Sweep", "Even Harmonics", "Spectral Tilt", "Filtered Saw", "Bell Partials", "Harmonic Comb", "Soft Square" })
+            if (name == n) return "Harmonic";
+        for (auto n : { "Random Spectra", "Random Phases", "Glitch Steps", "Noise Cycles" })
+            if (name == n) return "Digital";
         return "Basic";
     }
 
@@ -237,20 +280,30 @@ namespace njo
     {
         auto dir = root.getChildFile ("Wavetables").getChildFile ("Factory");
         auto marker = dir.getChildFile (".factory-2"), oldMarker = dir.getChildFile (".factory-1");
-        if (marker.existsAsFile()) return 0;
-        if (! dir.createDirectory()) return 0;
-        const bool upgrade = oldMarker.existsAsFile();   // version 1 wrote the files flat into Factory: they move into the folders, deleted ones stay deleted
-        int n = 0;
-        for (auto& t : makeFactoryWavetables())
+        // the marker says how many tables of the list were installed: later versions append tables and install only those (what you deleted stays deleted)
+        // (the first version of the marker has no number: it stood for the first 14 tables)
+        size_t covered = 0;
+        if (marker.existsAsFile())
         {
+            const auto first = marker.loadFileAsString().upToFirstOccurrenceOf ("\n", false, false).trim();
+            covered = first.containsOnly ("0123456789") && first.isNotEmpty() ? (size_t) first.getIntValue() : 14u;
+        }
+        auto tables = makeFactoryWavetables();
+        if (covered >= tables.size()) return 0;
+        if (! dir.createDirectory()) return 0;
+        const bool upgrade = oldMarker.existsAsFile() && ! marker.existsAsFile();   // version 1 wrote the files flat into Factory: they move into the folders, deleted ones stay deleted
+        int n = 0;
+        for (size_t i = covered; i < tables.size(); ++i)
+        {
+            auto& t = tables[i];
             auto d = dir.getChildFile (factoryTableFolder (t.name));
             auto f = d.getChildFile (t.name + ".wav"), old = dir.getChildFile (t.name + ".wav");
             if (! d.createDirectory() || f.existsAsFile()) continue;
             if (old.existsAsFile()) old.moveFileTo (f);
-            else if (! upgrade && writeWav (f, t.samples)) ++n;
+            else if ((! upgrade || i >= 14) && writeWav (f, t.samples)) ++n;
         }
         root.getChildFile ("Wavetables").getChildFile ("User").createDirectory();   // the place for your own files
-        marker.replaceWithText ("factory wavetables installed; delete this file to install them again\n");
+        marker.replaceWithText (juce::String ((int) tables.size()) + "\nnumber of factory wavetables installed; delete this file to install them again\n");
         return n;
     }
 

@@ -597,7 +597,7 @@ processor Eisenpuls_Synth
     input event float param1021 [[ name: "OSC 1 Warp 2 Amount", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1022 [[ name: "OSC 1 Sample Start", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1023 [[ name: "OSC 1 Sample Loop", min: 0.0, max: 1.0, init: 0.0, step: 1.0 ]];
-    input event float param1024 [[ name: "OSC 1 Terrain A", min: 0.0, max: 11.0, init: 0.0, step: 1.0 ]];
+    input event float param1024 [[ name: "OSC 1 Terrain A", min: 0.0, max: 35.0, init: 0.0, step: 1.0 ]];
     input event float param1025 [[ name: "OSC 1 Terrain Scale", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1026 [[ name: "OSC 1 Terrain Warp", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1027 [[ name: "OSC 1 Terrain Fold", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -651,7 +651,7 @@ processor Eisenpuls_Synth
     input event float param1085 [[ name: "OSC 2 Warp 2 Amount", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1086 [[ name: "OSC 2 Sample Start", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1087 [[ name: "OSC 2 Sample Loop", min: 0.0, max: 1.0, init: 0.0, step: 1.0 ]];
-    input event float param1088 [[ name: "OSC 2 Terrain A", min: 0.0, max: 11.0, init: 0.0, step: 1.0 ]];
+    input event float param1088 [[ name: "OSC 2 Terrain A", min: 0.0, max: 35.0, init: 0.0, step: 1.0 ]];
     input event float param1089 [[ name: "OSC 2 Terrain Scale", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1090 [[ name: "OSC 2 Terrain Warp", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1091 [[ name: "OSC 2 Terrain Fold", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -705,7 +705,7 @@ processor Eisenpuls_Synth
     input event float param1149 [[ name: "OSC 3 Warp 2 Amount", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1150 [[ name: "OSC 3 Sample Start", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1151 [[ name: "OSC 3 Sample Loop", min: 0.0, max: 1.0, init: 0.0, step: 1.0 ]];
-    input event float param1152 [[ name: "OSC 3 Terrain A", min: 0.0, max: 11.0, init: 0.0, step: 1.0 ]];
+    input event float param1152 [[ name: "OSC 3 Terrain A", min: 0.0, max: 35.0, init: 0.0, step: 1.0 ]];
     input event float param1153 [[ name: "OSC 3 Terrain Scale", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1154 [[ name: "OSC 3 Terrain Warp", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1155 [[ name: "OSC 3 Terrain Fold", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -759,7 +759,7 @@ processor Eisenpuls_Synth
     input event float param1213 [[ name: "OSC 4 Warp 2 Amount", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1214 [[ name: "OSC 4 Sample Start", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1215 [[ name: "OSC 4 Sample Loop", min: 0.0, max: 1.0, init: 0.0, step: 1.0 ]];
-    input event float param1216 [[ name: "OSC 4 Terrain A", min: 0.0, max: 11.0, init: 0.0, step: 1.0 ]];
+    input event float param1216 [[ name: "OSC 4 Terrain A", min: 0.0, max: 35.0, init: 0.0, step: 1.0 ]];
     input event float param1217 [[ name: "OSC 4 Terrain Scale", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1218 [[ name: "OSC 4 Terrain Warp", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1219 [[ name: "OSC 4 Terrain Fold", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -813,7 +813,7 @@ processor Eisenpuls_Synth
     input event float param1277 [[ name: "OSC 5 Warp 2 Amount", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1278 [[ name: "OSC 5 Sample Start", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1279 [[ name: "OSC 5 Sample Loop", min: 0.0, max: 1.0, init: 0.0, step: 1.0 ]];
-    input event float param1280 [[ name: "OSC 5 Terrain A", min: 0.0, max: 11.0, init: 0.0, step: 1.0 ]];
+    input event float param1280 [[ name: "OSC 5 Terrain A", min: 0.0, max: 35.0, init: 0.0, step: 1.0 ]];
     input event float param1281 [[ name: "OSC 5 Terrain Scale", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1282 [[ name: "OSC 5 Terrain Warp", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1283 [[ name: "OSC 5 Terrain Fold", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -867,7 +867,7 @@ processor Eisenpuls_Synth
     input event float param1341 [[ name: "OSC 6 Warp 2 Amount", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1342 [[ name: "OSC 6 Sample Start", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1343 [[ name: "OSC 6 Sample Loop", min: 0.0, max: 1.0, init: 0.0, step: 1.0 ]];
-    input event float param1344 [[ name: "OSC 6 Terrain A", min: 0.0, max: 11.0, init: 0.0, step: 1.0 ]];
+    input event float param1344 [[ name: "OSC 6 Terrain A", min: 0.0, max: 35.0, init: 0.0, step: 1.0 ]];
     input event float param1345 [[ name: "OSC 6 Terrain Scale", min: 0.0, max: 1.0, init: 0.5 ]];
     input event float param1346 [[ name: "OSC 6 Terrain Warp", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1347 [[ name: "OSC 6 Terrain Fold", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -4719,7 +4719,7 @@ processor Eisenpuls_Synth
     input event float param2107 [[ name: "OSC 1 Terrain Orbit Shape", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2108 [[ name: "OSC 1 Terrain Move Rate", min: 0.05, max: 20.0, init: 1.0 ]];
     input event float param2109 [[ name: "OSC 1 Terrain Move Depth", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param2110 [[ name: "OSC 1 Terrain B", min: 0.0, max: 11.0, init: 1.0, step: 1.0 ]];
+    input event float param2110 [[ name: "OSC 1 Terrain B", min: 0.0, max: 35.0, init: 1.0, step: 1.0 ]];
     input event float param2111 [[ name: "OSC 1 Terrain Morph A to B", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2112 [[ name: "OSC 1 Terrain Smooth", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param2113 [[ name: "OSC 1 Terrain Drive", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -4735,7 +4735,7 @@ processor Eisenpuls_Synth
     input event float param2123 [[ name: "OSC 2 Terrain Orbit Shape", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2124 [[ name: "OSC 2 Terrain Move Rate", min: 0.05, max: 20.0, init: 1.0 ]];
     input event float param2125 [[ name: "OSC 2 Terrain Move Depth", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param2126 [[ name: "OSC 2 Terrain B", min: 0.0, max: 11.0, init: 1.0, step: 1.0 ]];
+    input event float param2126 [[ name: "OSC 2 Terrain B", min: 0.0, max: 35.0, init: 1.0, step: 1.0 ]];
     input event float param2127 [[ name: "OSC 2 Terrain Morph A to B", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2128 [[ name: "OSC 2 Terrain Smooth", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param2129 [[ name: "OSC 2 Terrain Drive", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -4751,7 +4751,7 @@ processor Eisenpuls_Synth
     input event float param2139 [[ name: "OSC 3 Terrain Orbit Shape", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2140 [[ name: "OSC 3 Terrain Move Rate", min: 0.05, max: 20.0, init: 1.0 ]];
     input event float param2141 [[ name: "OSC 3 Terrain Move Depth", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param2142 [[ name: "OSC 3 Terrain B", min: 0.0, max: 11.0, init: 1.0, step: 1.0 ]];
+    input event float param2142 [[ name: "OSC 3 Terrain B", min: 0.0, max: 35.0, init: 1.0, step: 1.0 ]];
     input event float param2143 [[ name: "OSC 3 Terrain Morph A to B", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2144 [[ name: "OSC 3 Terrain Smooth", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param2145 [[ name: "OSC 3 Terrain Drive", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -4767,7 +4767,7 @@ processor Eisenpuls_Synth
     input event float param2155 [[ name: "OSC 4 Terrain Orbit Shape", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2156 [[ name: "OSC 4 Terrain Move Rate", min: 0.05, max: 20.0, init: 1.0 ]];
     input event float param2157 [[ name: "OSC 4 Terrain Move Depth", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param2158 [[ name: "OSC 4 Terrain B", min: 0.0, max: 11.0, init: 1.0, step: 1.0 ]];
+    input event float param2158 [[ name: "OSC 4 Terrain B", min: 0.0, max: 35.0, init: 1.0, step: 1.0 ]];
     input event float param2159 [[ name: "OSC 4 Terrain Morph A to B", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2160 [[ name: "OSC 4 Terrain Smooth", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param2161 [[ name: "OSC 4 Terrain Drive", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -4783,7 +4783,7 @@ processor Eisenpuls_Synth
     input event float param2171 [[ name: "OSC 5 Terrain Orbit Shape", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2172 [[ name: "OSC 5 Terrain Move Rate", min: 0.05, max: 20.0, init: 1.0 ]];
     input event float param2173 [[ name: "OSC 5 Terrain Move Depth", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param2174 [[ name: "OSC 5 Terrain B", min: 0.0, max: 11.0, init: 1.0, step: 1.0 ]];
+    input event float param2174 [[ name: "OSC 5 Terrain B", min: 0.0, max: 35.0, init: 1.0, step: 1.0 ]];
     input event float param2175 [[ name: "OSC 5 Terrain Morph A to B", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2176 [[ name: "OSC 5 Terrain Smooth", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param2177 [[ name: "OSC 5 Terrain Drive", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -4799,7 +4799,7 @@ processor Eisenpuls_Synth
     input event float param2187 [[ name: "OSC 6 Terrain Orbit Shape", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2188 [[ name: "OSC 6 Terrain Move Rate", min: 0.05, max: 20.0, init: 1.0 ]];
     input event float param2189 [[ name: "OSC 6 Terrain Move Depth", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param2190 [[ name: "OSC 6 Terrain B", min: 0.0, max: 11.0, init: 1.0, step: 1.0 ]];
+    input event float param2190 [[ name: "OSC 6 Terrain B", min: 0.0, max: 35.0, init: 1.0, step: 1.0 ]];
     input event float param2191 [[ name: "OSC 6 Terrain Morph A to B", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param2192 [[ name: "OSC 6 Terrain Smooth", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param2193 [[ name: "OSC 6 Terrain Drive", min: 0.0, max: 1.0, init: 0.0 ]];
@@ -64972,8 +64972,106 @@ processor Eisenpuls_Synth
 
             z *= 0.5333f;
         }
-        else
+        else if (t == 11)
             z = float (sin (tp * u + 3.0f * sin (tp * v)));
+        // TER2-BEGIN
+        else if (t == 12)
+        {   // Bessel
+            float r = sqrt ((x - 0.35f) * (x - 0.35f) + (y + 0.2f) * (y + 0.2f)); z = sin (tp * 4.0f * s * r) * exp (-1.0f * r) * 1.5f;
+        }
+        else if (t == 13)
+        {   // Sawtooth
+            float q = (u + v) * 0.5f + 0.5f; z = (q - floor (q)) * 2.0f - 1.0f;
+        }
+        else if (t == 14)
+        {   // Triangle Grid
+            float q1 = u * 0.5f + 0.25f; float q2 = v * 0.5f + 0.25f; z = (abs (2.0f * (q1 - floor (q1)) - 1.0f) + abs (2.0f * (q2 - floor (q2)) - 1.0f)) * 1.0f - 1.0f;
+        }
+        else if (t == 15)
+        {   // Hyperbola
+            z = sin (tp * 1.5f * u * v);
+        }
+        else if (t == 16)
+        {   // Rose
+            float r = sqrt (x * x + y * y); z = cos (5.0f * atan2 (y, x)) * (1.0f - 0.5f * r) * sin (tp * 0.5f * s * r + 1.5708f);
+        }
+        else if (t == 17)
+        {   // Galaxy
+            float r = sqrt (x * x + y * y); z = sin (2.0f * atan2 (y, x) - tp * 1.5f * s * r) * (1.0f - 0.4f * r);
+        }
+        else if (t == 18)
+        {   // Moire
+            float d1 = sqrt ((x - 0.3f) * (x - 0.3f) + y * y); float d2 = sqrt ((x + 0.3f) * (x + 0.3f) + y * y); z = sin (tp * 4.0f * s * d1) * sin (tp * 4.0f * s * d2);
+        }
+        else if (t == 19)
+        {   // Plasma
+            z = (sin (tp * u) + sin (tp * v) + sin (tp * (u + v)) + sin (tp * sqrt (u * u + v * v))) * 0.25f;
+        }
+        else if (t == 20)
+        {   // Crosshatch
+            z = tanh (2.5f * (sin (tp * u) + sin (tp * v)));
+        }
+        else if (t == 21)
+        {   // Ridges
+            z = 1.0f - 2.0f * abs (sin (tp * 0.75f * u + 1.5f * sin (tp * 0.5f * v)));
+        }
+        else if (t == 22)
+        {   // Pinch
+            z = sin (tp * 1.5f * u / (0.5f + abs (v)));
+        }
+        else if (t == 23)
+        {   // Terraces
+            float q = sin (tp * u) * 0.5f + sin (tp * v) * 0.5f; z = floor (q * 3.0f + 0.5f) / 3.0f;
+        }
+        else if (t == 24)
+        {   // Chirp Lens
+            z = sin (tp * ((u - 0.3f) * (u - 0.3f) + (v + 0.2f) * (v + 0.2f)) * 3.0f);
+        }
+        else if (t == 25)
+        {   // Beats
+            z = 0.5f * (sin (tp * 4.0f * u + sin (tp * v)) + sin (tp * 4.3f * u));
+        }
+        else if (t == 26)
+        {   // Fold Field
+            z = sin (tp * (u + 0.5f * sin (tp * v))) * sin (tp * (v + 0.5f * sin (tp * u)));
+        }
+        else if (t == 27)
+        {   // Squares
+            z = clamp (8.0f * sin (tp * 0.5f * u) * sin (tp * 0.5f * v), -1.0f, 1.0f);
+        }
+        else if (t == 28)
+        {   // Lattice Fold
+            z = sin (tp * (abs (u) + abs (v))) * cos (tp * (abs (u) - abs (v)));
+        }
+        else if (t == 29)
+        {   // Chaos
+            z = sin (5.0f * sin (tp * u + 1.0f) + 5.0f * sin (tp * v + 2.0f));
+        }
+        else if (t == 30)
+        {   // Harmonic Sum
+            z = (sin (tp * u) + 0.5f * sin (2.0f * tp * u) + 0.33f * sin (3.0f * tp * u)) * cos (tp * 0.5f * v) * 0.7f;
+        }
+        else if (t == 31)
+        {   // Vortex
+            float r = sqrt (x * x + y * y); z = sin (4.0f * (atan2 (y, x) + 2.0f * s * r));
+        }
+        else if (t == 32)
+        {   // Square Rings
+            float q = max (abs (u), abs (v)); z = sin (tp * 1.5f * q);
+        }
+        else if (t == 33)
+        {   // Wave Packet
+            z = 2.0f * exp (-3.0f * (u * u + v * v)) * sin (tp * 3.0f * u + tp * 2.0f * v);
+        }
+        else if (t == 34)
+        {   // Zigzag
+            float q1 = v * 1.0f + 0.25f; float q2 = u * 0.5f + 0.5f * (abs (2.0f * (q1 - floor (q1)) - 1.0f)) + 0.25f; z = abs (2.0f * (q2 - floor (q2)) - 1.0f) * 2.0f - 1.0f;
+        }
+        else
+        {   // Rosette
+            z = (sin (tp * 2.0f * u) * cos (tp * 3.0f * v) + 0.5f * sin (tp * 5.0f * (u + v))) * 0.66f;
+        }
+        // TER2-END
 
         return clamp (z, -1.0f, 1.0f);
     }
@@ -65037,9 +65135,9 @@ processor Eisenpuls_Synth
         if (morph < 0.001f)
             z = terFn (tA, x, y, s);
         else if (morph > 0.999f)
-            z = terFn (clamp (int (terq (o, 10) + 0.5f), 0, 11), x, y, s);
+            z = terFn (clamp (int (terq (o, 10) + 0.5f), 0, 35), x, y, s);
         else
-            z = terFn (tA, x, y, s) * (1.0f - morph) + terFn (clamp (int (terq (o, 10) + 0.5f), 0, 11), x, y, s) * morph;
+            z = terFn (tA, x, y, s) * (1.0f - morph) + terFn (clamp (int (terq (o, 10) + 0.5f), 0, 35), x, y, s) * morph;
 
         if (fold > 0.001f)
             z = z * (1.0f - fold) + fold * float (sin (z * (1.0f + 4.0f * fold) * 1.5708f));
@@ -74562,7 +74660,7 @@ processor Eisenpuls_Synth
                     }
                     else if (ty == 2)
                     {
-                        sL = terStep (i, o, freq / sr, pm + pdPm, clamp (int (op.at (ob + 24) + 0.5f), 0, 11),
+                        sL = terStep (i, o, freq / sr, pm + pdPm, clamp (int (op.at (ob + 24) + 0.5f), 0, 35),
                                       clamp (op.at (ob + 25) + vmod.at (dB + 3) * 0.5f, 0.0f, 1.0f),
                                       clamp (op.at (ob + 26) + vmod.at (dB + 4) * 0.5f, 0.0f, 1.0f),
                                       clamp (op.at (ob + 27) + vmod.at (dB + 5) * 0.5f, 0.0f, 1.0f));

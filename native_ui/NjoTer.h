@@ -30,6 +30,7 @@ namespace njo::ter
     inline double terrain (int t, double x, double y, double s)
     {
         const double u = x * s, v = y * s, tp = 6.283185307179586, r = std::sqrt (x * x + y * y);
+        auto cl2 = [] (double a, double lo, double hi) { return a < lo ? lo : (a > hi ? hi : a); };
         auto cl = [] (double a) { return a < -1.0 ? -1.0 : (a > 1.0 ? 1.0 : a); };
         double z = 0.0;
         switch (t)
@@ -45,7 +46,32 @@ namespace njo::ter
             case 8: z = (std::cos (tp * u) + std::cos (tp * v)) * 0.5; break;
             case 9: { auto g = [&] (double a, double b) { return std::exp (-((u - a) * (u - a) + (v - b) * (v - b)) * 6.0); }; z = (g (0.5, 0.5) - g (-0.5, 0.5) + g (-0.5, -0.5) - g (0.5, -0.5)) * 1.6; break; }
             case 10: { double a = 1.0; for (int k = 0; k < 4; ++k) { z += std::sin (tp * a * u + k * 1.7) * std::sin (tp * a * v + k * 0.9) / a; a *= 2.0; } z *= 0.5333; break; }
-            default: z = std::sin (tp * u + 3.0 * std::sin (tp * v)); break;
+            case 11: z = std::sin (tp * u + 3.0 * std::sin (tp * v)); break;
+            // TER2: terrains 12.. (tools/osc/build_ter2.py)
+            case 12: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; float r = sqrt ((x - 0.35f) * (x - 0.35f) + (y + 0.2f) * (y + 0.2f)); z = sin (tp * 4.0f * s * r) * exp (-1.0f * r) * 1.5f; break; }
+            case 13: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; float q = (u + v) * 0.5f + 0.5f; z = (q - floor (q)) * 2.0f - 1.0f; break; }
+            case 14: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; float q1 = u * 0.5f + 0.25f; float q2 = v * 0.5f + 0.25f; z = (abs (2.0f * (q1 - floor (q1)) - 1.0f) + abs (2.0f * (q2 - floor (q2)) - 1.0f)) * 1.0f - 1.0f; break; }
+            case 15: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = sin (tp * 1.5f * u * v); break; }
+            case 16: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; float r = sqrt (x * x + y * y); z = cos (5.0f * atan2 (y, x)) * (1.0f - 0.5f * r) * sin (tp * 0.5f * s * r + 1.5708f); break; }
+            case 17: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; float r = sqrt (x * x + y * y); z = sin (2.0f * atan2 (y, x) - tp * 1.5f * s * r) * (1.0f - 0.4f * r); break; }
+            case 18: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; float d1 = sqrt ((x - 0.3f) * (x - 0.3f) + y * y); float d2 = sqrt ((x + 0.3f) * (x + 0.3f) + y * y); z = sin (tp * 4.0f * s * d1) * sin (tp * 4.0f * s * d2); break; }
+            case 19: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = (sin (tp * u) + sin (tp * v) + sin (tp * (u + v)) + sin (tp * sqrt (u * u + v * v))) * 0.25f; break; }
+            case 20: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = tanh (2.5f * (sin (tp * u) + sin (tp * v))); break; }
+            case 21: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = 1.0f - 2.0f * abs (sin (tp * 0.75f * u + 1.5f * sin (tp * 0.5f * v))); break; }
+            case 22: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = sin (tp * 1.5f * u / (0.5f + abs (v))); break; }
+            case 23: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; float q = sin (tp * u) * 0.5f + sin (tp * v) * 0.5f; z = floor (q * 3.0f + 0.5f) / 3.0f; break; }
+            case 24: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = sin (tp * ((u - 0.3f) * (u - 0.3f) + (v + 0.2f) * (v + 0.2f)) * 3.0f); break; }
+            case 25: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = 0.5f * (sin (tp * 4.0f * u + sin (tp * v)) + sin (tp * 4.3f * u)); break; }
+            case 26: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = sin (tp * (u + 0.5f * sin (tp * v))) * sin (tp * (v + 0.5f * sin (tp * u))); break; }
+            case 27: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = cl2 (8.0f * sin (tp * 0.5f * u) * sin (tp * 0.5f * v), -1.0f, 1.0f); break; }
+            case 28: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = sin (tp * (abs (u) + abs (v))) * cos (tp * (abs (u) - abs (v))); break; }
+            case 29: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = sin (5.0f * sin (tp * u + 1.0f) + 5.0f * sin (tp * v + 2.0f)); break; }
+            case 30: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = (sin (tp * u) + 0.5f * sin (2.0f * tp * u) + 0.33f * sin (3.0f * tp * u)) * cos (tp * 0.5f * v) * 0.7f; break; }
+            case 31: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; float r = sqrt (x * x + y * y); z = sin (4.0f * (atan2 (y, x) + 2.0f * s * r)); break; }
+            case 32: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; float q = max (abs (u), abs (v)); z = sin (tp * 1.5f * q); break; }
+            case 33: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = 2.0f * exp (-3.0f * (u * u + v * v)) * sin (tp * 3.0f * u + tp * 2.0f * v); break; }
+            case 34: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; float q1 = v * 1.0f + 0.25f; float q2 = u * 0.5f + 0.5f * (abs (2.0f * (q1 - floor (q1)) - 1.0f)) + 0.25f; z = abs (2.0f * (q2 - floor (q2)) - 1.0f) * 2.0f - 1.0f; break; }
+            default: { using std::sin; using std::cos; using std::exp; using std::tanh; using std::abs; using std::sqrt; using std::atan2; using std::floor; using std::max; z = (sin (tp * 2.0f * u) * cos (tp * 3.0f * v) + 0.5f * sin (tp * 5.0f * (u + v))) * 0.66f; break; }
         }
         return cl (z);
     }

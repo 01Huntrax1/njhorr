@@ -680,7 +680,7 @@ namespace njo
             {
                 // Wave Terrain: one cycle of the output along the orbit (the DSP's terrain formulas)
                 auto V = [&] (const char* key) { return ctx.get (ter::terId (o, ter::key (key))); };
-                const int tt = juce::jlimit (0, 11, juce::roundToInt (pv ("tterr"))), tb = juce::jlimit (0, 11, juce::roundToInt (V ("tterr2")));
+                const int tt = juce::jlimit (0, 35, juce::roundToInt (pv ("tterr"))), tb = juce::jlimit (0, 35, juce::roundToInt (V ("tterr2")));
                 const double sc = 0.25 * std::pow (16.0, (double) pv ("tscale")), wp = pv ("twarp"), fo = pv ("tfold"), mo = V ("tmorph"), tp = 6.283185307179586;
                 const double shp = V ("tshape"), ex = 1.0 - 0.75 * shp, rot = tp * V ("trot"), ph0 = tp * V ("tphase");
                 auto sp = [&] (double q) { return shp > 0.001 ? (q < 0 ? -std::pow (-q, ex) : std::pow (q, ex)) : q; };

@@ -13,7 +13,7 @@ FILTER_TYPES = ["LP24", "LP12", "HP12", "BP12", "LP6", "LP18", "HP6", "HP18", "H
     "MG Low 6", "MG Low 12", "MG Low 18", "MG Low 24", "Flange+", "Flange-"]
 DIST_TYPES = ["Off", "Soft", "Tube", "Hard", "Fold", "Sine", "Crunch", "Wavedistortion"]
 SRC_TYPES = ["Wavetable", "Sampler", "Wave Terrain", "Physical", "Alpha Juno", "Kick", "Waveguide", "JP-8080", "Granular", "Additive", "Modal Drum", "Spectral", "SoundFont", "Bagpipe", "Swarm"]
-TERRAINS = ["Sine Product", "Ripples", "Saddle", "Chebyshev", "Checker", "Spiral", "Diamond", "Interference", "Lattice", "Bumps", "Fractal", "Twist"]
+TERRAINS = ["Sine Product", "Ripples", "Saddle", "Chebyshev", "Checker", "Spiral", "Diamond", "Interference", "Lattice", "Bumps", "Fractal", "Twist", "Bessel", "Sawtooth", "Triangle Grid", "Hyperbola", "Rose", "Galaxy", "Moire", "Plasma", "Crosshatch", "Ridges", "Pinch", "Terraces", "Chirp Lens", "Beats", "Fold Field", "Squares", "Lattice Fold", "Chaos", "Harmonic Sum", "Vortex", "Square Rings", "Wave Packet", "Zigzag", "Rosette"]
 WF_LAWS = ["Linear", "Bipolar", "dB"]
 PHY_MODELS = ["String", "Beam", "Squared", "Membrane", "Plate", "Drumhead", "Marimba", "Open Tube", "Closed Tube"]
 # order of the three pre-matrix stages (F = filter, D = distortion, R = resonator); index = stage order table row in the DSP
@@ -48,7 +48,7 @@ PARAMS = [
  (21, "w2a",    "Warp 2 Amount", "Warp 2 Amt",0, 1, 0.5, "", "sld", None),
  (22, "sstart", "Sample Start",  "Start",     0, 1, 0, "", "sld", None),
  (23, "sloop",  "Sample Loop",   "Loop",      0, 1, 0, "", "btn", ["Off", "On"]),
- (24, "tterr",   "Terrain A",     "Terrain",   0, 11, 0, "", "sel", TERRAINS),
+ (24, "tterr",   "Terrain A",     "Terrain",   0, 35, 0, "", "sel", TERRAINS),
  (25, "tscale",  "Terrain Scale", "Scale",     0, 1, 0.5, "", "sld", None),   # 0.25 .. 4 times the terrain's features (exponential)
  (26, "twarp",   "Terrain Warp",  "Warp",      0, 1, 0, "", "sld", None),
  (27, "tfold",   "Terrain Fold",  "Fold",      0, 1, 0, "", "sld", None),
@@ -200,7 +200,7 @@ TER = [
  (7,  "tshape",  "Terrain Orbit Shape",    "Shape",       0, 1, 0.0, "", "sld", None),
  (8,  "tmrate",  "Terrain Move Rate",      "Move Rate",   0.05, 20, 1.0, "Hz", "sld", None),
  (9,  "tmdep",   "Terrain Move Depth",     "Move Depth",  0, 1, 0.0, "", "sld", None),
- (10, "tterr2",  "Terrain B",              "Terrain B",   0, 11, 1, "", "sel", TERRAINS),
+ (10, "tterr2",  "Terrain B",              "Terrain B",   0, 35, 1, "", "sel", TERRAINS),
  (11, "tmorph",  "Terrain Morph A to B",   "Morph",       0, 1, 0.0, "", "sld", None),
  (12, "tsmooth", "Terrain Smooth",         "Smooth",      0, 1, 0.3, "", "sld", None),
  (13, "tdrive",  "Terrain Drive",          "Drive",       0, 1, 0.0, "", "sld", None),

@@ -399,7 +399,7 @@ def TP(o, key, v):
         if q[1] == key: return (L.ter_id(o, q[0]), v)
     return P(o, key, v)   # the macro knobs are slot parameters: tterr / tscale / twarp / tfold
 TBASE = [P(0, "type", 2), P(0, "level", 0.8), FOFF(0)]
-for t in range(12):
+for t in range(len(L.TERRAINS)):
     a = render(TBASE + [P(0, "tterr", t)], note=57, hold=0.6, tail=0.2, tag="ter%d" % t)
     good = np.isfinite(a).all() and rms(a[int(0.05 * RATE):int(0.6 * RATE)]) > 1e-3 and np.abs(a).max() < 4
     check("Wave Terrain %s sounds and stays finite" % L.TERRAINS[t], good, "rms %.3f peak %.2f" % (rms(a), np.abs(a).max()))
@@ -407,6 +407,9 @@ def period_freq(x):   # fundamental from the autocorrelation
     x = x.astype(np.float64) - np.mean(x); n = len(x); ac = np.fft.irfft(np.abs(np.fft.rfft(x, 2 * n)) ** 2)[:n]
     lo, hi = int(RATE / 1500), int(RATE / 100); k = lo + int(np.argmax(ac[lo:hi])); return RATE / k
 a = render(TBASE + [P(0, "tterr", 7)], note=69, tag="terpitch")
+for t in (12, 20, 35):   # the new terrains (build_ter2.py) keep the pitch too
+    ft = period_freq(seg(render(TBASE + [P(0, "tterr", t)], note=69, hold=0.6, tail=0.2, tag="terp%d" % t))[:, 0])
+    check("Wave Terrain %s follows the keyboard pitch" % L.TERRAINS[t], abs(ft - 440) < 8, "%.1f" % ft)
 check("Wave Terrain follows the keyboard pitch (A4)", abs(period_freq(seg(a)[:, 0]) - 440) < 6, "%.1f" % period_freq(seg(a)[:, 0]))
 
 # ---------------------------------------------------------------- physical modelling slot
