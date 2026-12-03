@@ -12,7 +12,7 @@ FILTER_TYPES = ["LP24", "LP12", "HP12", "BP12", "LP6", "LP18", "HP6", "HP18", "H
     "Peak", "LowShelf", "HighShelf", "Allpass", "Ladder", "Diode", "Acid", "Dirty LP", "Comb+", "Comb-", "Phaser", "Vowel",
     "MG Low 6", "MG Low 12", "MG Low 18", "MG Low 24", "Flange+", "Flange-"]
 DIST_TYPES = ["Off", "Soft", "Tube", "Hard", "Fold", "Sine", "Crunch", "Wavedistortion"]
-SRC_TYPES = ["Wavetable", "Sampler", "Wave Terrain", "Physical", "Alpha Juno", "Kick", "Waveguide", "JP-8080", "Granular", "Additive", "Modal Drum", "Spectral", "SoundFont", "Bagpipe", "Swarm"]
+SRC_TYPES = ["Wavetable", "Sampler", "Wave Terrain", "", "Alpha Juno", "Kick", "", "JP-8080", "Granular", "Additive", "", "Spectral", "SoundFont", "Bagpipe", "Swarm"]
 TERRAINS = ["Sine Product", "Ripples", "Saddle", "Chebyshev", "Checker", "Spiral", "Diamond", "Interference", "Lattice", "Bumps", "Fractal", "Twist", "Bessel", "Sawtooth", "Triangle Grid", "Hyperbola", "Rose", "Galaxy", "Moire", "Plasma", "Crosshatch", "Ridges", "Pinch", "Terraces", "Chirp Lens", "Beats", "Fold Field", "Squares", "Lattice Fold", "Chaos", "Harmonic Sum", "Vortex", "Square Rings", "Wave Packet", "Zigzag", "Rosette"]
 WF_LAWS = ["Linear", "Bipolar", "dB"]
 PHY_MODELS = ["String", "Beam", "Squared", "Membrane", "Plate", "Drumhead", "Marimba", "Open Tube", "Closed Tube"]

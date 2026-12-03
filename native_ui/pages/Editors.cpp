@@ -586,7 +586,7 @@ namespace njo
             auto b = owner.getLocalBounds().reduced (12, 8);
             auto head = b.removeFromTop (28);
             closeBtn->setBounds (head.removeFromRight (80).reduced (0, 2));
-            const bool phy = ctx.get (oscId (os, oscKey ("type"))) > 2.5f && ctx.get (oscId (os, oscKey ("type"))) < 3.5f;
+            const bool phy = false;   // the Physical source is gone: only the resonator stage (set 2) is edited
             tabA->setVisible (phy); tabB->setVisible (phy);
             head.removeFromRight (10); tabB->setBounds (head.removeFromRight (110).reduced (0, 2)); head.removeFromRight (4); tabA->setBounds (head.removeFromRight (110).reduced (0, 2));
             tabA->accent = set == 0; tabB->accent = set == 1;

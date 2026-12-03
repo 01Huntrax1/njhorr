@@ -2,11 +2,9 @@
 #include "../pages/InspPanel.h"
 #include "../NjoEq.h"
 #include "../NjoTer.h"
-#include "../NjoWg.h"
 #include "../NjoJp.h"
 #include "../NjoGr.h"
 #include "../NjoAd.h"
-#include "../NjoDk.h"
 #include "../NjoSp.h"
 #include "../NjoShaper.h"
 #include "../NjoKick.h"
@@ -80,10 +78,6 @@ int main (int argc, char** argv)
         for (int sl = 0; sl < 3; ++sl) { cx.set (8000 + 16 * sl, (float) (sl == 0 ? 1 : (sl == 1 ? 6 : 24))); cx.set (8000 + 16 * sl + 1, 1.0f); cx.set (8000 + 16 * sl + 2, 0.7f); } cx.set (8000 + 16 + 4, 0.4f); cx.set (8000 + 16 + 3, 2.0f); for (int k = 0; k < 3; ++k) cx.set (8256 + k, (float) ((k + 1) % 3)); ed.setSynthPage (njo::OscPage::fxPageOf (cx, 0)); pump(); save (ed, dir.getChildFile ("oscfx_rack.png"), scale);
         cx.set (njo::oscId (0, njo::oscKey ("dtype")), 7.0f); ed.setSynthPage (15); pump(); save (ed, dir.getChildFile ("dist_wd.png"), scale);
         cx.set (njo::oscId (0, njo::oscKey ("dtype")), 0.0f);
-        // Physical source
-        cx.set (njo::oscId (0, njo::oscKey ("type")), 3.0f); cx.set (njo::phys::phyId (0, njo::phys::key ("phmodA")), 6.0f); cx.set (njo::phys::phyId (0, njo::phys::key ("phmodB")), 3.0f);
-        ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_phys.png"), scale);
-        // Juno DCO source
         cx.set (njo::oscId (0, njo::oscKey ("type")), 4.0f); cx.set (njo::phys::phyId (0, njo::phys::key ("jpulse")), 0.7f); cx.set (njo::phys::phyId (0, njo::phys::key ("jwidth")), 0.3f);
         cx.set (njo::phys::phyId (0, njo::phys::key ("jpwm")), 0.4f); cx.set (njo::phys::phyId (0, njo::phys::key ("jsub")), 0.5f); cx.set (njo::phys::phyId (0, njo::phys::key ("jsaw")), 0.8f); cx.set (njo::phys::phyId (0, njo::phys::key ("jstype")), 1.0f); cx.set (njo::phys::phyId (0, njo::phys::key ("jbtype")), 3.0f); cx.set (njo::phys::phyId (0, njo::phys::key ("jstype")), 1.0f); cx.set (njo::phys::phyId (0, njo::phys::key ("jbtype")), 3.0f);
         ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_juno.png"), scale);
@@ -95,12 +89,6 @@ int main (int argc, char** argv)
         cx.set (njo::oscId (0, njo::oscKey ("twarp")), 0.3f); cx.set (njo::ter::terId (0, njo::ter::key ("tratio")), 3.0f); cx.set (njo::ter::terId (0, njo::ter::key ("tcx")), 0.2f);
         ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_terrain.png"), scale);
         cx.set (njo::oscId (0, njo::oscKey ("type")), 1.0f); ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_sampler.png"), scale);
-        // Waveguide source: the drum model and the bowed string
-        cx.set (njo::oscId (0, njo::oscKey ("type")), 6.0f); cx.set (njo::wg::wgId (0, njo::wg::key ("wmodel")), 4.0f); cx.set (njo::wg::wgId (0, njo::wg::key ("wsnare")), 0.4f); cx.set (njo::wg::wgId (0, njo::wg::key ("wglide")), 0.6f);
-        ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_waveguide_drum.png"), scale);
-        cx.set (njo::wg::wgId (0, njo::wg::key ("wmodel")), 1.0f);
-        ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_waveguide_bowed.png"), scale);
-        // JP-8080 source: Super Saw and Feedback Osc
         cx.set (njo::oscId (0, njo::oscKey ("type")), 7.0f); cx.set (njo::jp::jpId (0, njo::jp::key ("jpwave")), 6.0f);
         ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_jp_supersaw.png"), scale);
         cx.set (njo::jp::jpId (0, njo::jp::key ("jpwave")), 7.0f); cx.set (njo::jp::jpId (0, njo::jp::key ("jpfb")), 0.8f);
@@ -110,10 +98,6 @@ int main (int argc, char** argv)
         ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_additive.png"), scale);
         cx.set (njo::oscId (0, njo::oscKey ("type")), 8.0f);
         ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_granular.png"), scale);
-        // Modal Drum
-        cx.set (njo::oscId (0, njo::oscKey ("type")), 10.0f); cx.set (njo::dk::dkId (0, njo::dk::key ("dsnare")), 0.6f); cx.set (njo::dk::dkId (0, njo::dk::key ("dsym")), 0.4f);
-        ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_modaldrum.png"), scale);
-        // Spectral: Spectrum mode (formant curve) and Resynth
         cx.set (njo::oscId (0, njo::oscKey ("type")), 11.0f); cx.set (njo::sp::spId (0, njo::sp::key ("smode")), 1.0f); cx.set (njo::sp::spId (0, njo::sp::key ("smorph")), 0.5f); cx.set (njo::sp::spId (0, njo::sp::key ("spos2")), 0.8f);
         ed.setSynthPage (0); pump(); save (ed, dir.getChildFile ("osc1_spectral_spectrum.png"), scale);
         cx.set (njo::sp::spId (0, njo::sp::key ("smode")), 0.0f);
@@ -136,9 +120,6 @@ int main (int argc, char** argv)
         cx.set (njo::oscId (0, njo::oscKey ("dtype")), 7.0f);
         ed.setSynthPage (15); pump();
         if (auto* t = findComp<njo::TableEditor> (ed, "tableEditor")) { t->open(); pump(); save (ed, dir.getChildFile ("edit_wd.png"), scale); t->setVisible (false); }
-        cx.set (njo::oscId (0, njo::oscKey ("type")), 3.0f);
-        ed.setSynthPage (0); pump();
-        if (auto* m = findComp<njo::ModeEditor> (ed, "modeEditor")) { m->open (1); pump(); save (ed, dir.getChildFile ("edit_modes.png"), scale); m->setVisible (false); }
         cx.set (njo::oscId (0, njo::oscKey ("type")), 0.0f); cx.set (njo::oscId (0, njo::oscKey ("ftype")), 0.0f); cx.set (njo::oscId (0, njo::oscKey ("dtype")), 0.0f);
     }
     ed.setSynthPage (0); ed.setStripTab (1); pump (); save (ed, dir.getChildFile ("frq_strip.png"), scale); ed.setStripTab (0);

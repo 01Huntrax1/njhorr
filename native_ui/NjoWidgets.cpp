@@ -251,10 +251,12 @@ namespace njo
     void SelectWidget::mouseDown (const juce::MouseEvent&)
     {
         juce::PopupMenu m;
-        size_t gi = 0;
+        size_t gi = 0; juce::String header;   // an empty name is a removed entry: it is not shown, and a section header only when something follows it
         for (int i = 0; i < names.size(); ++i)
         {
-            while (gi < groups.size() && groups[gi].first == i) { if (groups[gi].second.isNotEmpty()) m.addSectionHeader (groups[gi].second); ++gi; }
+            while (gi < groups.size() && groups[gi].first == i) { header = groups[gi].second; ++gi; }
+            if (names[i].isEmpty()) continue;
+            if (header.isNotEmpty()) { m.addSectionHeader (header); header = {}; }
             m.addItem (i + 1, names[i], true, juce::roundToInt (val - sp->min) == i);
         }
         auto self = juce::Component::SafePointer<SelectWidget> (this);

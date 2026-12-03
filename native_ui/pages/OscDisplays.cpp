@@ -3,11 +3,9 @@
 #include "../NjoPhys.h"
 #include "../NjoKick.h"
 #include "../NjoTer.h"
-#include "../NjoWg.h"
 #include "../NjoJp.h"
 #include "../NjoGr.h"
 #include "../NjoAd.h"
-#include "../NjoDk.h"
 #include "../NjoSp.h"
 #include "../NjoBp.h"
 #include "../NjoSw.h"
@@ -218,9 +216,8 @@ namespace njo
         if (num >= phys::PHY_BASE + phys::PHY_STRIDE * o && num < phys::PHY_BASE + phys::PHY_STRIDE * (o + 1)) { repaint(); return; }
         if (num >= kick::KICK_BASE + kick::KICK_STRIDE * o && num < kick::KICK_BASE + kick::KICK_STRIDE * (o + 1)) { repaint(); return; }
         if (num >= ter::TER_BASE + ter::TER_STRIDE * o && num < ter::TER_BASE + ter::TER_STRIDE * (o + 1)) { repaint(); return; }
-        if (num >= wg::WG_BASE + wg::WG_STRIDE * o && num < wg::WG_BASE + wg::WG_STRIDE * (o + 1)) { repaint(); return; }
         if (num >= jp::JP_BASE + jp::JP_STRIDE * o && num < jp::JP_BASE + jp::JP_STRIDE * (o + 1)) { repaint(); return; }
-        if ((num >= gr::GR_BASE + gr::GR_STRIDE * o && num < gr::GR_BASE + gr::GR_STRIDE * (o + 1)) || (num >= ad::AD_BASE + ad::AD_STRIDE * o && num < ad::AD_BASE + ad::AD_STRIDE * (o + 1)) || (num >= dk::DK_BASE + dk::DK_STRIDE * o && num < dk::DK_BASE + dk::DK_STRIDE * (o + 1)) || (num >= sp::SP_BASE + sp::SP_STRIDE * o && num < sp::SP_BASE + sp::SP_STRIDE * (o + 1)) || (num >= sf::SF_BASE + sf::SF_STRIDE * o && num < sf::SF_BASE + sf::SF_STRIDE * (o + 1))) { repaint(); return; }
+        if ((num >= gr::GR_BASE + gr::GR_STRIDE * o && num < gr::GR_BASE + gr::GR_STRIDE * (o + 1)) || (num >= ad::AD_BASE + ad::AD_STRIDE * o && num < ad::AD_BASE + ad::AD_STRIDE * (o + 1)) || (num >= sp::SP_BASE + sp::SP_STRIDE * o && num < sp::SP_BASE + sp::SP_STRIDE * (o + 1)) || (num >= sf::SF_BASE + sf::SF_STRIDE * o && num < sf::SF_BASE + sf::SF_STRIDE * (o + 1))) { repaint(); return; }
         if (num >= wt::wtId (o, 0) && num < wt::wtId (o, 0) + wt::WT_STRIDE) { repaint(); return; }   // Warp 3 (mode, amount) lives in the wavetable parameter block
         int k = num - oscId (o, 0);
         if (k < 0 || k >= OSC_STRIDE) return;
@@ -438,26 +435,6 @@ namespace njo
                 g.setColour (juce::Colour (0xffff3e30)); g.strokePath (p, juce::PathStrokeType (1.5f));
                 info = juce::String ("SPECTRUM / ") + juce::String (juce::roundToInt (c1)) + " HZ" + (m > 0.01 ? " > " + juce::String (juce::roundToInt (c2)) + " HZ" : juce::String());
             }
-            else if (type == 10)
-            {
-                // Modal Drum: the first 300 ms of the batter head modes (110 Hz) with the damping of Decay / Head Tone
-                auto V = [&] (const char* key) { return ctx.get (dk::dkId (o, dk::key (key))); };
-                static const double R[12] = { 1, 1.594, 2.136, 2.296, 2.653, 2.918, 3.156, 3.501, 3.6, 3.652, 4.06, 4.231 };
-                const double t60 = 0.05 * std::pow (160.0, (double) V ("ddecay")), it = 1.0 - V ("dtone"), T = 0.3;
-                juce::Path p; const int Wp = (int) W;
-                for (int x = 0; x < Wp; ++x)
-                {
-                    const double t = (double) x / W * T; double y = 0;
-                    for (int k = 0; k < 12; ++k)
-                        y += std::sin (6.283185307 * 110.0 * R[k] * t * (1.0 + 0.3 * V ("dtens") * std::exp (-t * 20.0))) * std::exp (-t * 6.9 / std::max (0.01, t60 * std::pow (R[k], -2.0 * it))) / (1.0 + 0.35 * k);
-                    y = juce::jlimit (-1.0, 1.0, y * 0.35);
-                    const float py = H / 2 - (float) y * (H / 2 - 4);
-                    if (x == 0) p.startNewSubPath ((float) x, py); else p.lineTo ((float) x, py);
-                }
-                g.setColour (juce::Colour (0xffff3e30));
-                g.strokePath (p, juce::PathStrokeType (1.5f));
-                info = juce::String ("MODAL DRUM / T60 ") + juce::String (t60, 2) + " S" + (V ("dsnare") > 0.01f ? " / SNARE" : "") + (V ("dsym") > 0.01f ? " / SYMPATHETIC" : "");
-            }
             else if (type == 9)
             {
                 // Additive: one cycle of the two morphed spectra (the partials of the DSP at 110 Hz)
@@ -558,31 +535,6 @@ namespace njo
                 static const char* names[] = { "SAW", "SQUARE", "TRIANGLE", "SINE", "NOISE", "SPECTRUM", "SUPER SAW", "FEEDBACK OSC", "TRI MOD" };
                 info = juce::String ("JP-8080 / ") + names[wv];
             }
-            else if (type == 6)
-            {
-                // Waveguide: the sound's envelope (decay or bow / breath attack) over its first seconds, a 110 Hz sketch of the model
-                auto V = [&] (const char* key) { return ctx.get (wg::wgId (o, wg::key (key))); };
-                const int md = juce::jlimit (0, 16, juce::roundToInt (V ("wmodel")));
-                const float t60 = 0.05f * std::pow (400.0f, V ("wdecay")), T = juce::jlimit (0.3f, 2.5f, t60 * 1.2f);
-                const bool sustained = md == 1 || md == 2 || (md >= 8 && md <= 13 && md != 14);
-                const float atk = 0.005f * std::pow (200.0f, V ("watk"));
-                juce::Path p, env;
-                double ph = 0.0; const int Wp = (int) W;
-                for (int x = 0; x < Wp; ++x)
-                {
-                    const float t = (float) x / W * T;
-                    const float a = sustained ? 1.0f - std::exp (-t / atk) : std::exp (-t * 6.9f / t60);
-                    ph += 110.0 * (1.0 + (md == 4 || md == 14 ? 0.5 * V ("wglide") * a : 0.0)) * (double) T / W;
-                    const float y = (float) std::sin (6.2831853 * ph) * a * 0.7f;
-                    const float py = H / 2 - y * (H / 2 - 4), ey = H / 2 - a * 0.7f * (H / 2 - 4);
-                    if (x == 0) { p.startNewSubPath ((float) x, py); env.startNewSubPath ((float) x, ey); } else { p.lineTo ((float) x, py); env.lineTo ((float) x, ey); }
-                }
-                g.setColour (juce::Colour (0xffff3e30).withAlpha (0.35f));
-                g.strokePath (env, juce::PathStrokeType (1.0f));
-                g.setColour (juce::Colour (0xffff3e30));
-                g.strokePath (p, juce::PathStrokeType (1.5f));
-                info = juce::String ("WAVEGUIDE / ") + juce::String (wg::modelName (md)).toUpperCase() + " / T60 " + juce::String (t60, 2) + " S";
-            }
             else if (type == 5)
             {
                 // the body of the kick: pitch fall and decay over 250 ms at a 60 Hz note, the envelope as an outline
@@ -641,40 +593,6 @@ namespace njo
                 g.setColour (juce::Colour (0xffffa040).withAlpha (0.5f)); g.fillRect (W - 14, H - 6 - nz, 8.0f, nz);
                 info = juce::String ("ALPHA JUNO / SAW ") + juce::String (stp + 1) + " + PULSE " + juce::String (ptp + 1) + " + SUB " + juce::String (btp + 1) + " / " + (range == 0 ? "16'" : (range == 1 ? "8'" : "4'")) + " / WIDTH " + juce::String (juce::roundToInt (wd * 100)) + " %"
                        + (V ("jpwm") > 0.0f ? " / PWM " + juce::String (V ("jpwmr"), 1) + " HZ" : juce::String());
-            }
-            else if (type == 3)
-            {
-                // mode spectrum of resonator A (red) and B (orange): x = frequency ratio on a log axis, height = amplitude (dimmer for modes that die quickly)
-                auto V = [&] (const char* key) { return ctx.get (phys::phyId (o, phys::key (key))); };
-                const float bal = V ("phbal"), tune = std::pow (2.0f, V ("phtunB") / 12.0f);
-                auto xo = [&] (float r) { return 14.0f + (W - 28.0f) * std::log2 (juce::jmax (r, 0.5f) / 0.5f) / std::log2 (80.0f / 0.5f); };
-                g.setFont (font (std::round (H * 0.07f), true));
-                for (float f : { 1.0f, 2.0f, 4.0f, 8.0f, 16.0f, 32.0f, 64.0f })
-                {
-                    g.setColour (juce::Colour (0xffffc8be).withAlpha (0.18f)); g.fillRect (xo (f), 4.0f, 1.0f, H - 18.0f);
-                    g.setColour (juce::Colour (0xffffc8be).withAlpha (0.45f)); g.drawText (juce::String ((int) f) + "x", juce::Rectangle<float> (xo (f) - 6.0f, H - 15.0f, 30.0f, 12.0f), juce::Justification::centredLeft, false);
-                }
-                for (int res = 0; res < 2; ++res)
-                {
-                    const char* sfx = res == 0 ? "A" : "B";
-                    const int md = juce::jlimit (0, 8, juce::roundToInt (V (res == 0 ? "phmodA" : "phmodB")));
-                    const float hit = V (res == 0 ? "phhitA" : "phhitB"), inh = V (res == 0 ? "phinhA" : "phinhB"), mat = V (res == 0 ? "phmatA" : "phmatB");
-                    const float mul = res == 0 ? 1.0f : tune, vol = res == 0 ? 1.0f - bal : bal;
-                    juce::ignoreUnused (sfx);
-                    float am[16], sum = 0;
-                    for (int i = 0; i < 16; ++i) { am[i] = std::abs (std::sin (juce::MathConstants<float>::pi * hit * (float) (i + 1))) / std::pow ((float) (i + 1), phys::AEXP[md]); sum += am[i] * am[i]; }
-                    const float nr = 1.0f / std::sqrt (juce::jmax (sum, 0.05f));
-                    g.setColour ((res == 0 ? juce::Colour (0xffff3e30) : juce::Colour (0xffffa040)).withAlpha (0.35f + 0.65f * juce::jmin (1.0f, vol * 1.5f)));
-                    for (int i = 0; i < 16; ++i)
-                    {
-                        const float r = phys::RAT[md][i] * (1.0f + inh * 0.004f * (float) (i * i)) * mul;
-                        const float t60 = juce::jmin (1.0f, std::pow (phys::RAT[md][i], -1.6f * (1.0f - mat)));
-                        const float h = juce::jmin (1.0f, am[i] * nr * 1.2f) * (H - 24.0f) * (0.35f + 0.65f * t60);
-                        g.fillRect (xo (r) - 1.5f + (res == 1 ? 2.0f : 0.0f), H - 16.0f - h, 3.0f, h);
-                    }
-                }
-                auto mname = [&] (const char* key) { return juce::String (phys::model (juce::roundToInt (V (key)))).toUpperCase(); };
-                info = "PHYSICAL / A " + mname ("phmodA") + " + B " + mname ("phmodB") + (V ("phser") > 0.5f ? " / SERIAL" : "");
             }
             else
             {

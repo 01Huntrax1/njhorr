@@ -7,6 +7,11 @@ namespace njo
     {
         for (int g = 0; g < kFxTotal; ++g)
             fxTypes[g] = juce::roundToInt (be.getParam (fxSlotId (g)));
+        for (int oo = 0; oo < OSC_N; ++oo)   // a session saved with one of the removed sources (Physical 3, Waveguide 6, Modal Drum 10): Wavetable
+        {
+            const int id = oscId (oo, oscKey ("type")); const int t = juce::roundToInt (be.getParam (id));
+            if (t == 3 || t == 6 || t == 10) be.setParam (id, 0.0f);
+        }
         be.addListener (this);
         mfx = std::make_shared<MfxRack> (*this);
     }

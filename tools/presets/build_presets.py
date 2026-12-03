@@ -47,7 +47,6 @@ new("Basses", "Swarm Sub").o(1, Source=14, Octave=-1, Swarm_Partials=6, Swarm_Or
 new("Basses", "Swarm Growl").o(1, Source=14, Octave=-1, Swarm_Partials=12, Swarm_Order=0.35, Swarm_Repel=0.5, Swarm_Wander=0.4, Swarm_Speed=0.6, Swarm_Spread=0.8, Swarm_Tilt=0.1, Swarm_Width=0.3) \
     .flt(1, 0, 2600, 0.35, 0.3).o(1, Filter_EG_Decay=350, Filter_EG_Sustain=0.2).env(2, 400, 0.7, 150).mod(1, "OSC 1 Swarm Order", 0.35).g(LFO_1_Rate=0.4)
 new("Basses", "Kick 808").o(1, Source=5, Kick_Decay=900, Kick_Pitch_Sweep=3.0, Kick_Sweep_Time=80, Kick_Sub_Level=0.5, Kick_Click_Level=0.25, Kick_Drive=0.3).env(1, 1500, 1.0, 200)
-new("Basses", "Reed Bass", ).o(1, Source=6, Octave=-1, Waveguide_Model=2, Waveguide_Decay=0.7, Waveguide_Tone=0.5, Waveguide_Excite=0.7, Waveguide_Noise=0.1).env(2, 600, 0.8, 200)
 # ---- Leads
 new("Leads", "Swarm Lead").o(1, Source=14, Swarm_Partials=16, Swarm_Order=0.85, Swarm_Repel=0.2, Swarm_Wander=0.15, Swarm_Speed=0.5, Swarm_Spread=0.5, Swarm_Tilt=0.5, Swarm_Shimmer=0.3, Swarm_Width=0.8, Unison_Voices=3, Unison_Detune=0.15) \
     .flt(1, 0, 8000, 0.2).env(3, 250, 0.7, 250).g(Legato=1, Glide=60).fx(1, 4, 0, 0.35, 0.3, 0.5, 0, 0.6).fx(2, 3, 0, 0.3, 0.45, 0.35, 0.7, 1.0, 0.2)
@@ -60,10 +59,6 @@ new("Pads", "Frozen Swarm").o(1, Source=14, Swarm_Order=0.05, Swarm_Repel=0.3, S
     .env(1500, 1000, 0.9, 2500).fx(1, 41, 0, 1.0, 0.5, 0.2, 0.0, 0.5, 0.6, 0.5).mod(1, "Main FX 1 P1", 0.5).g(LFO_1_Rate=0.1).fx(2, 8, 3, 0.45, 0.8, 0.5, 0.3, 1.0)
 new("Pads", "Glass Additive").o(1, Source=9, Additive_Partials=40, Additive_Tilt=0.1, Additive_Shimmer=0.4, Additive_Stereo_Spread=0.7, Additive_Formant_Gain=0.3).env(700, 800, 0.8, 1400).fx(1, 8, 0, 0.35, 0.6, 0.5, 0.2, 1.0)
 # ---- Plucks / Keys
-new("Plucks", "Karplus Pluck").o(1, Source=6, Waveguide_Model=0, Waveguide_Decay=0.55, Waveguide_Tone=0.6, Waveguide_Excite=0.7).env(1, 1200, 0.0, 400).fx(1, 3, 0, 0.25, 0.4, 0.4, 0.8, 1.0, 0.1)
-new("Plucks", "Lute").o(1, Source=6, Waveguide_Model=5, Waveguide_Decay=0.5, Waveguide_Tone=0.55).env(1, 1400, 0.0, 400).fx(1, 8, 1, 0.2, 0.4, 0.5, 0.2, 1.0)
-new("Plucks", "Handbell").o(1, Source=6, Waveguide_Model=15, Waveguide_Decay=0.7, Waveguide_Tone=0.65).env(1, 2500, 0.0, 800).fx(1, 8, 0, 0.35, 0.7, 0.5, 0.3, 1.0)
-new("Plucks", "Modal Tom").o(1, Source=10, Drum_Decay=0.55, Drum_Tension=0.35, Drum_Size=0.6).env(1, 1200, 0.0, 300)
 # ---- Textures
 new("Textures", "Filter Table Sweep", wt="Resonant Saw.wav").o(1, Filter_On=0).env(10, 800, 0.9, 500).fx(1, 41, 0, 1.0, 0.3, 0.3, 0.0, 0.5, 0.5, 0.5).mod(1, "Main FX 1 P1", 0.8).g(LFO_1_Rate=0.25)
 new("Textures", "Key Synced Table", wt="Saw to Square.wav").o(1, Filter_On=0).env(5, 600, 0.9, 400).fx(1, 41, 2, 1.0, 0.5, 0.5, 0.4, 0.5, 0.5, 0.5).mod(11, "Main FX 1 P3", 0.4)

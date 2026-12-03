@@ -395,6 +395,8 @@ void ManagerBar::Impl::presetApply (const PresetRec& rec, const juce::String& la
         auto it = rec.params.find (s.num);
         double v = it != rec.params.end() && std::isfinite (it->second) ? it->second : s.init;
         float f = juce::jlimit ((float) s.min, (float) s.max, (float) v);
+        for (int oo = 0; oo < OSC_N; ++oo)   // the sources Physical (3), Waveguide (6) and Modal Drum (10) are gone: such a preset gets the Wavetable source
+            if (s.num == oscId (oo, oscKey ("type")) && (f == 3.0f || f == 6.0f || f == 10.0f)) f = 0.0f;
         if (f != ctx.get (s.num)) ctx.set (s.num, f);   // only what differs: every set reaches the DSP and every widget (a full preset used to take seconds)
     }
     if (ctx.mfx) ctx.mfx->load (rec.params, rec.mfx);

@@ -7559,7 +7559,7 @@ static void allSpecs_167 (std::vector<Spec>& v)
         Spec { 5159, NJ_S("Seq 10 Step 16 Shape"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Flat"), NJ_S("Ramp down"), NJ_S("Ramp up"), NJ_S("Triangle"), NJ_S("Half sine"), NJ_S("Gate 50%"), NJ_S("Gate 25%"), NJ_S("Decay") }, 1, NJ_S("Shape"), {  } },
         Spec { 880, NJ_S("Bus 1 Level"), 0.0, 1.5, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bus 1"), {  } },
         Spec { 881, NJ_S("Bus 2 Level"), 0.0, 1.5, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bus 2"), {  } },
-        Spec { 1000, NJ_S("OSC 1 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S("Physical"), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S("Waveguide"), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S("Modal Drum"), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
+        Spec { 1000, NJ_S("OSC 1 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S(""), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S(""), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S(""), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
     });
 }
 static void allSpecs_168 (std::vector<Spec>& v)
@@ -8223,7 +8223,7 @@ static void allSpecs_182 (std::vector<Spec>& v)
         Spec { 1061, NJ_S("OSC 1 Resonator Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 1062, NJ_S("OSC 1 Resonator Tune"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 1063, NJ_S("OSC 1 Resonator Mix"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
-        Spec { 1064, NJ_S("OSC 2 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S("Physical"), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S("Waveguide"), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S("Modal Drum"), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
+        Spec { 1064, NJ_S("OSC 2 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S(""), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S(""), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S(""), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
         Spec { 1065, NJ_S("OSC 2 Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 1066, NJ_S("OSC 2 Pan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan"), {  } },
         Spec { 1067, NJ_S("OSC 2 Output"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Main"), NJ_S("Bus 1"), NJ_S("Bus 2") }, 1, NJ_S("Output"), {  } },
@@ -8297,7 +8297,7 @@ static void allSpecs_184 (std::vector<Spec>& v)
         Spec { 1125, NJ_S("OSC 2 Resonator Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 1126, NJ_S("OSC 2 Resonator Tune"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 1127, NJ_S("OSC 2 Resonator Mix"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
-        Spec { 1128, NJ_S("OSC 3 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S("Physical"), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S("Waveguide"), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S("Modal Drum"), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
+        Spec { 1128, NJ_S("OSC 3 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S(""), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S(""), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S(""), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
         Spec { 1129, NJ_S("OSC 3 Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 1130, NJ_S("OSC 3 Pan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan"), {  } },
         Spec { 1131, NJ_S("OSC 3 Output"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Main"), NJ_S("Bus 1"), NJ_S("Bus 2") }, 1, NJ_S("Output"), {  } },
@@ -8366,7 +8366,7 @@ static void allSpecs_185 (std::vector<Spec>& v)
         Spec { 1189, NJ_S("OSC 3 Resonator Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 1190, NJ_S("OSC 3 Resonator Tune"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 1191, NJ_S("OSC 3 Resonator Mix"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
-        Spec { 1192, NJ_S("OSC 4 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S("Physical"), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S("Waveguide"), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S("Modal Drum"), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
+        Spec { 1192, NJ_S("OSC 4 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S(""), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S(""), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S(""), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
         Spec { 1193, NJ_S("OSC 4 Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 1194, NJ_S("OSC 4 Pan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan"), {  } },
         Spec { 1195, NJ_S("OSC 4 Output"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Main"), NJ_S("Bus 1"), NJ_S("Bus 2") }, 1, NJ_S("Output"), {  } },
@@ -8440,7 +8440,7 @@ static void allSpecs_187 (std::vector<Spec>& v)
         Spec { 1253, NJ_S("OSC 4 Resonator Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 1254, NJ_S("OSC 4 Resonator Tune"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 1255, NJ_S("OSC 4 Resonator Mix"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
-        Spec { 1256, NJ_S("OSC 5 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S("Physical"), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S("Waveguide"), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S("Modal Drum"), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
+        Spec { 1256, NJ_S("OSC 5 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S(""), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S(""), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S(""), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
         Spec { 1257, NJ_S("OSC 5 Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 1258, NJ_S("OSC 5 Pan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan"), {  } },
         Spec { 1259, NJ_S("OSC 5 Output"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Main"), NJ_S("Bus 1"), NJ_S("Bus 2") }, 1, NJ_S("Output"), {  } },
@@ -8514,7 +8514,7 @@ static void allSpecs_189 (std::vector<Spec>& v)
         Spec { 1317, NJ_S("OSC 5 Resonator Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 1318, NJ_S("OSC 5 Resonator Tune"), -24.0, 24.0, 0.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
         Spec { 1319, NJ_S("OSC 5 Resonator Mix"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
-        Spec { 1320, NJ_S("OSC 6 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S("Physical"), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S("Waveguide"), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S("Modal Drum"), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
+        Spec { 1320, NJ_S("OSC 6 Source"), 0.0, 14.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Wavetable"), NJ_S("Sampler"), NJ_S("Wave Terrain"), NJ_S(""), NJ_S("Alpha Juno"), NJ_S("Kick"), NJ_S(""), NJ_S("JP-8080"), NJ_S("Granular"), NJ_S("Additive"), NJ_S(""), NJ_S("Spectral"), NJ_S("SoundFont"), NJ_S("Bagpipe"), NJ_S("Swarm") }, 1, NJ_S("Source"), {  } },
         Spec { 1321, NJ_S("OSC 6 Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Level"), {  } },
         Spec { 1322, NJ_S("OSC 6 Pan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan"), {  } },
         Spec { 1323, NJ_S("OSC 6 Output"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Main"), NJ_S("Bus 1"), NJ_S("Bus 2") }, 1, NJ_S("Output"), {  } },
@@ -8988,117 +8988,6 @@ static void allSpecs_199 (std::vector<Spec>& v)
         Spec { 5441, NJ_S("CP 6 to 4"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→4"), {  } },
         Spec { 5442, NJ_S("CP 6 to 5"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→5"), {  } },
         Spec { 5443, NJ_S("CP 6 to 6"), 0.0, 100.0, 0.0, NJ_S(""), NJ_S("knb"), {  }, 1, NJ_S("6→6"), {  } },
-        Spec { 1700, NJ_S("OSC 1 Physical Noise vs Mallet"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 1701, NJ_S("OSC 1 Physical Mallet Hardness"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hardness"), {  } },
-        Spec { 1702, NJ_S("OSC 1 Physical Noise Time"), 2.0, 3000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Noise Time"), {  } },
-        Spec { 1703, NJ_S("OSC 1 Physical A Model"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1704, NJ_S("OSC 1 Physical A Decay"), 0.02, 20.0, 2.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1705, NJ_S("OSC 1 Physical A Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1706, NJ_S("OSC 1 Physical A Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-        Spec { 1707, NJ_S("OSC 1 Physical A Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1708, NJ_S("OSC 1 Physical B Model"), 0.0, 8.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1709, NJ_S("OSC 1 Physical B Decay"), 0.02, 20.0, 1.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1710, NJ_S("OSC 1 Physical B Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1711, NJ_S("OSC 1 Physical B Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-    });
-}
-static void allSpecs_200 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
-        Spec { 1712, NJ_S("OSC 1 Physical B Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1713, NJ_S("OSC 1 Physical B Tune"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
-        Spec { 1714, NJ_S("OSC 1 Physical A / B Balance"), 0.0, 1.0, 0.35, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A / B"), {  } },
-        Spec { 1715, NJ_S("OSC 1 Physical Coupling"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Parallel"), NJ_S("Serial") }, 1, NJ_S("Coupling"), {  } },
-        Spec { 1732, NJ_S("OSC 2 Physical Noise vs Mallet"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 1733, NJ_S("OSC 2 Physical Mallet Hardness"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hardness"), {  } },
-        Spec { 1734, NJ_S("OSC 2 Physical Noise Time"), 2.0, 3000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Noise Time"), {  } },
-        Spec { 1735, NJ_S("OSC 2 Physical A Model"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1736, NJ_S("OSC 2 Physical A Decay"), 0.02, 20.0, 2.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1737, NJ_S("OSC 2 Physical A Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1738, NJ_S("OSC 2 Physical A Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-        Spec { 1739, NJ_S("OSC 2 Physical A Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1740, NJ_S("OSC 2 Physical B Model"), 0.0, 8.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1741, NJ_S("OSC 2 Physical B Decay"), 0.02, 20.0, 1.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1742, NJ_S("OSC 2 Physical B Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1743, NJ_S("OSC 2 Physical B Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-        Spec { 1744, NJ_S("OSC 2 Physical B Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1745, NJ_S("OSC 2 Physical B Tune"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
-        Spec { 1746, NJ_S("OSC 2 Physical A / B Balance"), 0.0, 1.0, 0.35, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A / B"), {  } },
-        Spec { 1747, NJ_S("OSC 2 Physical Coupling"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Parallel"), NJ_S("Serial") }, 1, NJ_S("Coupling"), {  } },
-        Spec { 1764, NJ_S("OSC 3 Physical Noise vs Mallet"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 1765, NJ_S("OSC 3 Physical Mallet Hardness"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hardness"), {  } },
-        Spec { 1766, NJ_S("OSC 3 Physical Noise Time"), 2.0, 3000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Noise Time"), {  } },
-        Spec { 1767, NJ_S("OSC 3 Physical A Model"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1768, NJ_S("OSC 3 Physical A Decay"), 0.02, 20.0, 2.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1769, NJ_S("OSC 3 Physical A Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1770, NJ_S("OSC 3 Physical A Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-        Spec { 1771, NJ_S("OSC 3 Physical A Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1772, NJ_S("OSC 3 Physical B Model"), 0.0, 8.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1773, NJ_S("OSC 3 Physical B Decay"), 0.02, 20.0, 1.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1774, NJ_S("OSC 3 Physical B Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1775, NJ_S("OSC 3 Physical B Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-        Spec { 1776, NJ_S("OSC 3 Physical B Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1777, NJ_S("OSC 3 Physical B Tune"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
-        Spec { 1778, NJ_S("OSC 3 Physical A / B Balance"), 0.0, 1.0, 0.35, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A / B"), {  } },
-        Spec { 1779, NJ_S("OSC 3 Physical Coupling"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Parallel"), NJ_S("Serial") }, 1, NJ_S("Coupling"), {  } },
-        Spec { 1796, NJ_S("OSC 4 Physical Noise vs Mallet"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 1797, NJ_S("OSC 4 Physical Mallet Hardness"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hardness"), {  } },
-        Spec { 1798, NJ_S("OSC 4 Physical Noise Time"), 2.0, 3000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Noise Time"), {  } },
-        Spec { 1799, NJ_S("OSC 4 Physical A Model"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-    });
-}
-static void allSpecs_201 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
-        Spec { 1800, NJ_S("OSC 4 Physical A Decay"), 0.02, 20.0, 2.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1801, NJ_S("OSC 4 Physical A Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1802, NJ_S("OSC 4 Physical A Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-        Spec { 1803, NJ_S("OSC 4 Physical A Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1804, NJ_S("OSC 4 Physical B Model"), 0.0, 8.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1805, NJ_S("OSC 4 Physical B Decay"), 0.02, 20.0, 1.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1806, NJ_S("OSC 4 Physical B Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1807, NJ_S("OSC 4 Physical B Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-        Spec { 1808, NJ_S("OSC 4 Physical B Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1809, NJ_S("OSC 4 Physical B Tune"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
-        Spec { 1810, NJ_S("OSC 4 Physical A / B Balance"), 0.0, 1.0, 0.35, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A / B"), {  } },
-        Spec { 1811, NJ_S("OSC 4 Physical Coupling"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Parallel"), NJ_S("Serial") }, 1, NJ_S("Coupling"), {  } },
-        Spec { 1828, NJ_S("OSC 5 Physical Noise vs Mallet"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 1829, NJ_S("OSC 5 Physical Mallet Hardness"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hardness"), {  } },
-        Spec { 1830, NJ_S("OSC 5 Physical Noise Time"), 2.0, 3000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Noise Time"), {  } },
-        Spec { 1831, NJ_S("OSC 5 Physical A Model"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1832, NJ_S("OSC 5 Physical A Decay"), 0.02, 20.0, 2.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1833, NJ_S("OSC 5 Physical A Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1834, NJ_S("OSC 5 Physical A Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-        Spec { 1835, NJ_S("OSC 5 Physical A Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1836, NJ_S("OSC 5 Physical B Model"), 0.0, 8.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1837, NJ_S("OSC 5 Physical B Decay"), 0.02, 20.0, 1.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1838, NJ_S("OSC 5 Physical B Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1839, NJ_S("OSC 5 Physical B Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-        Spec { 1840, NJ_S("OSC 5 Physical B Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1841, NJ_S("OSC 5 Physical B Tune"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
-        Spec { 1842, NJ_S("OSC 5 Physical A / B Balance"), 0.0, 1.0, 0.35, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A / B"), {  } },
-        Spec { 1843, NJ_S("OSC 5 Physical Coupling"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Parallel"), NJ_S("Serial") }, 1, NJ_S("Coupling"), {  } },
-        Spec { 1860, NJ_S("OSC 6 Physical Noise vs Mallet"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 1861, NJ_S("OSC 6 Physical Mallet Hardness"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hardness"), {  } },
-        Spec { 1862, NJ_S("OSC 6 Physical Noise Time"), 2.0, 3000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Noise Time"), {  } },
-        Spec { 1863, NJ_S("OSC 6 Physical A Model"), 0.0, 8.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1864, NJ_S("OSC 6 Physical A Decay"), 0.02, 20.0, 2.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1865, NJ_S("OSC 6 Physical A Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1866, NJ_S("OSC 6 Physical A Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-        Spec { 1867, NJ_S("OSC 6 Physical A Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1868, NJ_S("OSC 6 Physical B Model"), 0.0, 8.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("String"), NJ_S("Beam"), NJ_S("Squared"), NJ_S("Membrane"), NJ_S("Plate"), NJ_S("Drumhead"), NJ_S("Marimba"), NJ_S("Open Tube"), NJ_S("Closed Tube") }, 1, NJ_S("Model"), {  } },
-        Spec { 1869, NJ_S("OSC 6 Physical B Decay"), 0.02, 20.0, 1.5, NJ_S("s"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 1870, NJ_S("OSC 6 Physical B Material"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Material"), {  } },
-        Spec { 1871, NJ_S("OSC 6 Physical B Hit Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit"), {  } },
-    });
-}
-static void allSpecs_202 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
-        Spec { 1872, NJ_S("OSC 6 Physical B Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
-        Spec { 1873, NJ_S("OSC 6 Physical B Tune"), -24.0, 24.0, 12.0, NJ_S("st"), NJ_S("sld"), {  }, 1, NJ_S("Tune"), {  } },
-        Spec { 1874, NJ_S("OSC 6 Physical A / B Balance"), 0.0, 1.0, 0.35, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("A / B"), {  } },
-        Spec { 1875, NJ_S("OSC 6 Physical Coupling"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Parallel"), NJ_S("Serial") }, 1, NJ_S("Coupling"), {  } },
         Spec { 1716, NJ_S("OSC 1 Juno Saw Level"), 0.0, 1.0, 0.8, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Saw"), {  } },
         Spec { 1717, NJ_S("OSC 1 Juno Pulse Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pulse"), {  } },
         Spec { 1718, NJ_S("OSC 1 Juno Pulse Width"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
@@ -9111,6 +9000,11 @@ static void allSpecs_202 (std::vector<Spec>& v)
         Spec { 1725, NJ_S("OSC 1 Juno Saw Curve"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 1748, NJ_S("OSC 2 Juno Saw Level"), 0.0, 1.0, 0.8, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Saw"), {  } },
         Spec { 1749, NJ_S("OSC 2 Juno Pulse Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pulse"), {  } },
+    });
+}
+static void allSpecs_200 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1750, NJ_S("OSC 2 Juno Pulse Width"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 1751, NJ_S("OSC 2 Juno PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
         Spec { 1752, NJ_S("OSC 2 Juno PWM Rate"), 0.1, 20.0, 1.5, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
@@ -9135,11 +9029,6 @@ static void allSpecs_202 (std::vector<Spec>& v)
         Spec { 1815, NJ_S("OSC 4 Juno PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
         Spec { 1816, NJ_S("OSC 4 Juno PWM Rate"), 0.1, 20.0, 1.5, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
         Spec { 1817, NJ_S("OSC 4 Juno Sub Level"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sub"), {  } },
-    });
-}
-static void allSpecs_203 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1818, NJ_S("OSC 4 Juno Noise Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 1819, NJ_S("OSC 4 Juno Range"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("16'"), NJ_S("8'"), NJ_S("4'") }, 1, NJ_S("Range"), {  } },
         Spec { 1820, NJ_S("OSC 4 Juno Drift"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drift"), {  } },
@@ -9156,6 +9045,11 @@ static void allSpecs_203 (std::vector<Spec>& v)
         Spec { 1853, NJ_S("OSC 5 Juno Saw Curve"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 1876, NJ_S("OSC 6 Juno Saw Level"), 0.0, 1.0, 0.8, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Saw"), {  } },
         Spec { 1877, NJ_S("OSC 6 Juno Pulse Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pulse"), {  } },
+    });
+}
+static void allSpecs_201 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1878, NJ_S("OSC 6 Juno Pulse Width"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 1879, NJ_S("OSC 6 Juno PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
         Spec { 1880, NJ_S("OSC 6 Juno PWM Rate"), 0.1, 20.0, 1.5, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
@@ -9180,11 +9074,6 @@ static void allSpecs_203 (std::vector<Spec>& v)
         Spec { 1793, NJ_S("OSC 3 Juno PWM Source"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("LFO"), NJ_S("Env"), NJ_S("Manual") }, 1, NJ_S("PWM Source"), {  } },
         Spec { 1794, NJ_S("OSC 3 Juno Vibrato"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vibrato"), {  } },
         Spec { 1822, NJ_S("OSC 4 Juno Pulse Wave"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Pulse 1"), NJ_S("Pulse 2"), NJ_S("Pulse 3") }, 1, NJ_S("Pulse Wave"), {  } },
-    });
-}
-static void allSpecs_204 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1823, NJ_S("OSC 4 Juno Saw Wave"), 0.0, 4.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw 1"), NJ_S("Saw 2"), NJ_S("Saw 3"), NJ_S("Saw 4"), NJ_S("Saw 5") }, 1, NJ_S("Saw Wave"), {  } },
         Spec { 1824, NJ_S("OSC 4 Juno Sub Wave"), 0.0, 5.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Sub 1"), NJ_S("Sub 2"), NJ_S("Sub 3"), NJ_S("Sub 4"), NJ_S("Sub 5"), NJ_S("Sub 6") }, 1, NJ_S("Sub Wave"), {  } },
         Spec { 1825, NJ_S("OSC 4 Juno PWM Source"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("LFO"), NJ_S("Env"), NJ_S("Manual") }, 1, NJ_S("PWM Source"), {  } },
@@ -9201,6 +9090,11 @@ static void allSpecs_204 (std::vector<Spec>& v)
         Spec { 1890, NJ_S("OSC 6 Juno Vibrato"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vibrato"), {  } },
         Spec { 1900, NJ_S("OSC 1 Kick Mode"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Classic"), NJ_S("808"), NJ_S("Punch"), NJ_S("Hardstyle") }, 1, NJ_S("Mode"), {  } },
         Spec { 1901, NJ_S("OSC 1 Kick Pitch Sweep"), 0.0, 6.0, 2.5, NJ_S("oct"), NJ_S("sld"), {  }, 1, NJ_S("Sweep"), {  } },
+    });
+}
+static void allSpecs_202 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1902, NJ_S("OSC 1 Kick Sweep Time"), 5.0, 1000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Sweep Time"), {  } },
         Spec { 1903, NJ_S("OSC 1 Kick Sweep Curve"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 1904, NJ_S("OSC 1 Kick Decay"), 20.0, 3000.0, 450.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
@@ -9225,11 +9119,6 @@ static void allSpecs_204 (std::vector<Spec>& v)
         Spec { 1923, NJ_S("OSC 2 Kick Click Tone"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Click Tone"), {  } },
         Spec { 1924, NJ_S("OSC 2 Kick Noise Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 1925, NJ_S("OSC 2 Kick Drive"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-    });
-}
-static void allSpecs_205 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1926, NJ_S("OSC 2 Kick Drive Curve"), 0.0, 5.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Hard Clip"), NJ_S("Tanh"), NJ_S("Atan"), NJ_S("Log"), NJ_S("Exp"), NJ_S("Poly") }, 1, NJ_S("Curve"), {  } },
         Spec { 1927, NJ_S("OSC 2 Kick Sub Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sub"), {  } },
         Spec { 1928, NJ_S("OSC 2 Kick Punch"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Punch"), {  } },
@@ -9246,6 +9135,11 @@ static void allSpecs_205 (std::vector<Spec>& v)
         Spec { 1939, NJ_S("OSC 3 Kick Click Tone"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Click Tone"), {  } },
         Spec { 1940, NJ_S("OSC 3 Kick Noise Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 1941, NJ_S("OSC 3 Kick Drive"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
+    });
+}
+static void allSpecs_203 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1942, NJ_S("OSC 3 Kick Drive Curve"), 0.0, 5.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Hard Clip"), NJ_S("Tanh"), NJ_S("Atan"), NJ_S("Log"), NJ_S("Exp"), NJ_S("Poly") }, 1, NJ_S("Curve"), {  } },
         Spec { 1943, NJ_S("OSC 3 Kick Sub Level"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sub"), {  } },
         Spec { 1944, NJ_S("OSC 3 Kick Punch"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Punch"), {  } },
@@ -9270,11 +9164,6 @@ static void allSpecs_205 (std::vector<Spec>& v)
         Spec { 1963, NJ_S("OSC 4 Kick Character"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Character"), {  } },
         Spec { 1964, NJ_S("OSC 5 Kick Mode"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Classic"), NJ_S("808"), NJ_S("Punch"), NJ_S("Hardstyle") }, 1, NJ_S("Mode"), {  } },
         Spec { 1965, NJ_S("OSC 5 Kick Pitch Sweep"), 0.0, 6.0, 2.5, NJ_S("oct"), NJ_S("sld"), {  }, 1, NJ_S("Sweep"), {  } },
-    });
-}
-static void allSpecs_206 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 1966, NJ_S("OSC 5 Kick Sweep Time"), 5.0, 1000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Sweep Time"), {  } },
         Spec { 1967, NJ_S("OSC 5 Kick Sweep Curve"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 1968, NJ_S("OSC 5 Kick Decay"), 20.0, 3000.0, 450.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
@@ -9291,6 +9180,11 @@ static void allSpecs_206 (std::vector<Spec>& v)
         Spec { 1979, NJ_S("OSC 5 Kick Character"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Character"), {  } },
         Spec { 1980, NJ_S("OSC 6 Kick Mode"), 0.0, 3.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Classic"), NJ_S("808"), NJ_S("Punch"), NJ_S("Hardstyle") }, 1, NJ_S("Mode"), {  } },
         Spec { 1981, NJ_S("OSC 6 Kick Pitch Sweep"), 0.0, 6.0, 2.5, NJ_S("oct"), NJ_S("sld"), {  }, 1, NJ_S("Sweep"), {  } },
+    });
+}
+static void allSpecs_204 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 1982, NJ_S("OSC 6 Kick Sweep Time"), 5.0, 1000.0, 60.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Sweep Time"), {  } },
         Spec { 1983, NJ_S("OSC 6 Kick Sweep Curve"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Curve"), {  } },
         Spec { 1984, NJ_S("OSC 6 Kick Decay"), 20.0, 3000.0, 450.0, NJ_S("ms"), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
@@ -9315,11 +9209,6 @@ static void allSpecs_206 (std::vector<Spec>& v)
         Spec { 2101, NJ_S("OSC 1 Terrain Orbit Center Y"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Center Y"), {  } },
         Spec { 2102, NJ_S("OSC 1 Terrain Orbit Radius X"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius X"), {  } },
         Spec { 2103, NJ_S("OSC 1 Terrain Orbit Radius Y"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius Y"), {  } },
-    });
-}
-static void allSpecs_207 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2104, NJ_S("OSC 1 Terrain Orbit Rotation"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Rotation"), {  } },
         Spec { 2105, NJ_S("OSC 1 Terrain Orbit Ratio"), 0.25, 8.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Y : X"), {  } },
         Spec { 2106, NJ_S("OSC 1 Terrain Orbit Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Phase"), {  } },
@@ -9336,6 +9225,11 @@ static void allSpecs_207 (std::vector<Spec>& v)
         Spec { 2117, NJ_S("OSC 2 Terrain Orbit Center Y"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Center Y"), {  } },
         Spec { 2118, NJ_S("OSC 2 Terrain Orbit Radius X"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius X"), {  } },
         Spec { 2119, NJ_S("OSC 2 Terrain Orbit Radius Y"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius Y"), {  } },
+    });
+}
+static void allSpecs_205 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2120, NJ_S("OSC 2 Terrain Orbit Rotation"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Rotation"), {  } },
         Spec { 2121, NJ_S("OSC 2 Terrain Orbit Ratio"), 0.25, 8.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Y : X"), {  } },
         Spec { 2122, NJ_S("OSC 2 Terrain Orbit Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Phase"), {  } },
@@ -9360,11 +9254,6 @@ static void allSpecs_207 (std::vector<Spec>& v)
         Spec { 2141, NJ_S("OSC 3 Terrain Move Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Move Depth"), {  } },
         Spec { 2142, NJ_S("OSC 3 Terrain B"), 0.0, 35.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Sine Product"), NJ_S("Ripples"), NJ_S("Saddle"), NJ_S("Chebyshev"), NJ_S("Checker"), NJ_S("Spiral"), NJ_S("Diamond"), NJ_S("Interference"), NJ_S("Lattice"), NJ_S("Bumps"), NJ_S("Fractal"), NJ_S("Twist"), NJ_S("Bessel"), NJ_S("Sawtooth"), NJ_S("Triangle Grid"), NJ_S("Hyperbola"), NJ_S("Rose"), NJ_S("Galaxy"), NJ_S("Moire"), NJ_S("Plasma"), NJ_S("Crosshatch"), NJ_S("Ridges"), NJ_S("Pinch"), NJ_S("Terraces"), NJ_S("Chirp Lens"), NJ_S("Beats"), NJ_S("Fold Field"), NJ_S("Squares"), NJ_S("Lattice Fold"), NJ_S("Chaos"), NJ_S("Harmonic Sum"), NJ_S("Vortex"), NJ_S("Square Rings"), NJ_S("Wave Packet"), NJ_S("Zigzag"), NJ_S("Rosette") }, 1, NJ_S("Terrain B"), {  } },
         Spec { 2143, NJ_S("OSC 3 Terrain Morph A to B"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
-    });
-}
-static void allSpecs_208 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2144, NJ_S("OSC 3 Terrain Smooth"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Smooth"), {  } },
         Spec { 2145, NJ_S("OSC 3 Terrain Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2146, NJ_S("OSC 3 Terrain Bit Depth"), 2.0, 16.0, 16.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bits"), {  } },
@@ -9381,6 +9270,11 @@ static void allSpecs_208 (std::vector<Spec>& v)
         Spec { 2157, NJ_S("OSC 4 Terrain Move Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Move Depth"), {  } },
         Spec { 2158, NJ_S("OSC 4 Terrain B"), 0.0, 35.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Sine Product"), NJ_S("Ripples"), NJ_S("Saddle"), NJ_S("Chebyshev"), NJ_S("Checker"), NJ_S("Spiral"), NJ_S("Diamond"), NJ_S("Interference"), NJ_S("Lattice"), NJ_S("Bumps"), NJ_S("Fractal"), NJ_S("Twist"), NJ_S("Bessel"), NJ_S("Sawtooth"), NJ_S("Triangle Grid"), NJ_S("Hyperbola"), NJ_S("Rose"), NJ_S("Galaxy"), NJ_S("Moire"), NJ_S("Plasma"), NJ_S("Crosshatch"), NJ_S("Ridges"), NJ_S("Pinch"), NJ_S("Terraces"), NJ_S("Chirp Lens"), NJ_S("Beats"), NJ_S("Fold Field"), NJ_S("Squares"), NJ_S("Lattice Fold"), NJ_S("Chaos"), NJ_S("Harmonic Sum"), NJ_S("Vortex"), NJ_S("Square Rings"), NJ_S("Wave Packet"), NJ_S("Zigzag"), NJ_S("Rosette") }, 1, NJ_S("Terrain B"), {  } },
         Spec { 2159, NJ_S("OSC 4 Terrain Morph A to B"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
+    });
+}
+static void allSpecs_206 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2160, NJ_S("OSC 4 Terrain Smooth"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Smooth"), {  } },
         Spec { 2161, NJ_S("OSC 4 Terrain Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2162, NJ_S("OSC 4 Terrain Bit Depth"), 2.0, 16.0, 16.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bits"), {  } },
@@ -9405,11 +9299,6 @@ static void allSpecs_208 (std::vector<Spec>& v)
         Spec { 2181, NJ_S("OSC 6 Terrain Orbit Center Y"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Center Y"), {  } },
         Spec { 2182, NJ_S("OSC 6 Terrain Orbit Radius X"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius X"), {  } },
         Spec { 2183, NJ_S("OSC 6 Terrain Orbit Radius Y"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Radius Y"), {  } },
-    });
-}
-static void allSpecs_209 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2184, NJ_S("OSC 6 Terrain Orbit Rotation"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Rotation"), {  } },
         Spec { 2185, NJ_S("OSC 6 Terrain Orbit Ratio"), 0.25, 8.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Y : X"), {  } },
         Spec { 2186, NJ_S("OSC 6 Terrain Orbit Phase"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Phase"), {  } },
@@ -9422,116 +9311,15 @@ static void allSpecs_209 (std::vector<Spec>& v)
         Spec { 2193, NJ_S("OSC 6 Terrain Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2194, NJ_S("OSC 6 Terrain Bit Depth"), 2.0, 16.0, 16.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bits"), {  } },
         Spec { 2195, NJ_S("OSC 6 Terrain Velocity to Radius"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Radius"), {  } },
-        Spec { 2200, NJ_S("OSC 1 Waveguide Model"), 0.0, 16.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Karplus-Strong"), NJ_S("Bowed String"), NJ_S("Clarinet"), NJ_S("Banded Waveguide"), NJ_S("Drum"), NJ_S("Lute"), NJ_S("Psaltery"), NJ_S("Dulcimer"), NJ_S("Rebec"), NJ_S("Hurdy-Gurdy"), NJ_S("Shawm"), NJ_S("Crumhorn"), NJ_S("Bagpipe"), NJ_S("Recorder"), NJ_S("Tabor"), NJ_S("Handbell"), NJ_S("Medieval Harp") }, 1, NJ_S("Model"), {  } },
-        Spec { 2201, NJ_S("OSC 1 Waveguide Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2202, NJ_S("OSC 1 Waveguide Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tone"), {  } },
-        Spec { 2203, NJ_S("OSC 1 Waveguide Excite"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Excite"), {  } },
-        Spec { 2204, NJ_S("OSC 1 Waveguide Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
-        Spec { 2205, NJ_S("OSC 1 Waveguide Noise"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 2206, NJ_S("OSC 1 Waveguide Nonlinear"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Nonlinear"), {  } },
-        Spec { 2207, NJ_S("OSC 1 Waveguide Stretch"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stretch"), {  } },
-        Spec { 2208, NJ_S("OSC 1 Waveguide Attack"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
-        Spec { 2209, NJ_S("OSC 1 Waveguide Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2210, NJ_S("OSC 1 Waveguide Body"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body"), {  } },
-        Spec { 2211, NJ_S("OSC 1 Waveguide Body Tune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body Tune"), {  } },
-        Spec { 2212, NJ_S("OSC 1 Waveguide Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Excite"), {  } },
-        Spec { 2213, NJ_S("OSC 1 Waveguide Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2214, NJ_S("OSC 1 Waveguide Tension"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2215, NJ_S("OSC 1 Waveguide Key Decay"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key Decay"), {  } },
-        Spec { 2216, NJ_S("OSC 2 Waveguide Model"), 0.0, 16.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Karplus-Strong"), NJ_S("Bowed String"), NJ_S("Clarinet"), NJ_S("Banded Waveguide"), NJ_S("Drum"), NJ_S("Lute"), NJ_S("Psaltery"), NJ_S("Dulcimer"), NJ_S("Rebec"), NJ_S("Hurdy-Gurdy"), NJ_S("Shawm"), NJ_S("Crumhorn"), NJ_S("Bagpipe"), NJ_S("Recorder"), NJ_S("Tabor"), NJ_S("Handbell"), NJ_S("Medieval Harp") }, 1, NJ_S("Model"), {  } },
-        Spec { 2217, NJ_S("OSC 2 Waveguide Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2218, NJ_S("OSC 2 Waveguide Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tone"), {  } },
-        Spec { 2219, NJ_S("OSC 2 Waveguide Excite"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Excite"), {  } },
-        Spec { 2220, NJ_S("OSC 2 Waveguide Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
-        Spec { 2221, NJ_S("OSC 2 Waveguide Noise"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 2222, NJ_S("OSC 2 Waveguide Nonlinear"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Nonlinear"), {  } },
-        Spec { 2223, NJ_S("OSC 2 Waveguide Stretch"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stretch"), {  } },
-        Spec { 2224, NJ_S("OSC 2 Waveguide Attack"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
-        Spec { 2225, NJ_S("OSC 2 Waveguide Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2226, NJ_S("OSC 2 Waveguide Body"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body"), {  } },
-        Spec { 2227, NJ_S("OSC 2 Waveguide Body Tune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body Tune"), {  } },
-    });
-}
-static void allSpecs_210 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
-        Spec { 2228, NJ_S("OSC 2 Waveguide Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Excite"), {  } },
-        Spec { 2229, NJ_S("OSC 2 Waveguide Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2230, NJ_S("OSC 2 Waveguide Tension"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2231, NJ_S("OSC 2 Waveguide Key Decay"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key Decay"), {  } },
-        Spec { 2232, NJ_S("OSC 3 Waveguide Model"), 0.0, 16.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Karplus-Strong"), NJ_S("Bowed String"), NJ_S("Clarinet"), NJ_S("Banded Waveguide"), NJ_S("Drum"), NJ_S("Lute"), NJ_S("Psaltery"), NJ_S("Dulcimer"), NJ_S("Rebec"), NJ_S("Hurdy-Gurdy"), NJ_S("Shawm"), NJ_S("Crumhorn"), NJ_S("Bagpipe"), NJ_S("Recorder"), NJ_S("Tabor"), NJ_S("Handbell"), NJ_S("Medieval Harp") }, 1, NJ_S("Model"), {  } },
-        Spec { 2233, NJ_S("OSC 3 Waveguide Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2234, NJ_S("OSC 3 Waveguide Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tone"), {  } },
-        Spec { 2235, NJ_S("OSC 3 Waveguide Excite"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Excite"), {  } },
-        Spec { 2236, NJ_S("OSC 3 Waveguide Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
-        Spec { 2237, NJ_S("OSC 3 Waveguide Noise"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 2238, NJ_S("OSC 3 Waveguide Nonlinear"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Nonlinear"), {  } },
-        Spec { 2239, NJ_S("OSC 3 Waveguide Stretch"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stretch"), {  } },
-        Spec { 2240, NJ_S("OSC 3 Waveguide Attack"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
-        Spec { 2241, NJ_S("OSC 3 Waveguide Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2242, NJ_S("OSC 3 Waveguide Body"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body"), {  } },
-        Spec { 2243, NJ_S("OSC 3 Waveguide Body Tune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body Tune"), {  } },
-        Spec { 2244, NJ_S("OSC 3 Waveguide Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Excite"), {  } },
-        Spec { 2245, NJ_S("OSC 3 Waveguide Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2246, NJ_S("OSC 3 Waveguide Tension"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2247, NJ_S("OSC 3 Waveguide Key Decay"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key Decay"), {  } },
-        Spec { 2248, NJ_S("OSC 4 Waveguide Model"), 0.0, 16.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Karplus-Strong"), NJ_S("Bowed String"), NJ_S("Clarinet"), NJ_S("Banded Waveguide"), NJ_S("Drum"), NJ_S("Lute"), NJ_S("Psaltery"), NJ_S("Dulcimer"), NJ_S("Rebec"), NJ_S("Hurdy-Gurdy"), NJ_S("Shawm"), NJ_S("Crumhorn"), NJ_S("Bagpipe"), NJ_S("Recorder"), NJ_S("Tabor"), NJ_S("Handbell"), NJ_S("Medieval Harp") }, 1, NJ_S("Model"), {  } },
-        Spec { 2249, NJ_S("OSC 4 Waveguide Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2250, NJ_S("OSC 4 Waveguide Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tone"), {  } },
-        Spec { 2251, NJ_S("OSC 4 Waveguide Excite"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Excite"), {  } },
-        Spec { 2252, NJ_S("OSC 4 Waveguide Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
-        Spec { 2253, NJ_S("OSC 4 Waveguide Noise"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 2254, NJ_S("OSC 4 Waveguide Nonlinear"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Nonlinear"), {  } },
-        Spec { 2255, NJ_S("OSC 4 Waveguide Stretch"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stretch"), {  } },
-        Spec { 2256, NJ_S("OSC 4 Waveguide Attack"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
-        Spec { 2257, NJ_S("OSC 4 Waveguide Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2258, NJ_S("OSC 4 Waveguide Body"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body"), {  } },
-        Spec { 2259, NJ_S("OSC 4 Waveguide Body Tune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body Tune"), {  } },
-        Spec { 2260, NJ_S("OSC 4 Waveguide Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Excite"), {  } },
-        Spec { 2261, NJ_S("OSC 4 Waveguide Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2262, NJ_S("OSC 4 Waveguide Tension"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2263, NJ_S("OSC 4 Waveguide Key Decay"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key Decay"), {  } },
-        Spec { 2264, NJ_S("OSC 5 Waveguide Model"), 0.0, 16.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Karplus-Strong"), NJ_S("Bowed String"), NJ_S("Clarinet"), NJ_S("Banded Waveguide"), NJ_S("Drum"), NJ_S("Lute"), NJ_S("Psaltery"), NJ_S("Dulcimer"), NJ_S("Rebec"), NJ_S("Hurdy-Gurdy"), NJ_S("Shawm"), NJ_S("Crumhorn"), NJ_S("Bagpipe"), NJ_S("Recorder"), NJ_S("Tabor"), NJ_S("Handbell"), NJ_S("Medieval Harp") }, 1, NJ_S("Model"), {  } },
-        Spec { 2265, NJ_S("OSC 5 Waveguide Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2266, NJ_S("OSC 5 Waveguide Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tone"), {  } },
-        Spec { 2267, NJ_S("OSC 5 Waveguide Excite"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Excite"), {  } },
-    });
-}
-static void allSpecs_211 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
-        Spec { 2268, NJ_S("OSC 5 Waveguide Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
-        Spec { 2269, NJ_S("OSC 5 Waveguide Noise"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 2270, NJ_S("OSC 5 Waveguide Nonlinear"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Nonlinear"), {  } },
-        Spec { 2271, NJ_S("OSC 5 Waveguide Stretch"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stretch"), {  } },
-        Spec { 2272, NJ_S("OSC 5 Waveguide Attack"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
-        Spec { 2273, NJ_S("OSC 5 Waveguide Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2274, NJ_S("OSC 5 Waveguide Body"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body"), {  } },
-        Spec { 2275, NJ_S("OSC 5 Waveguide Body Tune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body Tune"), {  } },
-        Spec { 2276, NJ_S("OSC 5 Waveguide Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Excite"), {  } },
-        Spec { 2277, NJ_S("OSC 5 Waveguide Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2278, NJ_S("OSC 5 Waveguide Tension"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2279, NJ_S("OSC 5 Waveguide Key Decay"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key Decay"), {  } },
-        Spec { 2280, NJ_S("OSC 6 Waveguide Model"), 0.0, 16.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Karplus-Strong"), NJ_S("Bowed String"), NJ_S("Clarinet"), NJ_S("Banded Waveguide"), NJ_S("Drum"), NJ_S("Lute"), NJ_S("Psaltery"), NJ_S("Dulcimer"), NJ_S("Rebec"), NJ_S("Hurdy-Gurdy"), NJ_S("Shawm"), NJ_S("Crumhorn"), NJ_S("Bagpipe"), NJ_S("Recorder"), NJ_S("Tabor"), NJ_S("Handbell"), NJ_S("Medieval Harp") }, 1, NJ_S("Model"), {  } },
-        Spec { 2281, NJ_S("OSC 6 Waveguide Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2282, NJ_S("OSC 6 Waveguide Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tone"), {  } },
-        Spec { 2283, NJ_S("OSC 6 Waveguide Excite"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Excite"), {  } },
-        Spec { 2284, NJ_S("OSC 6 Waveguide Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
-        Spec { 2285, NJ_S("OSC 6 Waveguide Noise"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
-        Spec { 2286, NJ_S("OSC 6 Waveguide Nonlinear"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Nonlinear"), {  } },
-        Spec { 2287, NJ_S("OSC 6 Waveguide Stretch"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stretch"), {  } },
-        Spec { 2288, NJ_S("OSC 6 Waveguide Attack"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
-        Spec { 2289, NJ_S("OSC 6 Waveguide Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2290, NJ_S("OSC 6 Waveguide Body"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body"), {  } },
-        Spec { 2291, NJ_S("OSC 6 Waveguide Body Tune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Body Tune"), {  } },
-        Spec { 2292, NJ_S("OSC 6 Waveguide Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Excite"), {  } },
-        Spec { 2293, NJ_S("OSC 6 Waveguide Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2294, NJ_S("OSC 6 Waveguide Tension"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2295, NJ_S("OSC 6 Waveguide Key Decay"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Key Decay"), {  } },
         Spec { 2300, NJ_S("OSC 1 JP Waveform"), 0.0, 8.0, 6.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw"), NJ_S("Square"), NJ_S("Triangle"), NJ_S("Sine"), NJ_S("Noise"), NJ_S("Spectrum"), NJ_S("Super Saw"), NJ_S("Feedback Osc"), NJ_S("Tri Mod") }, 1, NJ_S("Waveform"), {  } },
         Spec { 2301, NJ_S("OSC 1 JP Pulse Width"), 0.05, 0.95, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pulse Width"), {  } },
         Spec { 2302, NJ_S("OSC 1 JP PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
         Spec { 2303, NJ_S("OSC 1 JP PWM Rate"), 0.05, 20.0, 1.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
+    });
+}
+static void allSpecs_207 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2304, NJ_S("OSC 1 JP Super Saw Detune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Detune"), {  } },
         Spec { 2305, NJ_S("OSC 1 JP Super Saw Mix"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
         Spec { 2306, NJ_S("OSC 1 JP Stereo Width"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
@@ -9540,11 +9328,6 @@ static void allSpecs_211 (std::vector<Spec>& v)
         Spec { 2309, NJ_S("OSC 1 JP Tri Mod Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Depth"), {  } },
         Spec { 2310, NJ_S("OSC 1 JP Tri Mod Ratio"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Ratio"), {  } },
         Spec { 2311, NJ_S("OSC 1 JP Spectrum Tilt"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
-    });
-}
-static void allSpecs_212 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2312, NJ_S("OSC 1 JP Spectrum Peak"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Peak"), {  } },
         Spec { 2313, NJ_S("OSC 1 JP Noise Mix"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 2314, NJ_S("OSC 1 JP Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
@@ -9577,6 +9360,11 @@ static void allSpecs_212 (std::vector<Spec>& v)
         Spec { 2341, NJ_S("OSC 3 JP Tri Mod Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Depth"), {  } },
         Spec { 2342, NJ_S("OSC 3 JP Tri Mod Ratio"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Ratio"), {  } },
         Spec { 2343, NJ_S("OSC 3 JP Spectrum Tilt"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
+    });
+}
+static void allSpecs_208 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2344, NJ_S("OSC 3 JP Spectrum Peak"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Peak"), {  } },
         Spec { 2345, NJ_S("OSC 3 JP Noise Mix"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 2346, NJ_S("OSC 3 JP Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
@@ -9585,11 +9373,6 @@ static void allSpecs_212 (std::vector<Spec>& v)
         Spec { 2349, NJ_S("OSC 4 JP Pulse Width"), 0.05, 0.95, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pulse Width"), {  } },
         Spec { 2350, NJ_S("OSC 4 JP PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
         Spec { 2351, NJ_S("OSC 4 JP PWM Rate"), 0.05, 20.0, 1.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
-    });
-}
-static void allSpecs_213 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2352, NJ_S("OSC 4 JP Super Saw Detune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Detune"), {  } },
         Spec { 2353, NJ_S("OSC 4 JP Super Saw Mix"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
         Spec { 2354, NJ_S("OSC 4 JP Stereo Width"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
@@ -9622,6 +9405,11 @@ static void allSpecs_213 (std::vector<Spec>& v)
         Spec { 2381, NJ_S("OSC 6 JP Pulse Width"), 0.05, 0.95, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pulse Width"), {  } },
         Spec { 2382, NJ_S("OSC 6 JP PWM Depth"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("PWM Depth"), {  } },
         Spec { 2383, NJ_S("OSC 6 JP PWM Rate"), 0.05, 20.0, 1.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("PWM Rate"), {  } },
+    });
+}
+static void allSpecs_209 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2384, NJ_S("OSC 6 JP Super Saw Detune"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Detune"), {  } },
         Spec { 2385, NJ_S("OSC 6 JP Super Saw Mix"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mix"), {  } },
         Spec { 2386, NJ_S("OSC 6 JP Stereo Width"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
@@ -9630,11 +9418,6 @@ static void allSpecs_213 (std::vector<Spec>& v)
         Spec { 2389, NJ_S("OSC 6 JP Tri Mod Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Depth"), {  } },
         Spec { 2390, NJ_S("OSC 6 JP Tri Mod Ratio"), 0.0, 1.0, 0.2, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Mod Ratio"), {  } },
         Spec { 2391, NJ_S("OSC 6 JP Spectrum Tilt"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
-    });
-}
-static void allSpecs_214 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2392, NJ_S("OSC 6 JP Spectrum Peak"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Peak"), {  } },
         Spec { 2393, NJ_S("OSC 6 JP Noise Mix"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Noise"), {  } },
         Spec { 2394, NJ_S("OSC 6 JP Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
@@ -9667,6 +9450,11 @@ static void allSpecs_214 (std::vector<Spec>& v)
         Spec { 2433, NJ_S("OSC 3 Granular Grain Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
         Spec { 2434, NJ_S("OSC 3 Granular Density"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Density"), {  } },
         Spec { 2435, NJ_S("OSC 3 Granular Spray"), 0.0, 1.0, 0.1, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spray"), {  } },
+    });
+}
+static void allSpecs_210 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2436, NJ_S("OSC 3 Granular Pitch Spread"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pitch Spread"), {  } },
         Spec { 2437, NJ_S("OSC 3 Granular Pan Spread"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan Spread"), {  } },
         Spec { 2438, NJ_S("OSC 3 Granular Window"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Window"), {  } },
@@ -9675,11 +9463,6 @@ static void allSpecs_214 (std::vector<Spec>& v)
         Spec { 2441, NJ_S("OSC 3 Granular Timing"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Timing Jitter"), {  } },
         Spec { 2442, NJ_S("OSC 3 Granular Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2443, NJ_S("OSC 3 Granular Velocity"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Position"), {  } },
-    });
-}
-static void allSpecs_215 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2448, NJ_S("OSC 4 Granular Position"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
         Spec { 2449, NJ_S("OSC 4 Granular Grain Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
         Spec { 2450, NJ_S("OSC 4 Granular Density"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Density"), {  } },
@@ -9712,6 +9495,11 @@ static void allSpecs_215 (std::vector<Spec>& v)
         Spec { 2485, NJ_S("OSC 6 Granular Pan Spread"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Pan Spread"), {  } },
         Spec { 2486, NJ_S("OSC 6 Granular Window"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Window"), {  } },
         Spec { 2487, NJ_S("OSC 6 Granular Reverse"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reverse"), {  } },
+    });
+}
+static void allSpecs_211 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2488, NJ_S("OSC 6 Granular Scan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Scan"), {  } },
         Spec { 2489, NJ_S("OSC 6 Granular Timing"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Timing Jitter"), {  } },
         Spec { 2490, NJ_S("OSC 6 Granular Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
@@ -9720,11 +9508,6 @@ static void allSpecs_215 (std::vector<Spec>& v)
         Spec { 2501, NJ_S("OSC 1 Additive Spectrum B"), 0.0, 7.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw"), NJ_S("Square"), NJ_S("Triangle"), NJ_S("Organ"), NJ_S("Bell"), NJ_S("Vowel"), NJ_S("Brass"), NJ_S("Hollow") }, 1, NJ_S("Spectrum B"), {  } },
         Spec { 2502, NJ_S("OSC 1 Additive Morph"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
         Spec { 2503, NJ_S("OSC 1 Additive Partials"), 1.0, 64.0, 32.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Partials"), {  } },
-    });
-}
-static void allSpecs_216 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2504, NJ_S("OSC 1 Additive Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 2505, NJ_S("OSC 1 Additive Odd / Even"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Odd / Even"), {  } },
         Spec { 2506, NJ_S("OSC 1 Additive Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
@@ -9757,6 +9540,11 @@ static void allSpecs_216 (std::vector<Spec>& v)
         Spec { 2535, NJ_S("OSC 3 Additive Partials"), 1.0, 64.0, 32.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Partials"), {  } },
         Spec { 2536, NJ_S("OSC 3 Additive Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 2537, NJ_S("OSC 3 Additive Odd / Even"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Odd / Even"), {  } },
+    });
+}
+static void allSpecs_212 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2538, NJ_S("OSC 3 Additive Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 2539, NJ_S("OSC 3 Additive Formant"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Formant"), {  } },
         Spec { 2540, NJ_S("OSC 3 Additive Formant Gain"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Form. Gain"), {  } },
@@ -9765,11 +9553,6 @@ static void allSpecs_216 (std::vector<Spec>& v)
         Spec { 2543, NJ_S("OSC 3 Additive Partial Decay"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Partial Decay"), {  } },
         Spec { 2544, NJ_S("OSC 3 Additive Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2545, NJ_S("OSC 3 Additive Stereo Spread"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
-    });
-}
-static void allSpecs_217 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2546, NJ_S("OSC 3 Additive Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Bright"), {  } },
         Spec { 2548, NJ_S("OSC 4 Additive Spectrum A"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw"), NJ_S("Square"), NJ_S("Triangle"), NJ_S("Organ"), NJ_S("Bell"), NJ_S("Vowel"), NJ_S("Brass"), NJ_S("Hollow") }, 1, NJ_S("Spectrum A"), {  } },
         Spec { 2549, NJ_S("OSC 4 Additive Spectrum B"), 0.0, 7.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw"), NJ_S("Square"), NJ_S("Triangle"), NJ_S("Organ"), NJ_S("Bell"), NJ_S("Vowel"), NJ_S("Brass"), NJ_S("Hollow") }, 1, NJ_S("Spectrum B"), {  } },
@@ -9802,6 +9585,11 @@ static void allSpecs_217 (std::vector<Spec>& v)
         Spec { 2577, NJ_S("OSC 5 Additive Stereo Spread"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 2578, NJ_S("OSC 5 Additive Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Bright"), {  } },
         Spec { 2580, NJ_S("OSC 6 Additive Spectrum A"), 0.0, 7.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw"), NJ_S("Square"), NJ_S("Triangle"), NJ_S("Organ"), NJ_S("Bell"), NJ_S("Vowel"), NJ_S("Brass"), NJ_S("Hollow") }, 1, NJ_S("Spectrum A"), {  } },
+    });
+}
+static void allSpecs_213 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2581, NJ_S("OSC 6 Additive Spectrum B"), 0.0, 7.0, 3.0, NJ_S(""), NJ_S("sel"), { NJ_S("Saw"), NJ_S("Square"), NJ_S("Triangle"), NJ_S("Organ"), NJ_S("Bell"), NJ_S("Vowel"), NJ_S("Brass"), NJ_S("Hollow") }, 1, NJ_S("Spectrum B"), {  } },
         Spec { 2582, NJ_S("OSC 6 Additive Morph"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
         Spec { 2583, NJ_S("OSC 6 Additive Partials"), 1.0, 64.0, 32.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Partials"), {  } },
@@ -9810,123 +9598,12 @@ static void allSpecs_217 (std::vector<Spec>& v)
         Spec { 2586, NJ_S("OSC 6 Additive Inharmonicity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Inharm"), {  } },
         Spec { 2587, NJ_S("OSC 6 Additive Formant"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Formant"), {  } },
         Spec { 2588, NJ_S("OSC 6 Additive Formant Gain"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Form. Gain"), {  } },
-    });
-}
-static void allSpecs_218 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2589, NJ_S("OSC 6 Additive Shimmer"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shimmer"), {  } },
         Spec { 2590, NJ_S("OSC 6 Additive Shimmer Rate"), 0.1, 20.0, 2.0, NJ_S("Hz"), NJ_S("sld"), {  }, 1, NJ_S("Shim. Rate"), {  } },
         Spec { 2591, NJ_S("OSC 6 Additive Partial Decay"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Partial Decay"), {  } },
         Spec { 2592, NJ_S("OSC 6 Additive Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2593, NJ_S("OSC 6 Additive Stereo Spread"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 2594, NJ_S("OSC 6 Additive Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Bright"), {  } },
-        Spec { 2600, NJ_S("OSC 1 Drum Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2601, NJ_S("OSC 1 Drum Head Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Head Tone"), {  } },
-        Spec { 2602, NJ_S("OSC 1 Drum Hit Position"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit Position"), {  } },
-        Spec { 2603, NJ_S("OSC 1 Drum Stick"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stick"), {  } },
-        Spec { 2604, NJ_S("OSC 1 Drum Edge"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Edge"), {  } },
-        Spec { 2605, NJ_S("OSC 1 Drum Reso Head"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Head"), {  } },
-        Spec { 2606, NJ_S("OSC 1 Drum Reso Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Tune"), {  } },
-        Spec { 2607, NJ_S("OSC 1 Drum Shell"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell"), {  } },
-        Spec { 2608, NJ_S("OSC 1 Drum Shell Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell Depth"), {  } },
-        Spec { 2609, NJ_S("OSC 1 Drum Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2610, NJ_S("OSC 1 Drum Snare Tension"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare Tension"), {  } },
-        Spec { 2611, NJ_S("OSC 1 Drum Sympathetic"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sympathetic"), {  } },
-        Spec { 2612, NJ_S("OSC 1 Drum Tension"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2613, NJ_S("OSC 1 Drum Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Stick"), {  } },
-        Spec { 2614, NJ_S("OSC 1 Drum Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2615, NJ_S("OSC 1 Drum Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
-        Spec { 2616, NJ_S("OSC 2 Drum Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2617, NJ_S("OSC 2 Drum Head Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Head Tone"), {  } },
-        Spec { 2618, NJ_S("OSC 2 Drum Hit Position"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit Position"), {  } },
-        Spec { 2619, NJ_S("OSC 2 Drum Stick"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stick"), {  } },
-        Spec { 2620, NJ_S("OSC 2 Drum Edge"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Edge"), {  } },
-        Spec { 2621, NJ_S("OSC 2 Drum Reso Head"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Head"), {  } },
-        Spec { 2622, NJ_S("OSC 2 Drum Reso Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Tune"), {  } },
-        Spec { 2623, NJ_S("OSC 2 Drum Shell"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell"), {  } },
-        Spec { 2624, NJ_S("OSC 2 Drum Shell Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell Depth"), {  } },
-        Spec { 2625, NJ_S("OSC 2 Drum Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2626, NJ_S("OSC 2 Drum Snare Tension"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare Tension"), {  } },
-        Spec { 2627, NJ_S("OSC 2 Drum Sympathetic"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sympathetic"), {  } },
-        Spec { 2628, NJ_S("OSC 2 Drum Tension"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2629, NJ_S("OSC 2 Drum Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Stick"), {  } },
-        Spec { 2630, NJ_S("OSC 2 Drum Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2631, NJ_S("OSC 2 Drum Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
-        Spec { 2632, NJ_S("OSC 3 Drum Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2633, NJ_S("OSC 3 Drum Head Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Head Tone"), {  } },
-    });
-}
-static void allSpecs_219 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
-        Spec { 2634, NJ_S("OSC 3 Drum Hit Position"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit Position"), {  } },
-        Spec { 2635, NJ_S("OSC 3 Drum Stick"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stick"), {  } },
-        Spec { 2636, NJ_S("OSC 3 Drum Edge"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Edge"), {  } },
-        Spec { 2637, NJ_S("OSC 3 Drum Reso Head"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Head"), {  } },
-        Spec { 2638, NJ_S("OSC 3 Drum Reso Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Tune"), {  } },
-        Spec { 2639, NJ_S("OSC 3 Drum Shell"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell"), {  } },
-        Spec { 2640, NJ_S("OSC 3 Drum Shell Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell Depth"), {  } },
-        Spec { 2641, NJ_S("OSC 3 Drum Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2642, NJ_S("OSC 3 Drum Snare Tension"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare Tension"), {  } },
-        Spec { 2643, NJ_S("OSC 3 Drum Sympathetic"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sympathetic"), {  } },
-        Spec { 2644, NJ_S("OSC 3 Drum Tension"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2645, NJ_S("OSC 3 Drum Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Stick"), {  } },
-        Spec { 2646, NJ_S("OSC 3 Drum Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2647, NJ_S("OSC 3 Drum Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
-        Spec { 2648, NJ_S("OSC 4 Drum Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2649, NJ_S("OSC 4 Drum Head Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Head Tone"), {  } },
-        Spec { 2650, NJ_S("OSC 4 Drum Hit Position"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit Position"), {  } },
-        Spec { 2651, NJ_S("OSC 4 Drum Stick"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stick"), {  } },
-        Spec { 2652, NJ_S("OSC 4 Drum Edge"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Edge"), {  } },
-        Spec { 2653, NJ_S("OSC 4 Drum Reso Head"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Head"), {  } },
-        Spec { 2654, NJ_S("OSC 4 Drum Reso Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Tune"), {  } },
-        Spec { 2655, NJ_S("OSC 4 Drum Shell"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell"), {  } },
-        Spec { 2656, NJ_S("OSC 4 Drum Shell Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell Depth"), {  } },
-        Spec { 2657, NJ_S("OSC 4 Drum Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2658, NJ_S("OSC 4 Drum Snare Tension"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare Tension"), {  } },
-        Spec { 2659, NJ_S("OSC 4 Drum Sympathetic"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sympathetic"), {  } },
-        Spec { 2660, NJ_S("OSC 4 Drum Tension"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2661, NJ_S("OSC 4 Drum Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Stick"), {  } },
-        Spec { 2662, NJ_S("OSC 4 Drum Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2663, NJ_S("OSC 4 Drum Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
-        Spec { 2664, NJ_S("OSC 5 Drum Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2665, NJ_S("OSC 5 Drum Head Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Head Tone"), {  } },
-        Spec { 2666, NJ_S("OSC 5 Drum Hit Position"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit Position"), {  } },
-        Spec { 2667, NJ_S("OSC 5 Drum Stick"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stick"), {  } },
-        Spec { 2668, NJ_S("OSC 5 Drum Edge"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Edge"), {  } },
-        Spec { 2669, NJ_S("OSC 5 Drum Reso Head"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Head"), {  } },
-        Spec { 2670, NJ_S("OSC 5 Drum Reso Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Tune"), {  } },
-        Spec { 2671, NJ_S("OSC 5 Drum Shell"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell"), {  } },
-        Spec { 2672, NJ_S("OSC 5 Drum Shell Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell Depth"), {  } },
-        Spec { 2673, NJ_S("OSC 5 Drum Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-    });
-}
-static void allSpecs_220 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
-        Spec { 2674, NJ_S("OSC 5 Drum Snare Tension"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare Tension"), {  } },
-        Spec { 2675, NJ_S("OSC 5 Drum Sympathetic"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sympathetic"), {  } },
-        Spec { 2676, NJ_S("OSC 5 Drum Tension"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2677, NJ_S("OSC 5 Drum Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Stick"), {  } },
-        Spec { 2678, NJ_S("OSC 5 Drum Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2679, NJ_S("OSC 5 Drum Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
-        Spec { 2680, NJ_S("OSC 6 Drum Decay"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
-        Spec { 2681, NJ_S("OSC 6 Drum Head Tone"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Head Tone"), {  } },
-        Spec { 2682, NJ_S("OSC 6 Drum Hit Position"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Hit Position"), {  } },
-        Spec { 2683, NJ_S("OSC 6 Drum Stick"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stick"), {  } },
-        Spec { 2684, NJ_S("OSC 6 Drum Edge"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Edge"), {  } },
-        Spec { 2685, NJ_S("OSC 6 Drum Reso Head"), 0.0, 1.0, 0.6, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Head"), {  } },
-        Spec { 2686, NJ_S("OSC 6 Drum Reso Tune"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Reso Tune"), {  } },
-        Spec { 2687, NJ_S("OSC 6 Drum Shell"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell"), {  } },
-        Spec { 2688, NJ_S("OSC 6 Drum Shell Depth"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shell Depth"), {  } },
-        Spec { 2689, NJ_S("OSC 6 Drum Snare"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare"), {  } },
-        Spec { 2690, NJ_S("OSC 6 Drum Snare Tension"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Snare Tension"), {  } },
-        Spec { 2691, NJ_S("OSC 6 Drum Sympathetic"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sympathetic"), {  } },
-        Spec { 2692, NJ_S("OSC 6 Drum Tension"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tension"), {  } },
-        Spec { 2693, NJ_S("OSC 6 Drum Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Stick"), {  } },
-        Spec { 2694, NJ_S("OSC 6 Drum Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
-        Spec { 2695, NJ_S("OSC 6 Drum Size"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Size"), {  } },
         Spec { 2700, NJ_S("OSC 1 Spectral Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Resynth"), NJ_S("Spectrum") }, 1, NJ_S("Mode"), {  } },
         Spec { 2701, NJ_S("OSC 1 Spectral Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
         Spec { 2702, NJ_S("OSC 1 Spectral Position B"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position B"), {  } },
@@ -9945,11 +9622,6 @@ static void allSpecs_220 (std::vector<Spec>& v)
         Spec { 2715, NJ_S("OSC 1 Spectral Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Pos"), {  } },
         Spec { 2716, NJ_S("OSC 2 Spectral Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Resynth"), NJ_S("Spectrum") }, 1, NJ_S("Mode"), {  } },
         Spec { 2717, NJ_S("OSC 2 Spectral Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
-    });
-}
-static void allSpecs_221 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2718, NJ_S("OSC 2 Spectral Position B"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position B"), {  } },
         Spec { 2719, NJ_S("OSC 2 Spectral Morph"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
         Spec { 2720, NJ_S("OSC 2 Spectral Scan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Scan"), {  } },
@@ -9958,6 +9630,11 @@ static void allSpecs_221 (std::vector<Spec>& v)
         Spec { 2723, NJ_S("OSC 2 Spectral Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 2724, NJ_S("OSC 2 Spectral Harmonics"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Harmonics"), {  } },
         Spec { 2725, NJ_S("OSC 2 Spectral Odd Even"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Odd / Even"), {  } },
+    });
+}
+static void allSpecs_214 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2726, NJ_S("OSC 2 Spectral Comb"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Comb"), {  } },
         Spec { 2727, NJ_S("OSC 2 Spectral Contrast"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Contrast"), {  } },
         Spec { 2728, NJ_S("OSC 2 Spectral Jitter"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Jitter"), {  } },
@@ -9990,11 +9667,6 @@ static void allSpecs_221 (std::vector<Spec>& v)
         Spec { 2755, NJ_S("OSC 4 Spectral Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 2756, NJ_S("OSC 4 Spectral Harmonics"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Harmonics"), {  } },
         Spec { 2757, NJ_S("OSC 4 Spectral Odd Even"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Odd / Even"), {  } },
-    });
-}
-static void allSpecs_222 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2758, NJ_S("OSC 4 Spectral Comb"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Comb"), {  } },
         Spec { 2759, NJ_S("OSC 4 Spectral Contrast"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Contrast"), {  } },
         Spec { 2760, NJ_S("OSC 4 Spectral Jitter"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Jitter"), {  } },
@@ -10003,6 +9675,11 @@ static void allSpecs_222 (std::vector<Spec>& v)
         Spec { 2763, NJ_S("OSC 4 Spectral Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Pos"), {  } },
         Spec { 2764, NJ_S("OSC 5 Spectral Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Resynth"), NJ_S("Spectrum") }, 1, NJ_S("Mode"), {  } },
         Spec { 2765, NJ_S("OSC 5 Spectral Position"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position"), {  } },
+    });
+}
+static void allSpecs_215 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2766, NJ_S("OSC 5 Spectral Position B"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Position B"), {  } },
         Spec { 2767, NJ_S("OSC 5 Spectral Morph"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Morph"), {  } },
         Spec { 2768, NJ_S("OSC 5 Spectral Scan"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Scan"), {  } },
@@ -10035,11 +9712,6 @@ static void allSpecs_222 (std::vector<Spec>& v)
         Spec { 2795, NJ_S("OSC 6 Spectral Velocity"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Pos"), {  } },
         Spec { 2800, NJ_S("OSC 1 SoundFont Gain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 2801, NJ_S("OSC 1 SoundFont Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel Sens"), {  } },
-    });
-}
-static void allSpecs_223 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2802, NJ_S("OSC 1 SoundFont Attack"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
         Spec { 2803, NJ_S("OSC 1 SoundFont Decay"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 2804, NJ_S("OSC 1 SoundFont Sustain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sustain"), {  } },
@@ -10048,6 +9720,11 @@ static void allSpecs_223 (std::vector<Spec>& v)
         Spec { 2807, NJ_S("OSC 1 SoundFont Stereo"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stereo"), {  } },
         Spec { 2808, NJ_S("OSC 1 SoundFont Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Start"), {  } },
         Spec { 2809, NJ_S("OSC 1 SoundFont Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
+    });
+}
+static void allSpecs_216 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2816, NJ_S("OSC 2 SoundFont Gain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 2817, NJ_S("OSC 2 SoundFont Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel Sens"), {  } },
         Spec { 2818, NJ_S("OSC 2 SoundFont Attack"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
@@ -10080,11 +9757,6 @@ static void allSpecs_223 (std::vector<Spec>& v)
         Spec { 2857, NJ_S("OSC 4 SoundFont Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
         Spec { 2864, NJ_S("OSC 5 SoundFont Gain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 2865, NJ_S("OSC 5 SoundFont Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel Sens"), {  } },
-    });
-}
-static void allSpecs_224 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 2866, NJ_S("OSC 5 SoundFont Attack"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
         Spec { 2867, NJ_S("OSC 5 SoundFont Decay"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Decay"), {  } },
         Spec { 2868, NJ_S("OSC 5 SoundFont Sustain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Sustain"), {  } },
@@ -10093,6 +9765,11 @@ static void allSpecs_224 (std::vector<Spec>& v)
         Spec { 2871, NJ_S("OSC 5 SoundFont Stereo"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stereo"), {  } },
         Spec { 2872, NJ_S("OSC 5 SoundFont Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Start"), {  } },
         Spec { 2873, NJ_S("OSC 5 SoundFont Drive"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Drive"), {  } },
+    });
+}
+static void allSpecs_217 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 2880, NJ_S("OSC 6 SoundFont Gain"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 2881, NJ_S("OSC 6 SoundFont Velocity"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel Sens"), {  } },
         Spec { 2882, NJ_S("OSC 6 SoundFont Attack"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Attack"), {  } },
@@ -10125,11 +9802,6 @@ static void allSpecs_224 (std::vector<Spec>& v)
         Spec { 3519, NJ_S("OSC 2 Bagpipe Bore Shape"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bore Shape"), {  } },
         Spec { 3520, NJ_S("OSC 2 Bagpipe Coupling"), 0.0, 1.0, 0.22, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Coupling"), {  } },
         Spec { 3521, NJ_S("OSC 2 Bagpipe Bore"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bore"), {  } },
-    });
-}
-static void allSpecs_225 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 3522, NJ_S("OSC 2 Bagpipe Fluctuation"), 0.0, 1.0, 0.18, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Fluct."), {  } },
         Spec { 3523, NJ_S("OSC 2 Bagpipe Air"), 0.0, 1.0, 0.05, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Air"), {  } },
         Spec { 3524, NJ_S("OSC 2 Bagpipe Colour Mix"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Colour Mix"), {  } },
@@ -10138,6 +9810,11 @@ static void allSpecs_225 (std::vector<Spec>& v)
         Spec { 3527, NJ_S("OSC 2 Bagpipe Drone Chord"), 0.0, 4.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Octaves"), NJ_S("Oct + Fifth"), NJ_S("Fifth"), NJ_S("Minor") }, 1, NJ_S("Drones"), {  } },
         Spec { 3528, NJ_S("OSC 2 Bagpipe Drone Key"), 0.0, 11.0, 9.0, NJ_S(""), NJ_S("sel"), { NJ_S("C"), NJ_S("C#"), NJ_S("D"), NJ_S("D#"), NJ_S("E"), NJ_S("F"), NJ_S("F#"), NJ_S("G"), NJ_S("G#"), NJ_S("A"), NJ_S("A#"), NJ_S("B") }, 1, NJ_S("Key"), {  } },
         Spec { 3529, NJ_S("OSC 2 Bagpipe Strike-In"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Strike-In"), {  } },
+    });
+}
+static void allSpecs_218 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3530, NJ_S("OSC 2 Bagpipe Vibrato"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vibrato"), {  } },
         Spec { 3531, NJ_S("OSC 2 Bagpipe Blow"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Blow"), {  } },
         Spec { 3532, NJ_S("OSC 3 Bagpipe Scale"), 0.0, 2.0, 2.0, NJ_S(""), NJ_S("sel"), { NJ_S("Equal"), NJ_S("Just"), NJ_S("Highland") }, 1, NJ_S("Scale"), {  } },
@@ -10170,11 +9847,6 @@ static void allSpecs_225 (std::vector<Spec>& v)
         Spec { 3559, NJ_S("OSC 4 Bagpipe Drone Chord"), 0.0, 4.0, 1.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Octaves"), NJ_S("Oct + Fifth"), NJ_S("Fifth"), NJ_S("Minor") }, 1, NJ_S("Drones"), {  } },
         Spec { 3560, NJ_S("OSC 4 Bagpipe Drone Key"), 0.0, 11.0, 9.0, NJ_S(""), NJ_S("sel"), { NJ_S("C"), NJ_S("C#"), NJ_S("D"), NJ_S("D#"), NJ_S("E"), NJ_S("F"), NJ_S("F#"), NJ_S("G"), NJ_S("G#"), NJ_S("A"), NJ_S("A#"), NJ_S("B") }, 1, NJ_S("Key"), {  } },
         Spec { 3561, NJ_S("OSC 4 Bagpipe Strike-In"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Strike-In"), {  } },
-    });
-}
-static void allSpecs_226 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 3562, NJ_S("OSC 4 Bagpipe Vibrato"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vibrato"), {  } },
         Spec { 3563, NJ_S("OSC 4 Bagpipe Blow"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Blow"), {  } },
         Spec { 3564, NJ_S("OSC 5 Bagpipe Scale"), 0.0, 2.0, 2.0, NJ_S(""), NJ_S("sel"), { NJ_S("Equal"), NJ_S("Just"), NJ_S("Highland") }, 1, NJ_S("Scale"), {  } },
@@ -10183,6 +9855,11 @@ static void allSpecs_226 (std::vector<Spec>& v)
         Spec { 3567, NJ_S("OSC 5 Bagpipe Bore Shape"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bore Shape"), {  } },
         Spec { 3568, NJ_S("OSC 5 Bagpipe Coupling"), 0.0, 1.0, 0.22, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Coupling"), {  } },
         Spec { 3569, NJ_S("OSC 5 Bagpipe Bore"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Bore"), {  } },
+    });
+}
+static void allSpecs_219 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 3570, NJ_S("OSC 5 Bagpipe Fluctuation"), 0.0, 1.0, 0.18, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Fluct."), {  } },
         Spec { 3571, NJ_S("OSC 5 Bagpipe Air"), 0.0, 1.0, 0.05, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Air"), {  } },
         Spec { 3572, NJ_S("OSC 5 Bagpipe Colour Mix"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Colour Mix"), {  } },
@@ -10215,11 +9892,6 @@ static void allSpecs_226 (std::vector<Spec>& v)
         Spec { 12303, NJ_S("OSC 1 Sample Loop Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Forward"), NJ_S("Ping-Pong") }, 1, NJ_S("Loop Mode"), {  } },
         Spec { 12304, NJ_S("OSC 1 Sample Loop Crossfade"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Crossfade"), {  } },
         Spec { 12305, NJ_S("OSC 1 Sample Reverse"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Reverse"), {  } },
-    });
-}
-static void allSpecs_227 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 12306, NJ_S("OSC 1 Sample Interpolation"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("btn"), { NJ_S("Linear"), NJ_S("Cubic") }, 1, NJ_S("Interp"), {  } },
         Spec { 12307, NJ_S("OSC 1 Sample Gain"), -24.0, 12.0, 0.0, NJ_S("dB"), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 12308, NJ_S("OSC 1 Sample Vel Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Start"), {  } },
@@ -10228,6 +9900,11 @@ static void allSpecs_227 (std::vector<Spec>& v)
         Spec { 12316, NJ_S("OSC 2 Sample End"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("End"), {  } },
         Spec { 12317, NJ_S("OSC 2 Sample Loop Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Loop Start"), {  } },
         Spec { 12318, NJ_S("OSC 2 Sample Loop End"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Loop End"), {  } },
+    });
+}
+static void allSpecs_220 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 12319, NJ_S("OSC 2 Sample Loop Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Forward"), NJ_S("Ping-Pong") }, 1, NJ_S("Loop Mode"), {  } },
         Spec { 12320, NJ_S("OSC 2 Sample Loop Crossfade"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Crossfade"), {  } },
         Spec { 12321, NJ_S("OSC 2 Sample Reverse"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Off"), NJ_S("On") }, 1, NJ_S("Reverse"), {  } },
@@ -10260,11 +9937,6 @@ static void allSpecs_227 (std::vector<Spec>& v)
         Spec { 12358, NJ_S("OSC 4 Sample Width"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 12364, NJ_S("OSC 5 Sample End"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("End"), {  } },
         Spec { 12365, NJ_S("OSC 5 Sample Loop Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Loop Start"), {  } },
-    });
-}
-static void allSpecs_228 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 12366, NJ_S("OSC 5 Sample Loop End"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Loop End"), {  } },
         Spec { 12367, NJ_S("OSC 5 Sample Loop Mode"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Forward"), NJ_S("Ping-Pong") }, 1, NJ_S("Loop Mode"), {  } },
         Spec { 12368, NJ_S("OSC 5 Sample Loop Crossfade"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Crossfade"), {  } },
@@ -10273,6 +9945,11 @@ static void allSpecs_228 (std::vector<Spec>& v)
         Spec { 12371, NJ_S("OSC 5 Sample Gain"), -24.0, 12.0, 0.0, NJ_S("dB"), NJ_S("sld"), {  }, 1, NJ_S("Gain"), {  } },
         Spec { 12372, NJ_S("OSC 5 Sample Vel Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Vel > Start"), {  } },
         Spec { 12373, NJ_S("OSC 5 Sample Slices"), 1.0, 64.0, 1.0, NJ_S(""), NJ_S("stp"), {  }, 1, NJ_S("Slices"), {  } },
+    });
+}
+static void allSpecs_221 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 12374, NJ_S("OSC 5 Sample Width"), 0.0, 2.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Width"), {  } },
         Spec { 12380, NJ_S("OSC 6 Sample End"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("End"), {  } },
         Spec { 12381, NJ_S("OSC 6 Sample Loop Start"), 0.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Loop Start"), {  } },
@@ -10305,11 +9982,6 @@ static void allSpecs_228 (std::vector<Spec>& v)
         Spec { 12565, NJ_S("OSC 5 Warp 3 Amount"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp 3 Amt"), {  } },
         Spec { 12566, NJ_S("OSC 5 WT Morph"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Fade"), NJ_S("Smooth"), NJ_S("Stepped") }, 1, NJ_S("Morph"), {  } },
         Spec { 12567, NJ_S("OSC 5 WT Tone"), 0.0, 1.0, 1.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tone"), {  } },
-    });
-}
-static void allSpecs_229 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 12580, NJ_S("OSC 6 Warp 3 Mode"), 0.0, 26.0, 0.0, NJ_S(""), NJ_S("sel"), { NJ_S("Off"), NJ_S("Bend +"), NJ_S("Bend −"), NJ_S("Sync"), NJ_S("PWM"), NJ_S("Mirror"), NJ_S("Flip"), NJ_S("Quantize"), NJ_S("Fold"), NJ_S("Smear"), NJ_S("Ripple"), NJ_S("Stairs"), NJ_S("Fold Phase"), NJ_S("Clip"), NJ_S("Rectify"), NJ_S("Wrap"), NJ_S("Asym"), NJ_S("Drive"), NJ_S("Pinch"), NJ_S("Spread"), NJ_S("Slice"), NJ_S("Twin"), NJ_S("Cheby 3"), NJ_S("Cheby 5"), NJ_S("Deadzone"), NJ_S("Expand"), NJ_S("Compress") }, 1, NJ_S("Warp 3"), {  } },
         Spec { 12581, NJ_S("OSC 6 Warp 3 Amount"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Warp 3 Amt"), {  } },
         Spec { 12582, NJ_S("OSC 6 WT Morph"), 0.0, 2.0, 0.0, NJ_S(""), NJ_S("btn"), { NJ_S("Fade"), NJ_S("Smooth"), NJ_S("Stepped") }, 1, NJ_S("Morph"), {  } },
@@ -10318,6 +9990,11 @@ static void allSpecs_229 (std::vector<Spec>& v)
         Spec { 4801, NJ_S("OSC 1 Swarm Order"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Order"), {  } },
         Spec { 4802, NJ_S("OSC 1 Swarm Repel"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Repel"), {  } },
         Spec { 4803, NJ_S("OSC 1 Swarm Wander"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Wander"), {  } },
+    });
+}
+static void allSpecs_222 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 4804, NJ_S("OSC 1 Swarm Speed"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Speed"), {  } },
         Spec { 4805, NJ_S("OSC 1 Swarm Spread"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spread"), {  } },
         Spec { 4806, NJ_S("OSC 1 Swarm Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
@@ -10350,11 +10027,6 @@ static void allSpecs_229 (std::vector<Spec>& v)
         Spec { 4851, NJ_S("OSC 4 Swarm Wander"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Wander"), {  } },
         Spec { 4852, NJ_S("OSC 4 Swarm Speed"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Speed"), {  } },
         Spec { 4853, NJ_S("OSC 4 Swarm Spread"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spread"), {  } },
-    });
-}
-static void allSpecs_230 (std::vector<Spec>& v)
-{
-    v.insert (v.end(), {
         Spec { 4854, NJ_S("OSC 4 Swarm Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
         Spec { 4855, NJ_S("OSC 4 Swarm Stretch"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Stretch"), {  } },
         Spec { 4856, NJ_S("OSC 4 Swarm Shimmer"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Shimmer"), {  } },
@@ -10363,6 +10035,11 @@ static void allSpecs_230 (std::vector<Spec>& v)
         Spec { 4865, NJ_S("OSC 5 Swarm Order"), 0.0, 1.0, 0.7, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Order"), {  } },
         Spec { 4866, NJ_S("OSC 5 Swarm Repel"), 0.0, 1.0, 0.3, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Repel"), {  } },
         Spec { 4867, NJ_S("OSC 5 Swarm Wander"), 0.0, 1.0, 0.25, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Wander"), {  } },
+    });
+}
+static void allSpecs_223 (std::vector<Spec>& v)
+{
+    v.insert (v.end(), {
         Spec { 4868, NJ_S("OSC 5 Swarm Speed"), 0.0, 1.0, 0.4, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Speed"), {  } },
         Spec { 4869, NJ_S("OSC 5 Swarm Spread"), 0.0, 1.0, 0.5, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Spread"), {  } },
         Spec { 4870, NJ_S("OSC 5 Swarm Tilt"), -1.0, 1.0, 0.0, NJ_S(""), NJ_S("sld"), {  }, 1, NJ_S("Tilt"), {  } },
@@ -10383,7 +10060,7 @@ static void allSpecs_230 (std::vector<Spec>& v)
 }
 const std::vector<Spec>& allSpecs()
 {
-    static const std::vector<Spec> v = [] { std::vector<Spec> r; allSpecs_0 (r); allSpecs_1 (r); allSpecs_2 (r); allSpecs_3 (r); allSpecs_4 (r); allSpecs_5 (r); allSpecs_6 (r); allSpecs_7 (r); allSpecs_8 (r); allSpecs_9 (r); allSpecs_10 (r); allSpecs_11 (r); allSpecs_12 (r); allSpecs_13 (r); allSpecs_14 (r); allSpecs_15 (r); allSpecs_16 (r); allSpecs_17 (r); allSpecs_18 (r); allSpecs_19 (r); allSpecs_20 (r); allSpecs_21 (r); allSpecs_22 (r); allSpecs_23 (r); allSpecs_24 (r); allSpecs_25 (r); allSpecs_26 (r); allSpecs_27 (r); allSpecs_28 (r); allSpecs_29 (r); allSpecs_30 (r); allSpecs_31 (r); allSpecs_32 (r); allSpecs_33 (r); allSpecs_34 (r); allSpecs_35 (r); allSpecs_36 (r); allSpecs_37 (r); allSpecs_38 (r); allSpecs_39 (r); allSpecs_40 (r); allSpecs_41 (r); allSpecs_42 (r); allSpecs_43 (r); allSpecs_44 (r); allSpecs_45 (r); allSpecs_46 (r); allSpecs_47 (r); allSpecs_48 (r); allSpecs_49 (r); allSpecs_50 (r); allSpecs_51 (r); allSpecs_52 (r); allSpecs_53 (r); allSpecs_54 (r); allSpecs_55 (r); allSpecs_56 (r); allSpecs_57 (r); allSpecs_58 (r); allSpecs_59 (r); allSpecs_60 (r); allSpecs_61 (r); allSpecs_62 (r); allSpecs_63 (r); allSpecs_64 (r); allSpecs_65 (r); allSpecs_66 (r); allSpecs_67 (r); allSpecs_68 (r); allSpecs_69 (r); allSpecs_70 (r); allSpecs_71 (r); allSpecs_72 (r); allSpecs_73 (r); allSpecs_74 (r); allSpecs_75 (r); allSpecs_76 (r); allSpecs_77 (r); allSpecs_78 (r); allSpecs_79 (r); allSpecs_80 (r); allSpecs_81 (r); allSpecs_82 (r); allSpecs_83 (r); allSpecs_84 (r); allSpecs_85 (r); allSpecs_86 (r); allSpecs_87 (r); allSpecs_88 (r); allSpecs_89 (r); allSpecs_90 (r); allSpecs_91 (r); allSpecs_92 (r); allSpecs_93 (r); allSpecs_94 (r); allSpecs_95 (r); allSpecs_96 (r); allSpecs_97 (r); allSpecs_98 (r); allSpecs_99 (r); allSpecs_100 (r); allSpecs_101 (r); allSpecs_102 (r); allSpecs_103 (r); allSpecs_104 (r); allSpecs_105 (r); allSpecs_106 (r); allSpecs_107 (r); allSpecs_108 (r); allSpecs_109 (r); allSpecs_110 (r); allSpecs_111 (r); allSpecs_112 (r); allSpecs_113 (r); allSpecs_114 (r); allSpecs_115 (r); allSpecs_116 (r); allSpecs_117 (r); allSpecs_118 (r); allSpecs_119 (r); allSpecs_120 (r); allSpecs_121 (r); allSpecs_122 (r); allSpecs_123 (r); allSpecs_124 (r); allSpecs_125 (r); allSpecs_126 (r); allSpecs_127 (r); allSpecs_128 (r); allSpecs_129 (r); allSpecs_130 (r); allSpecs_131 (r); allSpecs_132 (r); allSpecs_133 (r); allSpecs_134 (r); allSpecs_135 (r); allSpecs_136 (r); allSpecs_137 (r); allSpecs_138 (r); allSpecs_139 (r); allSpecs_140 (r); allSpecs_141 (r); allSpecs_142 (r); allSpecs_143 (r); allSpecs_144 (r); allSpecs_145 (r); allSpecs_146 (r); allSpecs_147 (r); allSpecs_148 (r); allSpecs_149 (r); allSpecs_150 (r); allSpecs_151 (r); allSpecs_152 (r); allSpecs_153 (r); allSpecs_154 (r); allSpecs_155 (r); allSpecs_156 (r); allSpecs_157 (r); allSpecs_158 (r); allSpecs_159 (r); allSpecs_160 (r); allSpecs_161 (r); allSpecs_162 (r); allSpecs_163 (r); allSpecs_164 (r); allSpecs_165 (r); allSpecs_166 (r); allSpecs_167 (r); allSpecs_168 (r); allSpecs_169 (r); allSpecs_170 (r); allSpecs_171 (r); allSpecs_172 (r); allSpecs_173 (r); allSpecs_174 (r); allSpecs_175 (r); allSpecs_176 (r); allSpecs_177 (r); allSpecs_178 (r); allSpecs_179 (r); allSpecs_180 (r); allSpecs_181 (r); allSpecs_182 (r); allSpecs_183 (r); allSpecs_184 (r); allSpecs_185 (r); allSpecs_186 (r); allSpecs_187 (r); allSpecs_188 (r); allSpecs_189 (r); allSpecs_190 (r); allSpecs_191 (r); allSpecs_192 (r); allSpecs_193 (r); allSpecs_194 (r); allSpecs_195 (r); allSpecs_196 (r); allSpecs_197 (r); allSpecs_198 (r); allSpecs_199 (r); allSpecs_200 (r); allSpecs_201 (r); allSpecs_202 (r); allSpecs_203 (r); allSpecs_204 (r); allSpecs_205 (r); allSpecs_206 (r); allSpecs_207 (r); allSpecs_208 (r); allSpecs_209 (r); allSpecs_210 (r); allSpecs_211 (r); allSpecs_212 (r); allSpecs_213 (r); allSpecs_214 (r); allSpecs_215 (r); allSpecs_216 (r); allSpecs_217 (r); allSpecs_218 (r); allSpecs_219 (r); allSpecs_220 (r); allSpecs_221 (r); allSpecs_222 (r); allSpecs_223 (r); allSpecs_224 (r); allSpecs_225 (r); allSpecs_226 (r); allSpecs_227 (r); allSpecs_228 (r); allSpecs_229 (r); allSpecs_230 (r); return r; }();
+    static const std::vector<Spec> v = [] { std::vector<Spec> r; allSpecs_0 (r); allSpecs_1 (r); allSpecs_2 (r); allSpecs_3 (r); allSpecs_4 (r); allSpecs_5 (r); allSpecs_6 (r); allSpecs_7 (r); allSpecs_8 (r); allSpecs_9 (r); allSpecs_10 (r); allSpecs_11 (r); allSpecs_12 (r); allSpecs_13 (r); allSpecs_14 (r); allSpecs_15 (r); allSpecs_16 (r); allSpecs_17 (r); allSpecs_18 (r); allSpecs_19 (r); allSpecs_20 (r); allSpecs_21 (r); allSpecs_22 (r); allSpecs_23 (r); allSpecs_24 (r); allSpecs_25 (r); allSpecs_26 (r); allSpecs_27 (r); allSpecs_28 (r); allSpecs_29 (r); allSpecs_30 (r); allSpecs_31 (r); allSpecs_32 (r); allSpecs_33 (r); allSpecs_34 (r); allSpecs_35 (r); allSpecs_36 (r); allSpecs_37 (r); allSpecs_38 (r); allSpecs_39 (r); allSpecs_40 (r); allSpecs_41 (r); allSpecs_42 (r); allSpecs_43 (r); allSpecs_44 (r); allSpecs_45 (r); allSpecs_46 (r); allSpecs_47 (r); allSpecs_48 (r); allSpecs_49 (r); allSpecs_50 (r); allSpecs_51 (r); allSpecs_52 (r); allSpecs_53 (r); allSpecs_54 (r); allSpecs_55 (r); allSpecs_56 (r); allSpecs_57 (r); allSpecs_58 (r); allSpecs_59 (r); allSpecs_60 (r); allSpecs_61 (r); allSpecs_62 (r); allSpecs_63 (r); allSpecs_64 (r); allSpecs_65 (r); allSpecs_66 (r); allSpecs_67 (r); allSpecs_68 (r); allSpecs_69 (r); allSpecs_70 (r); allSpecs_71 (r); allSpecs_72 (r); allSpecs_73 (r); allSpecs_74 (r); allSpecs_75 (r); allSpecs_76 (r); allSpecs_77 (r); allSpecs_78 (r); allSpecs_79 (r); allSpecs_80 (r); allSpecs_81 (r); allSpecs_82 (r); allSpecs_83 (r); allSpecs_84 (r); allSpecs_85 (r); allSpecs_86 (r); allSpecs_87 (r); allSpecs_88 (r); allSpecs_89 (r); allSpecs_90 (r); allSpecs_91 (r); allSpecs_92 (r); allSpecs_93 (r); allSpecs_94 (r); allSpecs_95 (r); allSpecs_96 (r); allSpecs_97 (r); allSpecs_98 (r); allSpecs_99 (r); allSpecs_100 (r); allSpecs_101 (r); allSpecs_102 (r); allSpecs_103 (r); allSpecs_104 (r); allSpecs_105 (r); allSpecs_106 (r); allSpecs_107 (r); allSpecs_108 (r); allSpecs_109 (r); allSpecs_110 (r); allSpecs_111 (r); allSpecs_112 (r); allSpecs_113 (r); allSpecs_114 (r); allSpecs_115 (r); allSpecs_116 (r); allSpecs_117 (r); allSpecs_118 (r); allSpecs_119 (r); allSpecs_120 (r); allSpecs_121 (r); allSpecs_122 (r); allSpecs_123 (r); allSpecs_124 (r); allSpecs_125 (r); allSpecs_126 (r); allSpecs_127 (r); allSpecs_128 (r); allSpecs_129 (r); allSpecs_130 (r); allSpecs_131 (r); allSpecs_132 (r); allSpecs_133 (r); allSpecs_134 (r); allSpecs_135 (r); allSpecs_136 (r); allSpecs_137 (r); allSpecs_138 (r); allSpecs_139 (r); allSpecs_140 (r); allSpecs_141 (r); allSpecs_142 (r); allSpecs_143 (r); allSpecs_144 (r); allSpecs_145 (r); allSpecs_146 (r); allSpecs_147 (r); allSpecs_148 (r); allSpecs_149 (r); allSpecs_150 (r); allSpecs_151 (r); allSpecs_152 (r); allSpecs_153 (r); allSpecs_154 (r); allSpecs_155 (r); allSpecs_156 (r); allSpecs_157 (r); allSpecs_158 (r); allSpecs_159 (r); allSpecs_160 (r); allSpecs_161 (r); allSpecs_162 (r); allSpecs_163 (r); allSpecs_164 (r); allSpecs_165 (r); allSpecs_166 (r); allSpecs_167 (r); allSpecs_168 (r); allSpecs_169 (r); allSpecs_170 (r); allSpecs_171 (r); allSpecs_172 (r); allSpecs_173 (r); allSpecs_174 (r); allSpecs_175 (r); allSpecs_176 (r); allSpecs_177 (r); allSpecs_178 (r); allSpecs_179 (r); allSpecs_180 (r); allSpecs_181 (r); allSpecs_182 (r); allSpecs_183 (r); allSpecs_184 (r); allSpecs_185 (r); allSpecs_186 (r); allSpecs_187 (r); allSpecs_188 (r); allSpecs_189 (r); allSpecs_190 (r); allSpecs_191 (r); allSpecs_192 (r); allSpecs_193 (r); allSpecs_194 (r); allSpecs_195 (r); allSpecs_196 (r); allSpecs_197 (r); allSpecs_198 (r); allSpecs_199 (r); allSpecs_200 (r); allSpecs_201 (r); allSpecs_202 (r); allSpecs_203 (r); allSpecs_204 (r); allSpecs_205 (r); allSpecs_206 (r); allSpecs_207 (r); allSpecs_208 (r); allSpecs_209 (r); allSpecs_210 (r); allSpecs_211 (r); allSpecs_212 (r); allSpecs_213 (r); allSpecs_214 (r); allSpecs_215 (r); allSpecs_216 (r); allSpecs_217 (r); allSpecs_218 (r); allSpecs_219 (r); allSpecs_220 (r); allSpecs_221 (r); allSpecs_222 (r); allSpecs_223 (r); return r; }();
     return v;
 }
 static void filterTypes_0 (juce::StringArray& v)
@@ -10793,22 +10470,22 @@ static void modDst_2 (juce::StringArray& v)
     v.add (NJ_S("AM F > D"));
     v.add (NJ_S("AM F > E"));
     v.add (NJ_S("AM F > F"));
-    v.add (NJ_S("OSC 1 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 1 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 1 Physical Noise Time"));
-    v.add (NJ_S("OSC 1 Physical A Model"));
-    v.add (NJ_S("OSC 1 Physical A Decay"));
-    v.add (NJ_S("OSC 1 Physical A Material"));
-    v.add (NJ_S("OSC 1 Physical A Hit Position"));
-    v.add (NJ_S("OSC 1 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 1 Physical B Model"));
-    v.add (NJ_S("OSC 1 Physical B Decay"));
-    v.add (NJ_S("OSC 1 Physical B Material"));
-    v.add (NJ_S("OSC 1 Physical B Hit Position"));
-    v.add (NJ_S("OSC 1 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 1 Physical B Tune"));
-    v.add (NJ_S("OSC 1 Physical A / B Balance"));
-    v.add (NJ_S("OSC 1 Physical Coupling"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 1 Juno Saw Level"));
     v.add (NJ_S("OSC 1 Juno Pulse Level"));
     v.add (NJ_S("OSC 1 Juno Pulse Width"));
@@ -10824,25 +10501,25 @@ static void modDst_2 (juce::StringArray& v)
     v.add (NJ_S("OSC 1 Juno Sub Wave"));
     v.add (NJ_S("OSC 1 Juno PWM Source"));
     v.add (NJ_S("OSC 1 Juno Vibrato"));
-    v.add (NJ_S("OSC 2 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 2 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 2 Physical Noise Time"));
-    v.add (NJ_S("OSC 2 Physical A Model"));
-    v.add (NJ_S("OSC 2 Physical A Decay"));
-    v.add (NJ_S("OSC 2 Physical A Material"));
-    v.add (NJ_S("OSC 2 Physical A Hit Position"));
-    v.add (NJ_S("OSC 2 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 2 Physical B Model"));
-    v.add (NJ_S("OSC 2 Physical B Decay"));
-    v.add (NJ_S("OSC 2 Physical B Material"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
 }
 static void modDst_3 (juce::StringArray& v)
 {
-    v.add (NJ_S("OSC 2 Physical B Hit Position"));
-    v.add (NJ_S("OSC 2 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 2 Physical B Tune"));
-    v.add (NJ_S("OSC 2 Physical A / B Balance"));
-    v.add (NJ_S("OSC 2 Physical Coupling"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 2 Juno Saw Level"));
     v.add (NJ_S("OSC 2 Juno Pulse Level"));
     v.add (NJ_S("OSC 2 Juno Pulse Width"));
@@ -10858,22 +10535,22 @@ static void modDst_3 (juce::StringArray& v)
     v.add (NJ_S("OSC 2 Juno Sub Wave"));
     v.add (NJ_S("OSC 2 Juno PWM Source"));
     v.add (NJ_S("OSC 2 Juno Vibrato"));
-    v.add (NJ_S("OSC 3 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 3 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 3 Physical Noise Time"));
-    v.add (NJ_S("OSC 3 Physical A Model"));
-    v.add (NJ_S("OSC 3 Physical A Decay"));
-    v.add (NJ_S("OSC 3 Physical A Material"));
-    v.add (NJ_S("OSC 3 Physical A Hit Position"));
-    v.add (NJ_S("OSC 3 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 3 Physical B Model"));
-    v.add (NJ_S("OSC 3 Physical B Decay"));
-    v.add (NJ_S("OSC 3 Physical B Material"));
-    v.add (NJ_S("OSC 3 Physical B Hit Position"));
-    v.add (NJ_S("OSC 3 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 3 Physical B Tune"));
-    v.add (NJ_S("OSC 3 Physical A / B Balance"));
-    v.add (NJ_S("OSC 3 Physical Coupling"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 3 Juno Saw Level"));
     v.add (NJ_S("OSC 3 Juno Pulse Level"));
     v.add (NJ_S("OSC 3 Juno Pulse Width"));
@@ -10889,22 +10566,22 @@ static void modDst_3 (juce::StringArray& v)
     v.add (NJ_S("OSC 3 Juno Sub Wave"));
     v.add (NJ_S("OSC 3 Juno PWM Source"));
     v.add (NJ_S("OSC 3 Juno Vibrato"));
-    v.add (NJ_S("OSC 4 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 4 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 4 Physical Noise Time"));
-    v.add (NJ_S("OSC 4 Physical A Model"));
-    v.add (NJ_S("OSC 4 Physical A Decay"));
-    v.add (NJ_S("OSC 4 Physical A Material"));
-    v.add (NJ_S("OSC 4 Physical A Hit Position"));
-    v.add (NJ_S("OSC 4 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 4 Physical B Model"));
-    v.add (NJ_S("OSC 4 Physical B Decay"));
-    v.add (NJ_S("OSC 4 Physical B Material"));
-    v.add (NJ_S("OSC 4 Physical B Hit Position"));
-    v.add (NJ_S("OSC 4 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 4 Physical B Tune"));
-    v.add (NJ_S("OSC 4 Physical A / B Balance"));
-    v.add (NJ_S("OSC 4 Physical Coupling"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 4 Juno Saw Level"));
     v.add (NJ_S("OSC 4 Juno Pulse Level"));
     v.add (NJ_S("OSC 4 Juno Pulse Width"));
@@ -10920,22 +10597,22 @@ static void modDst_3 (juce::StringArray& v)
     v.add (NJ_S("OSC 4 Juno Sub Wave"));
     v.add (NJ_S("OSC 4 Juno PWM Source"));
     v.add (NJ_S("OSC 4 Juno Vibrato"));
-    v.add (NJ_S("OSC 5 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 5 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 5 Physical Noise Time"));
-    v.add (NJ_S("OSC 5 Physical A Model"));
-    v.add (NJ_S("OSC 5 Physical A Decay"));
-    v.add (NJ_S("OSC 5 Physical A Material"));
-    v.add (NJ_S("OSC 5 Physical A Hit Position"));
-    v.add (NJ_S("OSC 5 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 5 Physical B Model"));
-    v.add (NJ_S("OSC 5 Physical B Decay"));
-    v.add (NJ_S("OSC 5 Physical B Material"));
-    v.add (NJ_S("OSC 5 Physical B Hit Position"));
-    v.add (NJ_S("OSC 5 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 5 Physical B Tune"));
-    v.add (NJ_S("OSC 5 Physical A / B Balance"));
-    v.add (NJ_S("OSC 5 Physical Coupling"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 5 Juno Saw Level"));
     v.add (NJ_S("OSC 5 Juno Pulse Level"));
 }
@@ -10954,22 +10631,22 @@ static void modDst_4 (juce::StringArray& v)
     v.add (NJ_S("OSC 5 Juno Sub Wave"));
     v.add (NJ_S("OSC 5 Juno PWM Source"));
     v.add (NJ_S("OSC 5 Juno Vibrato"));
-    v.add (NJ_S("OSC 6 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 6 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 6 Physical Noise Time"));
-    v.add (NJ_S("OSC 6 Physical A Model"));
-    v.add (NJ_S("OSC 6 Physical A Decay"));
-    v.add (NJ_S("OSC 6 Physical A Material"));
-    v.add (NJ_S("OSC 6 Physical A Hit Position"));
-    v.add (NJ_S("OSC 6 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 6 Physical B Model"));
-    v.add (NJ_S("OSC 6 Physical B Decay"));
-    v.add (NJ_S("OSC 6 Physical B Material"));
-    v.add (NJ_S("OSC 6 Physical B Hit Position"));
-    v.add (NJ_S("OSC 6 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 6 Physical B Tune"));
-    v.add (NJ_S("OSC 6 Physical A / B Balance"));
-    v.add (NJ_S("OSC 6 Physical Coupling"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 6 Juno Saw Level"));
     v.add (NJ_S("OSC 6 Juno Pulse Level"));
     v.add (NJ_S("OSC 6 Juno Pulse Width"));
@@ -11183,105 +10860,105 @@ static void modDst_6 (juce::StringArray& v)
     v.add (NJ_S("OSC 6 Terrain Drive"));
     v.add (NJ_S("OSC 6 Terrain Bit Depth"));
     v.add (NJ_S("OSC 6 Terrain Velocity to Radius"));
-    v.add (NJ_S("OSC 1 Waveguide Model"));
-    v.add (NJ_S("OSC 1 Waveguide Decay"));
-    v.add (NJ_S("OSC 1 Waveguide Tone"));
-    v.add (NJ_S("OSC 1 Waveguide Excite"));
-    v.add (NJ_S("OSC 1 Waveguide Position"));
-    v.add (NJ_S("OSC 1 Waveguide Noise"));
-    v.add (NJ_S("OSC 1 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 1 Waveguide Stretch"));
-    v.add (NJ_S("OSC 1 Waveguide Attack"));
-    v.add (NJ_S("OSC 1 Waveguide Snare"));
-    v.add (NJ_S("OSC 1 Waveguide Body"));
-    v.add (NJ_S("OSC 1 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 1 Waveguide Velocity"));
-    v.add (NJ_S("OSC 1 Waveguide Drive"));
-    v.add (NJ_S("OSC 1 Waveguide Tension"));
-    v.add (NJ_S("OSC 1 Waveguide Key Decay"));
-    v.add (NJ_S("OSC 2 Waveguide Model"));
-    v.add (NJ_S("OSC 2 Waveguide Decay"));
-    v.add (NJ_S("OSC 2 Waveguide Tone"));
-    v.add (NJ_S("OSC 2 Waveguide Excite"));
-    v.add (NJ_S("OSC 2 Waveguide Position"));
-    v.add (NJ_S("OSC 2 Waveguide Noise"));
-    v.add (NJ_S("OSC 2 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 2 Waveguide Stretch"));
-    v.add (NJ_S("OSC 2 Waveguide Attack"));
-    v.add (NJ_S("OSC 2 Waveguide Snare"));
-    v.add (NJ_S("OSC 2 Waveguide Body"));
-    v.add (NJ_S("OSC 2 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 2 Waveguide Velocity"));
-    v.add (NJ_S("OSC 2 Waveguide Drive"));
-    v.add (NJ_S("OSC 2 Waveguide Tension"));
-    v.add (NJ_S("OSC 2 Waveguide Key Decay"));
-    v.add (NJ_S("OSC 3 Waveguide Model"));
-    v.add (NJ_S("OSC 3 Waveguide Decay"));
-    v.add (NJ_S("OSC 3 Waveguide Tone"));
-    v.add (NJ_S("OSC 3 Waveguide Excite"));
-    v.add (NJ_S("OSC 3 Waveguide Position"));
-    v.add (NJ_S("OSC 3 Waveguide Noise"));
-    v.add (NJ_S("OSC 3 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 3 Waveguide Stretch"));
-    v.add (NJ_S("OSC 3 Waveguide Attack"));
-    v.add (NJ_S("OSC 3 Waveguide Snare"));
-    v.add (NJ_S("OSC 3 Waveguide Body"));
-    v.add (NJ_S("OSC 3 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 3 Waveguide Velocity"));
-    v.add (NJ_S("OSC 3 Waveguide Drive"));
-    v.add (NJ_S("OSC 3 Waveguide Tension"));
-    v.add (NJ_S("OSC 3 Waveguide Key Decay"));
-    v.add (NJ_S("OSC 4 Waveguide Model"));
-    v.add (NJ_S("OSC 4 Waveguide Decay"));
-    v.add (NJ_S("OSC 4 Waveguide Tone"));
-    v.add (NJ_S("OSC 4 Waveguide Excite"));
-    v.add (NJ_S("OSC 4 Waveguide Position"));
-    v.add (NJ_S("OSC 4 Waveguide Noise"));
-    v.add (NJ_S("OSC 4 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 4 Waveguide Stretch"));
-    v.add (NJ_S("OSC 4 Waveguide Attack"));
-    v.add (NJ_S("OSC 4 Waveguide Snare"));
-    v.add (NJ_S("OSC 4 Waveguide Body"));
-    v.add (NJ_S("OSC 4 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 4 Waveguide Velocity"));
-    v.add (NJ_S("OSC 4 Waveguide Drive"));
-    v.add (NJ_S("OSC 4 Waveguide Tension"));
-    v.add (NJ_S("OSC 4 Waveguide Key Decay"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
 }
 static void modDst_7 (juce::StringArray& v)
 {
-    v.add (NJ_S("OSC 5 Waveguide Model"));
-    v.add (NJ_S("OSC 5 Waveguide Decay"));
-    v.add (NJ_S("OSC 5 Waveguide Tone"));
-    v.add (NJ_S("OSC 5 Waveguide Excite"));
-    v.add (NJ_S("OSC 5 Waveguide Position"));
-    v.add (NJ_S("OSC 5 Waveguide Noise"));
-    v.add (NJ_S("OSC 5 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 5 Waveguide Stretch"));
-    v.add (NJ_S("OSC 5 Waveguide Attack"));
-    v.add (NJ_S("OSC 5 Waveguide Snare"));
-    v.add (NJ_S("OSC 5 Waveguide Body"));
-    v.add (NJ_S("OSC 5 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 5 Waveguide Velocity"));
-    v.add (NJ_S("OSC 5 Waveguide Drive"));
-    v.add (NJ_S("OSC 5 Waveguide Tension"));
-    v.add (NJ_S("OSC 5 Waveguide Key Decay"));
-    v.add (NJ_S("OSC 6 Waveguide Model"));
-    v.add (NJ_S("OSC 6 Waveguide Decay"));
-    v.add (NJ_S("OSC 6 Waveguide Tone"));
-    v.add (NJ_S("OSC 6 Waveguide Excite"));
-    v.add (NJ_S("OSC 6 Waveguide Position"));
-    v.add (NJ_S("OSC 6 Waveguide Noise"));
-    v.add (NJ_S("OSC 6 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 6 Waveguide Stretch"));
-    v.add (NJ_S("OSC 6 Waveguide Attack"));
-    v.add (NJ_S("OSC 6 Waveguide Snare"));
-    v.add (NJ_S("OSC 6 Waveguide Body"));
-    v.add (NJ_S("OSC 6 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 6 Waveguide Velocity"));
-    v.add (NJ_S("OSC 6 Waveguide Drive"));
-    v.add (NJ_S("OSC 6 Waveguide Tension"));
-    v.add (NJ_S("OSC 6 Waveguide Key Decay"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 1 JP Waveform"));
     v.add (NJ_S("OSC 1 JP Pulse Width"));
     v.add (NJ_S("OSC 1 JP PWM Depth"));
@@ -11579,105 +11256,105 @@ static void modDst_10 (juce::StringArray& v)
     v.add (NJ_S("OSC 6 Additive Stereo Spread"));
     v.add (NJ_S("OSC 6 Additive Velocity"));
     v.add (NJ_S("OSC 6 (unused 1019)"));
-    v.add (NJ_S("OSC 1 Drum Decay"));
-    v.add (NJ_S("OSC 1 Drum Head Tone"));
-    v.add (NJ_S("OSC 1 Drum Hit Position"));
-    v.add (NJ_S("OSC 1 Drum Stick"));
-    v.add (NJ_S("OSC 1 Drum Edge"));
-    v.add (NJ_S("OSC 1 Drum Reso Head"));
-    v.add (NJ_S("OSC 1 Drum Reso Tune"));
-    v.add (NJ_S("OSC 1 Drum Shell"));
-    v.add (NJ_S("OSC 1 Drum Shell Depth"));
-    v.add (NJ_S("OSC 1 Drum Snare"));
-    v.add (NJ_S("OSC 1 Drum Snare Tension"));
-    v.add (NJ_S("OSC 1 Drum Sympathetic"));
-    v.add (NJ_S("OSC 1 Drum Tension"));
-    v.add (NJ_S("OSC 1 Drum Velocity"));
-    v.add (NJ_S("OSC 1 Drum Drive"));
-    v.add (NJ_S("OSC 1 Drum Size"));
-    v.add (NJ_S("OSC 2 Drum Decay"));
-    v.add (NJ_S("OSC 2 Drum Head Tone"));
-    v.add (NJ_S("OSC 2 Drum Hit Position"));
-    v.add (NJ_S("OSC 2 Drum Stick"));
-    v.add (NJ_S("OSC 2 Drum Edge"));
-    v.add (NJ_S("OSC 2 Drum Reso Head"));
-    v.add (NJ_S("OSC 2 Drum Reso Tune"));
-    v.add (NJ_S("OSC 2 Drum Shell"));
-    v.add (NJ_S("OSC 2 Drum Shell Depth"));
-    v.add (NJ_S("OSC 2 Drum Snare"));
-    v.add (NJ_S("OSC 2 Drum Snare Tension"));
-    v.add (NJ_S("OSC 2 Drum Sympathetic"));
-    v.add (NJ_S("OSC 2 Drum Tension"));
-    v.add (NJ_S("OSC 2 Drum Velocity"));
-    v.add (NJ_S("OSC 2 Drum Drive"));
-    v.add (NJ_S("OSC 2 Drum Size"));
-    v.add (NJ_S("OSC 3 Drum Decay"));
-    v.add (NJ_S("OSC 3 Drum Head Tone"));
-    v.add (NJ_S("OSC 3 Drum Hit Position"));
-    v.add (NJ_S("OSC 3 Drum Stick"));
-    v.add (NJ_S("OSC 3 Drum Edge"));
-    v.add (NJ_S("OSC 3 Drum Reso Head"));
-    v.add (NJ_S("OSC 3 Drum Reso Tune"));
-    v.add (NJ_S("OSC 3 Drum Shell"));
-    v.add (NJ_S("OSC 3 Drum Shell Depth"));
-    v.add (NJ_S("OSC 3 Drum Snare"));
-    v.add (NJ_S("OSC 3 Drum Snare Tension"));
-    v.add (NJ_S("OSC 3 Drum Sympathetic"));
-    v.add (NJ_S("OSC 3 Drum Tension"));
-    v.add (NJ_S("OSC 3 Drum Velocity"));
-    v.add (NJ_S("OSC 3 Drum Drive"));
-    v.add (NJ_S("OSC 3 Drum Size"));
-    v.add (NJ_S("OSC 4 Drum Decay"));
-    v.add (NJ_S("OSC 4 Drum Head Tone"));
-    v.add (NJ_S("OSC 4 Drum Hit Position"));
-    v.add (NJ_S("OSC 4 Drum Stick"));
-    v.add (NJ_S("OSC 4 Drum Edge"));
-    v.add (NJ_S("OSC 4 Drum Reso Head"));
-    v.add (NJ_S("OSC 4 Drum Reso Tune"));
-    v.add (NJ_S("OSC 4 Drum Shell"));
-    v.add (NJ_S("OSC 4 Drum Shell Depth"));
-    v.add (NJ_S("OSC 4 Drum Snare"));
-    v.add (NJ_S("OSC 4 Drum Snare Tension"));
-    v.add (NJ_S("OSC 4 Drum Sympathetic"));
-    v.add (NJ_S("OSC 4 Drum Tension"));
-    v.add (NJ_S("OSC 4 Drum Velocity"));
-    v.add (NJ_S("OSC 4 Drum Drive"));
-    v.add (NJ_S("OSC 4 Drum Size"));
-    v.add (NJ_S("OSC 5 Drum Decay"));
-    v.add (NJ_S("OSC 5 Drum Head Tone"));
-    v.add (NJ_S("OSC 5 Drum Hit Position"));
-    v.add (NJ_S("OSC 5 Drum Stick"));
-    v.add (NJ_S("OSC 5 Drum Edge"));
-    v.add (NJ_S("OSC 5 Drum Reso Head"));
-    v.add (NJ_S("OSC 5 Drum Reso Tune"));
-    v.add (NJ_S("OSC 5 Drum Shell"));
-    v.add (NJ_S("OSC 5 Drum Shell Depth"));
-    v.add (NJ_S("OSC 5 Drum Snare"));
-    v.add (NJ_S("OSC 5 Drum Snare Tension"));
-    v.add (NJ_S("OSC 5 Drum Sympathetic"));
-    v.add (NJ_S("OSC 5 Drum Tension"));
-    v.add (NJ_S("OSC 5 Drum Velocity"));
-    v.add (NJ_S("OSC 5 Drum Drive"));
-    v.add (NJ_S("OSC 5 Drum Size"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
 }
 static void modDst_11 (juce::StringArray& v)
 {
-    v.add (NJ_S("OSC 6 Drum Decay"));
-    v.add (NJ_S("OSC 6 Drum Head Tone"));
-    v.add (NJ_S("OSC 6 Drum Hit Position"));
-    v.add (NJ_S("OSC 6 Drum Stick"));
-    v.add (NJ_S("OSC 6 Drum Edge"));
-    v.add (NJ_S("OSC 6 Drum Reso Head"));
-    v.add (NJ_S("OSC 6 Drum Reso Tune"));
-    v.add (NJ_S("OSC 6 Drum Shell"));
-    v.add (NJ_S("OSC 6 Drum Shell Depth"));
-    v.add (NJ_S("OSC 6 Drum Snare"));
-    v.add (NJ_S("OSC 6 Drum Snare Tension"));
-    v.add (NJ_S("OSC 6 Drum Sympathetic"));
-    v.add (NJ_S("OSC 6 Drum Tension"));
-    v.add (NJ_S("OSC 6 Drum Velocity"));
-    v.add (NJ_S("OSC 6 Drum Drive"));
-    v.add (NJ_S("OSC 6 Drum Size"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 1 Spectral Mode"));
     v.add (NJ_S("OSC 1 Spectral Position"));
     v.add (NJ_S("OSC 1 Spectral Position B"));
@@ -12513,19 +12190,19 @@ static void modDst_19 (juce::StringArray& v)
     v.add (NJ_S("Freq 9 Transpose"));
     v.add (NJ_S("Freq 10 Rate"));
     v.add (NJ_S("Freq 10 Transpose"));
-    v.add (NJ_S("OSC 1 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 1 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 1 Physical Noise Time"));
-    v.add (NJ_S("OSC 1 Physical A Decay"));
-    v.add (NJ_S("OSC 1 Physical A Material"));
-    v.add (NJ_S("OSC 1 Physical A Hit Position"));
-    v.add (NJ_S("OSC 1 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 1 Physical B Decay"));
-    v.add (NJ_S("OSC 1 Physical B Material"));
-    v.add (NJ_S("OSC 1 Physical B Hit Position"));
-    v.add (NJ_S("OSC 1 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 1 Physical B Tune"));
-    v.add (NJ_S("OSC 1 Physical A / B Balance"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 1 Juno Saw Level"));
     v.add (NJ_S("OSC 1 Juno Pulse Level"));
     v.add (NJ_S("OSC 1 Juno Pulse Width"));
@@ -12536,19 +12213,19 @@ static void modDst_19 (juce::StringArray& v)
     v.add (NJ_S("OSC 1 Juno Drift"));
     v.add (NJ_S("OSC 1 Juno Saw Curve"));
     v.add (NJ_S("OSC 1 Juno Vibrato"));
-    v.add (NJ_S("OSC 2 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 2 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 2 Physical Noise Time"));
-    v.add (NJ_S("OSC 2 Physical A Decay"));
-    v.add (NJ_S("OSC 2 Physical A Material"));
-    v.add (NJ_S("OSC 2 Physical A Hit Position"));
-    v.add (NJ_S("OSC 2 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 2 Physical B Decay"));
-    v.add (NJ_S("OSC 2 Physical B Material"));
-    v.add (NJ_S("OSC 2 Physical B Hit Position"));
-    v.add (NJ_S("OSC 2 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 2 Physical B Tune"));
-    v.add (NJ_S("OSC 2 Physical A / B Balance"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 2 Juno Saw Level"));
     v.add (NJ_S("OSC 2 Juno Pulse Level"));
     v.add (NJ_S("OSC 2 Juno Pulse Width"));
@@ -12559,19 +12236,19 @@ static void modDst_19 (juce::StringArray& v)
     v.add (NJ_S("OSC 2 Juno Drift"));
     v.add (NJ_S("OSC 2 Juno Saw Curve"));
     v.add (NJ_S("OSC 2 Juno Vibrato"));
-    v.add (NJ_S("OSC 3 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 3 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 3 Physical Noise Time"));
-    v.add (NJ_S("OSC 3 Physical A Decay"));
-    v.add (NJ_S("OSC 3 Physical A Material"));
-    v.add (NJ_S("OSC 3 Physical A Hit Position"));
-    v.add (NJ_S("OSC 3 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 3 Physical B Decay"));
-    v.add (NJ_S("OSC 3 Physical B Material"));
-    v.add (NJ_S("OSC 3 Physical B Hit Position"));
-    v.add (NJ_S("OSC 3 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 3 Physical B Tune"));
-    v.add (NJ_S("OSC 3 Physical A / B Balance"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 3 Juno Saw Level"));
     v.add (NJ_S("OSC 3 Juno Pulse Level"));
     v.add (NJ_S("OSC 3 Juno Pulse Width"));
@@ -12582,22 +12259,22 @@ static void modDst_19 (juce::StringArray& v)
     v.add (NJ_S("OSC 3 Juno Drift"));
     v.add (NJ_S("OSC 3 Juno Saw Curve"));
     v.add (NJ_S("OSC 3 Juno Vibrato"));
-    v.add (NJ_S("OSC 4 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 4 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 4 Physical Noise Time"));
-    v.add (NJ_S("OSC 4 Physical A Decay"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
 }
 static void modDst_20 (juce::StringArray& v)
 {
-    v.add (NJ_S("OSC 4 Physical A Material"));
-    v.add (NJ_S("OSC 4 Physical A Hit Position"));
-    v.add (NJ_S("OSC 4 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 4 Physical B Decay"));
-    v.add (NJ_S("OSC 4 Physical B Material"));
-    v.add (NJ_S("OSC 4 Physical B Hit Position"));
-    v.add (NJ_S("OSC 4 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 4 Physical B Tune"));
-    v.add (NJ_S("OSC 4 Physical A / B Balance"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 4 Juno Saw Level"));
     v.add (NJ_S("OSC 4 Juno Pulse Level"));
     v.add (NJ_S("OSC 4 Juno Pulse Width"));
@@ -12608,19 +12285,19 @@ static void modDst_20 (juce::StringArray& v)
     v.add (NJ_S("OSC 4 Juno Drift"));
     v.add (NJ_S("OSC 4 Juno Saw Curve"));
     v.add (NJ_S("OSC 4 Juno Vibrato"));
-    v.add (NJ_S("OSC 5 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 5 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 5 Physical Noise Time"));
-    v.add (NJ_S("OSC 5 Physical A Decay"));
-    v.add (NJ_S("OSC 5 Physical A Material"));
-    v.add (NJ_S("OSC 5 Physical A Hit Position"));
-    v.add (NJ_S("OSC 5 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 5 Physical B Decay"));
-    v.add (NJ_S("OSC 5 Physical B Material"));
-    v.add (NJ_S("OSC 5 Physical B Hit Position"));
-    v.add (NJ_S("OSC 5 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 5 Physical B Tune"));
-    v.add (NJ_S("OSC 5 Physical A / B Balance"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 5 Juno Saw Level"));
     v.add (NJ_S("OSC 5 Juno Pulse Level"));
     v.add (NJ_S("OSC 5 Juno Pulse Width"));
@@ -12631,19 +12308,19 @@ static void modDst_20 (juce::StringArray& v)
     v.add (NJ_S("OSC 5 Juno Drift"));
     v.add (NJ_S("OSC 5 Juno Saw Curve"));
     v.add (NJ_S("OSC 5 Juno Vibrato"));
-    v.add (NJ_S("OSC 6 Physical Noise vs Mallet"));
-    v.add (NJ_S("OSC 6 Physical Mallet Hardness"));
-    v.add (NJ_S("OSC 6 Physical Noise Time"));
-    v.add (NJ_S("OSC 6 Physical A Decay"));
-    v.add (NJ_S("OSC 6 Physical A Material"));
-    v.add (NJ_S("OSC 6 Physical A Hit Position"));
-    v.add (NJ_S("OSC 6 Physical A Inharmonicity"));
-    v.add (NJ_S("OSC 6 Physical B Decay"));
-    v.add (NJ_S("OSC 6 Physical B Material"));
-    v.add (NJ_S("OSC 6 Physical B Hit Position"));
-    v.add (NJ_S("OSC 6 Physical B Inharmonicity"));
-    v.add (NJ_S("OSC 6 Physical B Tune"));
-    v.add (NJ_S("OSC 6 Physical A / B Balance"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 6 Juno Saw Level"));
     v.add (NJ_S("OSC 6 Juno Pulse Level"));
     v.add (NJ_S("OSC 6 Juno Pulse Width"));
@@ -12834,99 +12511,99 @@ static void modDst_22 (juce::StringArray& v)
     v.add (NJ_S("OSC 6 Terrain Drive"));
     v.add (NJ_S("OSC 6 Terrain Bit Depth"));
     v.add (NJ_S("OSC 6 Terrain Velocity to Radius"));
-    v.add (NJ_S("OSC 1 Waveguide Decay"));
-    v.add (NJ_S("OSC 1 Waveguide Tone"));
-    v.add (NJ_S("OSC 1 Waveguide Excite"));
-    v.add (NJ_S("OSC 1 Waveguide Position"));
-    v.add (NJ_S("OSC 1 Waveguide Noise"));
-    v.add (NJ_S("OSC 1 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 1 Waveguide Stretch"));
-    v.add (NJ_S("OSC 1 Waveguide Attack"));
-    v.add (NJ_S("OSC 1 Waveguide Snare"));
-    v.add (NJ_S("OSC 1 Waveguide Body"));
-    v.add (NJ_S("OSC 1 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 1 Waveguide Velocity"));
-    v.add (NJ_S("OSC 1 Waveguide Drive"));
-    v.add (NJ_S("OSC 1 Waveguide Tension"));
-    v.add (NJ_S("OSC 1 Waveguide Key Decay"));
-    v.add (NJ_S("OSC 2 Waveguide Decay"));
-    v.add (NJ_S("OSC 2 Waveguide Tone"));
-    v.add (NJ_S("OSC 2 Waveguide Excite"));
-    v.add (NJ_S("OSC 2 Waveguide Position"));
-    v.add (NJ_S("OSC 2 Waveguide Noise"));
-    v.add (NJ_S("OSC 2 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 2 Waveguide Stretch"));
-    v.add (NJ_S("OSC 2 Waveguide Attack"));
-    v.add (NJ_S("OSC 2 Waveguide Snare"));
-    v.add (NJ_S("OSC 2 Waveguide Body"));
-    v.add (NJ_S("OSC 2 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 2 Waveguide Velocity"));
-    v.add (NJ_S("OSC 2 Waveguide Drive"));
-    v.add (NJ_S("OSC 2 Waveguide Tension"));
-    v.add (NJ_S("OSC 2 Waveguide Key Decay"));
-    v.add (NJ_S("OSC 3 Waveguide Decay"));
-    v.add (NJ_S("OSC 3 Waveguide Tone"));
-    v.add (NJ_S("OSC 3 Waveguide Excite"));
-    v.add (NJ_S("OSC 3 Waveguide Position"));
-    v.add (NJ_S("OSC 3 Waveguide Noise"));
-    v.add (NJ_S("OSC 3 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 3 Waveguide Stretch"));
-    v.add (NJ_S("OSC 3 Waveguide Attack"));
-    v.add (NJ_S("OSC 3 Waveguide Snare"));
-    v.add (NJ_S("OSC 3 Waveguide Body"));
-    v.add (NJ_S("OSC 3 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 3 Waveguide Velocity"));
-    v.add (NJ_S("OSC 3 Waveguide Drive"));
-    v.add (NJ_S("OSC 3 Waveguide Tension"));
-    v.add (NJ_S("OSC 3 Waveguide Key Decay"));
-    v.add (NJ_S("OSC 4 Waveguide Decay"));
-    v.add (NJ_S("OSC 4 Waveguide Tone"));
-    v.add (NJ_S("OSC 4 Waveguide Excite"));
-    v.add (NJ_S("OSC 4 Waveguide Position"));
-    v.add (NJ_S("OSC 4 Waveguide Noise"));
-    v.add (NJ_S("OSC 4 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 4 Waveguide Stretch"));
-    v.add (NJ_S("OSC 4 Waveguide Attack"));
-    v.add (NJ_S("OSC 4 Waveguide Snare"));
-    v.add (NJ_S("OSC 4 Waveguide Body"));
-    v.add (NJ_S("OSC 4 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 4 Waveguide Velocity"));
-    v.add (NJ_S("OSC 4 Waveguide Drive"));
-    v.add (NJ_S("OSC 4 Waveguide Tension"));
-    v.add (NJ_S("OSC 4 Waveguide Key Decay"));
-    v.add (NJ_S("OSC 5 Waveguide Decay"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
 }
 static void modDst_23 (juce::StringArray& v)
 {
-    v.add (NJ_S("OSC 5 Waveguide Tone"));
-    v.add (NJ_S("OSC 5 Waveguide Excite"));
-    v.add (NJ_S("OSC 5 Waveguide Position"));
-    v.add (NJ_S("OSC 5 Waveguide Noise"));
-    v.add (NJ_S("OSC 5 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 5 Waveguide Stretch"));
-    v.add (NJ_S("OSC 5 Waveguide Attack"));
-    v.add (NJ_S("OSC 5 Waveguide Snare"));
-    v.add (NJ_S("OSC 5 Waveguide Body"));
-    v.add (NJ_S("OSC 5 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 5 Waveguide Velocity"));
-    v.add (NJ_S("OSC 5 Waveguide Drive"));
-    v.add (NJ_S("OSC 5 Waveguide Tension"));
-    v.add (NJ_S("OSC 5 Waveguide Key Decay"));
-    v.add (NJ_S("OSC 6 Waveguide Decay"));
-    v.add (NJ_S("OSC 6 Waveguide Tone"));
-    v.add (NJ_S("OSC 6 Waveguide Excite"));
-    v.add (NJ_S("OSC 6 Waveguide Position"));
-    v.add (NJ_S("OSC 6 Waveguide Noise"));
-    v.add (NJ_S("OSC 6 Waveguide Nonlinear"));
-    v.add (NJ_S("OSC 6 Waveguide Stretch"));
-    v.add (NJ_S("OSC 6 Waveguide Attack"));
-    v.add (NJ_S("OSC 6 Waveguide Snare"));
-    v.add (NJ_S("OSC 6 Waveguide Body"));
-    v.add (NJ_S("OSC 6 Waveguide Body Tune"));
-    v.add (NJ_S("OSC 6 Waveguide Velocity"));
-    v.add (NJ_S("OSC 6 Waveguide Drive"));
-    v.add (NJ_S("OSC 6 Waveguide Tension"));
-    v.add (NJ_S("OSC 6 Waveguide Key Decay"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 1 JP Pulse Width"));
     v.add (NJ_S("OSC 1 JP PWM Depth"));
     v.add (NJ_S("OSC 1 JP PWM Rate"));
@@ -13173,105 +12850,105 @@ static void modDst_25 (juce::StringArray& v)
     v.add (NJ_S("OSC 6 Additive Drive"));
     v.add (NJ_S("OSC 6 Additive Stereo Spread"));
     v.add (NJ_S("OSC 6 Additive Velocity"));
-    v.add (NJ_S("OSC 1 Drum Decay"));
-    v.add (NJ_S("OSC 1 Drum Head Tone"));
-    v.add (NJ_S("OSC 1 Drum Hit Position"));
-    v.add (NJ_S("OSC 1 Drum Stick"));
-    v.add (NJ_S("OSC 1 Drum Edge"));
-    v.add (NJ_S("OSC 1 Drum Reso Head"));
-    v.add (NJ_S("OSC 1 Drum Reso Tune"));
-    v.add (NJ_S("OSC 1 Drum Shell"));
-    v.add (NJ_S("OSC 1 Drum Shell Depth"));
-    v.add (NJ_S("OSC 1 Drum Snare"));
-    v.add (NJ_S("OSC 1 Drum Snare Tension"));
-    v.add (NJ_S("OSC 1 Drum Sympathetic"));
-    v.add (NJ_S("OSC 1 Drum Tension"));
-    v.add (NJ_S("OSC 1 Drum Velocity"));
-    v.add (NJ_S("OSC 1 Drum Drive"));
-    v.add (NJ_S("OSC 1 Drum Size"));
-    v.add (NJ_S("OSC 2 Drum Decay"));
-    v.add (NJ_S("OSC 2 Drum Head Tone"));
-    v.add (NJ_S("OSC 2 Drum Hit Position"));
-    v.add (NJ_S("OSC 2 Drum Stick"));
-    v.add (NJ_S("OSC 2 Drum Edge"));
-    v.add (NJ_S("OSC 2 Drum Reso Head"));
-    v.add (NJ_S("OSC 2 Drum Reso Tune"));
-    v.add (NJ_S("OSC 2 Drum Shell"));
-    v.add (NJ_S("OSC 2 Drum Shell Depth"));
-    v.add (NJ_S("OSC 2 Drum Snare"));
-    v.add (NJ_S("OSC 2 Drum Snare Tension"));
-    v.add (NJ_S("OSC 2 Drum Sympathetic"));
-    v.add (NJ_S("OSC 2 Drum Tension"));
-    v.add (NJ_S("OSC 2 Drum Velocity"));
-    v.add (NJ_S("OSC 2 Drum Drive"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
 }
 static void modDst_26 (juce::StringArray& v)
 {
-    v.add (NJ_S("OSC 2 Drum Size"));
-    v.add (NJ_S("OSC 3 Drum Decay"));
-    v.add (NJ_S("OSC 3 Drum Head Tone"));
-    v.add (NJ_S("OSC 3 Drum Hit Position"));
-    v.add (NJ_S("OSC 3 Drum Stick"));
-    v.add (NJ_S("OSC 3 Drum Edge"));
-    v.add (NJ_S("OSC 3 Drum Reso Head"));
-    v.add (NJ_S("OSC 3 Drum Reso Tune"));
-    v.add (NJ_S("OSC 3 Drum Shell"));
-    v.add (NJ_S("OSC 3 Drum Shell Depth"));
-    v.add (NJ_S("OSC 3 Drum Snare"));
-    v.add (NJ_S("OSC 3 Drum Snare Tension"));
-    v.add (NJ_S("OSC 3 Drum Sympathetic"));
-    v.add (NJ_S("OSC 3 Drum Tension"));
-    v.add (NJ_S("OSC 3 Drum Velocity"));
-    v.add (NJ_S("OSC 3 Drum Drive"));
-    v.add (NJ_S("OSC 3 Drum Size"));
-    v.add (NJ_S("OSC 4 Drum Decay"));
-    v.add (NJ_S("OSC 4 Drum Head Tone"));
-    v.add (NJ_S("OSC 4 Drum Hit Position"));
-    v.add (NJ_S("OSC 4 Drum Stick"));
-    v.add (NJ_S("OSC 4 Drum Edge"));
-    v.add (NJ_S("OSC 4 Drum Reso Head"));
-    v.add (NJ_S("OSC 4 Drum Reso Tune"));
-    v.add (NJ_S("OSC 4 Drum Shell"));
-    v.add (NJ_S("OSC 4 Drum Shell Depth"));
-    v.add (NJ_S("OSC 4 Drum Snare"));
-    v.add (NJ_S("OSC 4 Drum Snare Tension"));
-    v.add (NJ_S("OSC 4 Drum Sympathetic"));
-    v.add (NJ_S("OSC 4 Drum Tension"));
-    v.add (NJ_S("OSC 4 Drum Velocity"));
-    v.add (NJ_S("OSC 4 Drum Drive"));
-    v.add (NJ_S("OSC 4 Drum Size"));
-    v.add (NJ_S("OSC 5 Drum Decay"));
-    v.add (NJ_S("OSC 5 Drum Head Tone"));
-    v.add (NJ_S("OSC 5 Drum Hit Position"));
-    v.add (NJ_S("OSC 5 Drum Stick"));
-    v.add (NJ_S("OSC 5 Drum Edge"));
-    v.add (NJ_S("OSC 5 Drum Reso Head"));
-    v.add (NJ_S("OSC 5 Drum Reso Tune"));
-    v.add (NJ_S("OSC 5 Drum Shell"));
-    v.add (NJ_S("OSC 5 Drum Shell Depth"));
-    v.add (NJ_S("OSC 5 Drum Snare"));
-    v.add (NJ_S("OSC 5 Drum Snare Tension"));
-    v.add (NJ_S("OSC 5 Drum Sympathetic"));
-    v.add (NJ_S("OSC 5 Drum Tension"));
-    v.add (NJ_S("OSC 5 Drum Velocity"));
-    v.add (NJ_S("OSC 5 Drum Drive"));
-    v.add (NJ_S("OSC 5 Drum Size"));
-    v.add (NJ_S("OSC 6 Drum Decay"));
-    v.add (NJ_S("OSC 6 Drum Head Tone"));
-    v.add (NJ_S("OSC 6 Drum Hit Position"));
-    v.add (NJ_S("OSC 6 Drum Stick"));
-    v.add (NJ_S("OSC 6 Drum Edge"));
-    v.add (NJ_S("OSC 6 Drum Reso Head"));
-    v.add (NJ_S("OSC 6 Drum Reso Tune"));
-    v.add (NJ_S("OSC 6 Drum Shell"));
-    v.add (NJ_S("OSC 6 Drum Shell Depth"));
-    v.add (NJ_S("OSC 6 Drum Snare"));
-    v.add (NJ_S("OSC 6 Drum Snare Tension"));
-    v.add (NJ_S("OSC 6 Drum Sympathetic"));
-    v.add (NJ_S("OSC 6 Drum Tension"));
-    v.add (NJ_S("OSC 6 Drum Velocity"));
-    v.add (NJ_S("OSC 6 Drum Drive"));
-    v.add (NJ_S("OSC 6 Drum Size"));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
+    v.add (NJ_S(""));
     v.add (NJ_S("OSC 1 Spectral Position"));
     v.add (NJ_S("OSC 1 Spectral Position B"));
     v.add (NJ_S("OSC 1 Spectral Morph"));
@@ -16811,14 +16488,14 @@ static void srcTypes_0 (juce::StringArray& v)
     v.add (NJ_S("Wavetable"));
     v.add (NJ_S("Sampler"));
     v.add (NJ_S("Wave Terrain"));
-    v.add (NJ_S("Physical"));
+    v.add (NJ_S(""));
     v.add (NJ_S("Alpha Juno"));
     v.add (NJ_S("Kick"));
-    v.add (NJ_S("Waveguide"));
+    v.add (NJ_S(""));
     v.add (NJ_S("JP-8080"));
     v.add (NJ_S("Granular"));
     v.add (NJ_S("Additive"));
-    v.add (NJ_S("Modal Drum"));
+    v.add (NJ_S(""));
     v.add (NJ_S("Spectral"));
     v.add (NJ_S("SoundFont"));
     v.add (NJ_S("Bagpipe"));

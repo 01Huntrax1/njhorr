@@ -31,10 +31,12 @@ namespace njo
         void mouseExit (const juce::MouseEvent&) override { hover = false; repaint(); }
         void mouseDown (const juce::MouseEvent&) override
         {
-            juce::PopupMenu m; size_t gi = 0; int cur = getIndex ? getIndex() : 0;
+            juce::PopupMenu m; size_t gi = 0; int cur = getIndex ? getIndex() : 0; juce::String header;   // an empty name is a removed entry: not shown (nor its section header)
             for (int i = 0; i < names.size(); ++i)
             {
-                while (gi < groups.size() && groups[gi].first == i) { if (groups[gi].second.isNotEmpty()) m.addSectionHeader (groups[gi].second); ++gi; }
+                while (gi < groups.size() && groups[gi].first == i) { header = groups[gi].second; ++gi; }
+                if (names[i].isEmpty()) continue;
+                if (header.isNotEmpty()) { m.addSectionHeader (header); header = {}; }
                 m.addItem (i + 1, names[i], true, cur == i);
             }
             if (extraItem >= 0) m.addItem (1000, extraName, true, cur == extraItem);

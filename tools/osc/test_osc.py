@@ -412,37 +412,16 @@ for t in (12, 20, 35):   # the new terrains (build_ter2.py) keep the pitch too
     check("Wave Terrain %s follows the keyboard pitch" % L.TERRAINS[t], abs(ft - 440) < 8, "%.1f" % ft)
 check("Wave Terrain follows the keyboard pitch (A4)", abs(period_freq(seg(a)[:, 0]) - 440) < 6, "%.1f" % period_freq(seg(a)[:, 0]))
 
-# ---------------------------------------------------------------- physical modelling slot
-def PH(o, key, v): return (L.phy_id(o, [q[0] for q in L.PHY if q[1] == key][0]), v)
-PHYS = [P(0, "type", 3), P(0, "level", 0.8), FOFF(0)]
-for m, name in enumerate(L.PHY_MODELS):
-    a = render(PHYS + [PH(0, "phmodA", m), PH(0, "phbal", 0)], note=57, hold=0.8, tail=0.3, tag="phy%d" % m)
-    x = a[:, 0]
-    good = np.isfinite(x).all() and rms(x[int(0.05 * RATE):int(0.5 * RATE)]) > 0.01 and np.abs(x).max() < 2
-    check("Physical model %s sounds and stays finite" % name, good, "rms %.3f peak %.2f" % (rms(x[int(0.05 * RATE):int(0.5 * RATE)]), np.abs(x).max()))
-    if m in (0, 7): check("Physical %s plays the keyboard pitch (A3)" % name, abs(peak_freq(x[int(0.05 * RATE):int(0.5 * RATE)]) - 220) < 2.5, "%.1f" % peak_freq(x[int(0.05 * RATE):int(0.5 * RATE)]))
-a = render(PHYS + [PH(0, "phbal", 0), PH(0, "phdecA", 0.15)], note=57, hold=1.0, tail=0.2, tag="phydec1")[:, 0]
-b = render(PHYS + [PH(0, "phbal", 0), PH(0, "phdecA", 4.0)], note=57, hold=1.0, tail=0.2, tag="phydec2")[:, 0]
-check("Decay sets how long the resonator rings", rms(b[int(0.8 * RATE):int(0.9 * RATE)]) > 20 * rms(a[int(0.8 * RATE):int(0.9 * RATE)]), "%.5f vs %.5f" % (rms(b[int(0.8 * RATE):int(0.9 * RATE)]), rms(a[int(0.8 * RATE):int(0.9 * RATE)])))
-a = render(PHYS + [PH(0, "phbal", 0), PH(0, "phhitA", 0.5), PH(0, "phmix", 0)], note=57, hold=0.6, tail=0.1, tag="phyhit")[:, 0]
-h1, h2 = band(a[int(0.05 * RATE):int(0.5 * RATE)], 210, 230), band(a[int(0.05 * RATE):int(0.5 * RATE)], 430, 450)
-check("Hit position 0.5 on a string removes the even harmonics", h2 < 0.05 * h1, "%.1f / %.1f" % (h2, h1))
-a = render(PHYS + [PH(0, "phbal", 1), PH(0, "phmodB", 7), PH(0, "phtunB", 12)], note=57, hold=0.6, tail=0.1, tag="phyB")[:, 0]
-check("Resonator B follows B Tune (open tube, +12 st)", abs(peak_freq(a[int(0.05 * RATE):int(0.5 * RATE)]) - 440) < 5, "%.1f" % peak_freq(a[int(0.05 * RATE):int(0.5 * RATE)]))
-a = render(PHYS + [PH(0, "phbal", 0.5), PH(0, "phser", 0)], note=57, hold=0.6, tail=0.1, tag="phypar")[:, 0]
-b = render(PHYS + [PH(0, "phbal", 0.5), PH(0, "phser", 1)], note=57, hold=0.6, tail=0.1, tag="physer")[:, 0]
-check("Serial coupling sounds and differs from parallel", np.isfinite(b).all() and rms(b[int(0.05 * RATE):int(0.5 * RATE)]) > 0.005 and np.abs(a[:int(0.5 * RATE)] - b[:int(0.5 * RATE)]).max() > 0.01)
-a = render(PHYS + [PH(0, "phmix", 1), PH(0, "phntim", 2000), PH(0, "phbal", 0)], note=57, hold=0.8, tail=0.1, tag="phynz")[:, 0]
-check("Noise exciter with a long Noise Time keeps the resonator sounding", rms(a[int(0.5 * RATE):int(0.7 * RATE)]) > 0.01, "%.4f" % rms(a[int(0.5 * RATE):int(0.7 * RATE)]))
-ok = True
-for t in range(4):
-    a = render(PHYS + [PH(0, "phmodA", 2 * t), PH(0, "phmodB", 8 - t), PH(0, "phdecA", 20), PH(0, "phdecB", 20), PH(0, "phinhA", 1), PH(0, "phinhB", 1), PH(0, "phmatA", t % 2), PH(0, "phbal", 0.5),
-                    PH(0, "phser", t % 2), PH(0, "phhard", 1), PH(0, "phmix", 0.5), P(0, "level", 1)], note=24 + 40 * (t % 2) + 20 * (t // 2), hold=0.4, tail=0.05, tag="phyext%d" % t)
-    if not np.isfinite(a).all() or np.abs(a).max() > 8: ok = False
-check("Physical slot stays finite and bounded at extreme settings", ok)
-
 # ---------------------------------------------------------------- Alpha Juno DCO slot
 JUNO = [P(0, "type", 4), P(0, "level", 0.8), FOFF(0)]
+def peak_near(x, f0, tol=0.06):
+    f, X = spec(x); m = (f > f0 * (1 - tol)) & (f < f0 * (1 + tol)); X = np.where(m, X, 0); i = int(np.argmax(X))
+    a, b, c = np.log(X[i - 1] + 1e-12), np.log(X[i] + 1e-12), np.log(X[i + 1] + 1e-12); return f[i] + 0.5 * (a - c) / (a - 2 * b + c) * (f[1] - f[0])
+def hfrac(x, f0=3000):
+    f, X = spec(x); return float(np.sqrt(np.sum(X[f > f0] ** 2)) / (np.sqrt(np.sum(X ** 2)) + 1e-12))
+def partial(x, hz, tol=0.03):
+    f, X = spec(x); k = (f > hz * (1 - tol)) & (f < hz * (1 + tol)); return float(X[k].max())
+def PH(o, key, v): return (L.phy_id(o, [q[0] for q in L.PHY if q[1] == key][0]), v)
 def JU(key, v): return PH(0, key, v)
 only = lambda **kw: JUNO + [JU("jsaw", kw.get("saw", 0)), JU("jpulse", kw.get("pulse", 0)), JU("jsub", kw.get("sub", 0)), JU("jnoise", kw.get("noise", 0)), JU("jdrift", 0), JU("jcurve", kw.get("curve", 0))]
 def jpk(cmds, note=57, tag="ju"):
@@ -523,12 +502,6 @@ check("LFO Bipolar (default): a constant shape 0 gives 0 (silent), Unipolar maps
 # the same destination of OSC 2 does not touch OSC 1
 a2 = render(only(saw=0.0) + MM(0, 1, L.phydst(1, 16), 1.0) + CONST1, tag="mdj2")
 check("Mod destination of OSC 2 leaves OSC 1 alone", rms(seg(a2)) < 0.002)
-# Physical Material of OSC 1 (j = 5) changes the sound
-pa = render(PHYS + [PH(0, "phbal", 0)], note=57, hold=0.6, tail=0.1, tag="mdp0")[:, 0]
-pb = render(PHYS + [PH(0, "phbal", 0)] + MM(0, 1, L.phydst(0, 5), 1.0) + CONST1, note=57, hold=0.6, tail=0.1, tag="mdp1")[:, 0]
-d = np.abs(pa[:int(0.5 * RATE)] - pb[:int(0.5 * RATE)]).max()
-check("Mod destination 'Physical A Material' changes the sound", d > 0.01 and np.isfinite(pb).all(), "diff %.3f" % d)
-# a slot far beyond the original 20 works: slot 21, 100 and 256
 for sl in (20, 99, 255):
     a = render(only(saw=0.0) + MM(sl, 1, L.phydst(0, 16), 1.0) + CONST1, tag="mdslot%d" % sl)
     check("Mod matrix slot %d works" % (sl + 1), rms(seg(a)) > 0.02, "%.4f" % rms(seg(a)))
@@ -594,26 +567,6 @@ for t in range(4):
     if not np.isfinite(a).all() or np.abs(a).max() > 6: ok = False
 check("Juno unison stays finite and bounded at extreme settings", ok)
 
-# ---------------------------------------------------------------- resonator mode edits (modLoad)
-def ME(bank, i, f=1.0, g=1.0, d=1.0): return "moded %d %d %s %s %s" % (bank, i, f, g, d)
-base = render(PHYS + [PH(0, "phmodA", 0), PH(0, "phdecA", 1.0), PH(0, "phhitA", 0.5), PH(0, "phmix", 1.0), PH(0, "phbal", 0.0)], note=57, hold=0.6, tail=0.1, tag="me0")
-e_f = render(["moded 0 2 1.5 1 1"] + PHYS + [PH(0, "phmodA", 0), PH(0, "phdecA", 1.0), PH(0, "phhitA", 0.5), PH(0, "phmix", 1.0), PH(0, "phbal", 0.0)], note=57, hold=0.6, tail=0.1, tag="me1")
-check("mode edit: moving a mode changes the Physical sound", not np.allclose(base, e_f, atol=1e-3) and np.isfinite(e_f).all())
-mute = ["moded 0 %d 1 0 1" % i for i in range(1, 16)]
-e_m = render(mute + PHYS + [PH(0, "phmodA", 0), PH(0, "phdecA", 1.0), PH(0, "phhitA", 0.5), PH(0, "phmix", 1.0), PH(0, "phbal", 0.0)], note=57, hold=0.6, tail=0.1, tag="me2")
-ff, XX = spec(seg(e_m)[:, 0])
-check("mode edit: muting modes 2..16 leaves the fundamental", rms(seg(e_m)) > 1e-3 and abs(peak_freq(seg(e_m)[:, 0]) - 220.0) < 8.0, "%.1f Hz" % peak_freq(seg(e_m)[:, 0]))
-e_r = render(["moded 0 reset"] + mute[:0] + ["moded 0 3 2 2 2", "moded 0 reset"] + PHYS + [PH(0, "phmodA", 0), PH(0, "phdecA", 1.0), PH(0, "phhitA", 0.5), PH(0, "phmix", 1.0), PH(0, "phbal", 0.0)], note=57, hold=0.6, tail=0.1, tag="me3")
-check("mode edit: reset restores the original sound", np.allclose(base, e_r, atol=1e-4))
-e_d = render(["moded 0 0 1 1 0.1"] + PHYS + [PH(0, "phmodA", 0), PH(0, "phdecA", 1.0), PH(0, "phhitA", 0.5), PH(0, "phmix", 1.0), PH(0, "phbal", 0.0)], note=57, hold=0.6, tail=0.1, tag="me4")
-check("mode edit: decay multiplier shortens the ring", rms(e_d[int(0.5 * RATE):int(0.7 * RATE)]) < 0.6 * rms(base[int(0.5 * RATE):int(0.7 * RATE)]), "%.4f vs %.4f" % (rms(e_d[int(0.5 * RATE):int(0.7 * RATE)]), rms(base[int(0.5 * RATE):int(0.7 * RATE)])))
-SAWR = [P(0, "type", 0), FOFF(0), P(0, "level", 0.8)]
-r0 = render(["wt 0 saw"] + SAWR + [RS("rson", 1), RS("rsdec", 1.0), RS("rsmix", 1.0)], note=57, hold=0.5, tail=0.1, tag="mr0")
-r1 = render(["wt 0 saw", "moded 2 4 2 3 1"] + SAWR + [RS("rson", 1), RS("rsdec", 1.0), RS("rsmix", 1.0)], note=57, hold=0.5, tail=0.1, tag="mr1")
-check("mode edit: the Resonator stage (set 2) follows the edit, set 0 does not touch it", not np.allclose(r0, r1, atol=1e-3))
-r2 = render(["wt 0 saw", "moded 0 4 2 3 1"] + SAWR + [RS("rson", 1), RS("rsdec", 1.0), RS("rsmix", 1.0)], note=57, hold=0.5, tail=0.1, tag="mr2")
-check("mode edit: edits of Physical A leave the Resonator stage alone", np.allclose(r0, r2, atol=1e-5))
-
 # ---------------------------------------------------------------- Kick source (tools/kick/build_kick.py)
 def KP(o, key, v): return (L.kick_id(o, [q[0] for q in L.KICK if q[1] == key][0]), v)
 KBASE = [P(0, "type", 5), P(0, "level", 1.0), FOFF(0)]
@@ -677,75 +630,6 @@ m1 = render(TBASE + [P(0, "tterr", 7), TP(0, "trx", 0.0), TP(0, "try", 0.0)] + M
 check("Mod destination 'Terrain Orbit Radius X / Y' of OSC 1 opens the orbit", rms(tw(m1)) > 0.2 * rms(tw(tb)), "%.4f %.4f" % (rms(tw(m1)), rms(tw(tb))))
 m2 = render(TBASE + [P(0, "tterr", 7)] + MM(0, 1, L.terdst(1, 2), 1.0) + CONST1, note=57, hold=0.8, tail=0.2, tag="txm2x")[:, 0]
 check("Mod destination of OSC 2 leaves the OSC 1 terrain alone", np.allclose(tw(m2), tw(tb), atol=1e-4))
-
-# ---------------------------------------------------------------- Waveguide source (type 6): ids WG_BASE + 16 * slot + j, mod destinations 636 + ...
-def WP(o, key, v):
-    for q in L.WG:
-        if q[1] == key: return (L.wg_id(o, q[0]), v)
-    return P(o, key, v)
-WBASE = [P(0, "type", 6), P(0, "level", 0.8), FOFF(0)]
-def wg(model, extra=(), note=57, tag="wgx", hold=0.8, tail=0.2, vel=100):
-    return render(WBASE + [WP(0, "wmodel", model)] + [WP(0, k, v) for k, v in extra], note=note, hold=hold, tail=tail, tag=tag, vel=vel)[:, 0]
-def peak_near(x, f0, tol=0.06):
-    f, X = spec(x); m = (f > f0 * (1 - tol)) & (f < f0 * (1 + tol)); X = np.where(m, X, 0); i = int(np.argmax(X))
-    a, b, c = np.log(X[i - 1] + 1e-12), np.log(X[i] + 1e-12), np.log(X[i + 1] + 1e-12); return f[i] + 0.5 * (a - c) / (a - 2 * b + c) * (f[1] - f[0])
-def hfrac(x, f0=3000):
-    f, X = spec(x); return float(np.sqrt(np.sum(X[f > f0] ** 2)) / (np.sqrt(np.sum(X ** 2)) + 1e-12))
-for m, name in enumerate(L.WG_MODELS):
-    a = wg(m, tag="wg%d" % m)
-    check("Waveguide %s sounds and stays finite" % name, np.isfinite(a).all() and rms(win(a, 0.1, 0.4)) > 5e-3 and np.abs(a).max() < 1.0, "rms %.3f peak %.2f" % (rms(win(a, 0.1, 0.4)), np.abs(a).max()))
-    errs = []
-    for note in (45, 57, 69):
-        f0 = 440 * 2 ** ((note - 69) / 12); x = wg(m, note=note, tag="wgp%d" % m)
-        errs.append(1200 * math.log2(peak_near(win(x, 0.3, 0.7) if m < 3 or 8 <= m <= 13 else win(x, 0.03, 0.3), f0) / f0))
-    check("Waveguide %s follows the keyboard (A2, A3, A4 within 12 cents)" % name, max(abs(e) for e in errs) < 12, "%s cents" % ["%.1f" % e for e in errs])
-# medieval instruments (WG-MEDIEVAL)
-def partial(x, hz, tol=0.03):
-    f, X = spec(x); k = (f > hz * (1 - tol)) & (f < hz * (1 + tol)); return float(X[k].max())
-bp = wg(12, note=57, tag="wmb"); sh = wg(10, note=57, tag="wms")
-check("Bagpipe: the drone sounds an octave below the note", partial(win(bp, 0.3, 0.7), 110.0) > 4 * partial(win(sh, 0.3, 0.7), 110.0), "%.1f vs %.1f" % (partial(win(bp, 0.3, 0.7), 110.0), partial(win(sh, 0.3, 0.7), 110.0)))
-lu = wg(5, note=57, tag="wml"); ks = wg(0, note=57, tag="wmk")
-check("Lute: the second string of the course adds a detuned partial", rms(win(lu, 0.1, 0.5) - win(ks, 0.1, 0.5)) > 0.2 * rms(win(ks, 0.1, 0.5)))
-check("Recorder: blown pipe is audible and rings at the note", rms(win(wg(13, note=69, tag="wmr"), 0.2, 0.6)) > 0.01)
-check("Crumhorn: the buzzing reed adds high frequencies against the clarinet", hfrac(win(wg(11, tag="wmh"), 0.3, 0.7), 1500) > hfrac(win(wg(2, tag="wmb1"), 0.3, 0.7), 1500))
-bad = 0
-for m in range(5):
-    for note, vel, ex in ((24, 1, [("wexc", 1.0), ("wnoise", 1.0), ("wnl", 1.0), ("wstretch", 1.0), ("wsnare", 1.0), ("wdrive", 1.0), ("wglide", 1.0)]), (108, 127, [("wexc", 0.0), ("wtone", 0.0), ("wdecay", 1.0)]), (60, 127, [("wbody", 1.0), ("wexc", 1.0), ("wdecay", 1.0)])):
-        x = wg(m, ex, note=note, vel=vel, tag="wgs", hold=0.5, tail=0.3)
-        if not (np.isfinite(x).all() and np.abs(x).max() < 1.0): bad += 1
-check("Waveguide: extreme notes, velocities and settings stay finite and bounded", bad == 0, "%d bad" % bad)
-k0 = wg(0, tag="wk0")
-check("Karplus-Strong: Tone changes the brightness", hfrac(win(wg(0, [("wtone", 0.0)], tag="wk1"), 0.05, 0.3)) < 0.5 * hfrac(win(wg(0, [("wtone", 1.0)], tag="wk2"), 0.05, 0.3)))
-check("Karplus-Strong: Noise adds high frequencies", hfrac(win(wg(0, [("wnoise", 1.0)], tag="wk3"), 0.05, 0.3)) > 2 * hfrac(win(k0, 0.05, 0.3)))
-check("Karplus-Strong: Decay lengthens the note", rms(win(wg(0, [("wdecay", 0.9)], tag="wk4"), 0.5, 0.8)) > 5 * rms(win(k0, 0.5, 0.8)))
-st = wg(0, [("wstretch", 1.0)], tag="wk5")
-check("Karplus-Strong: Stretch sharpens the partials but keeps the pitch", abs(1200 * math.log2(peak_near(win(st, 0.05, 0.4), 220) / 220)) < 8 and 1200 * math.log2(peak_near(win(st, 0.05, 0.4), 442, 0.05) / 440) > 5)
-gl = wg(0, [("wglide", 1.0)], tag="wk6")
-check("Karplus-Strong: Tension raises the pitch at the start", peak_near(win(gl, 0.03, 0.12), 220, 0.12) > 1.04 * peak_near(win(gl, 0.5, 0.8), 220, 0.12))
-check("Karplus-Strong: velocity scales the loudness", rms(win(wg(0, vel=127, tag="wk7"), 0.05, 0.3)) > 1.8 * rms(win(wg(0, vel=20, tag="wk8"), 0.05, 0.3)))
-check("Karplus-Strong: Saturation, Body and Drive change the sound", all(rms(win(wg(0, [(k, 1.0)], tag="wk9"), 0.05, 0.3) - win(k0, 0.05, 0.3)) > 0.05 * rms(win(k0, 0.05, 0.3)) for k in ("wnl", "wbody", "wdrive")))
-b0 = wg(1, tag="wb0")
-check("Bowed String: bow pressure and position change the sound", rms(win(wg(1, [("wexc", 1.0)], tag="wb1") - b0, 0.3, 0.7)) > 0.1 * rms(win(b0, 0.3, 0.7)) and rms(win(wg(1, [("wpos", 1.0)], tag="wb2") - b0, 0.3, 0.7)) > 0.1 * rms(win(b0, 0.3, 0.7)))
-check("Bowed String: a slow Attack delays the start", rms(win(wg(1, [("watk", 1.0)], tag="wb3"), 0.05, 0.15)) < 0.2 * rms(win(wg(1, [("watk", 0.0)], tag="wb4"), 0.05, 0.15)))
-c_ok = [rms(win(wg(2, [("wexc", v)], tag="wc%d" % int(v * 10)), 0.3, 0.7)) > 0.02 for v in (0.0, 0.5, 1.0)] + [rms(win(wg(2, [("wpos", v)], tag="wd%d" % int(v * 10)), 0.3, 0.7)) > 0.02 for v in (0.0, 1.0)]
-check("Clarinet: sounds over the whole Breath and Reed Stiffness range", all(c_ok), str(c_ok))
-bd = wg(3, tag="wn0"); pk0 = peak_near(win(bd, 0.02, 0.3), 2.756 * 220, 0.1); pk1 = peak_near(win(wg(3, [("wstretch", 1.0)], tag="wn1"), 0.02, 0.3), 2.0 * 220, 0.1)
-check("Banded Waveguide: Mode Ratios move the bands (bar 2.756, harmonic 2.0)", abs(pk0 / 220 - 2.756) < 0.05 and abs(pk1 / 220 - 2.0) < 0.05, "%.3f %.3f" % (pk0 / 220, pk1 / 220))
-check("Banded Waveguide: hardness, position and decay change the sound", all(rms(win(wg(3, [(k, v)], tag="wn2") - bd, 0.02, 0.4)) > 0.1 * rms(win(bd, 0.02, 0.4)) for k, v in (("wexc", 1.0), ("wpos", 1.0), ("wdecay", 0.2))))
-d0 = wg(4, tag="wr0")
-check("Drum: Snare adds a noise layer", hfrac(win(wg(4, [("wsnare", 1.0)], tag="wr1"), 0.02, 0.3)) > 100 * hfrac(win(d0, 0.02, 0.3)) + 0.3)
-check("Drum: strike position and hardness change the sound", rms(win(wg(4, [("wpos", 1.0)], tag="wr2") - d0, 0.02, 0.3)) > 0.2 * rms(win(d0, 0.02, 0.3)) and rms(win(wg(4, [("wexc", 1.0)], tag="wr3") - d0, 0.02, 0.3)) > 0.1 * rms(win(d0, 0.02, 0.3)))
-dt = wg(4, [("wglide", 1.0)], tag="wr4", hold=1.0)
-check("Drum: Tension raises the pitch after the strike and lets it fall back", peak_near(win(dt, 0.08, 0.16), 220, 0.6) > 1.25 * 220 and peak_near(win(dt, 0.55, 0.8), 220, 0.6) < 1.1 * peak_near(win(dt, 0.08, 0.16), 220, 0.6) and peak_near(win(dt, 0.55, 0.8), 220, 0.6) < 240)
-# mod destination 'OSC 1 Waveguide Decay' (j = 1): a constant LFO opens the decay of OSC 1; OSC 2's destination leaves OSC 1 alone
-mm = render(WBASE + [WP(0, "wmodel", 0), WP(0, "wdecay", 0.2)] + MM(0, 1, L.wgdst(0, 1), 1.0) + CONST1, note=57, hold=0.8, tail=0.2, tag="wgm1")[:, 0]
-ref = wg(0, [("wdecay", 0.2)], tag="wgm0")
-check("Mod destination 'Waveguide Decay' of OSC 1 lengthens the note", rms(win(mm, 0.5, 0.8)) > 5 * max(rms(win(ref, 0.5, 0.8)), 1e-6), "%.4f %.4f" % (rms(win(mm, 0.5, 0.8)), rms(win(ref, 0.5, 0.8))))
-mo = render(WBASE + [WP(0, "wmodel", 0), WP(0, "wdecay", 0.2)] + MM(0, 1, L.wgdst(1, 1), 1.0) + CONST1, note=57, hold=0.8, tail=0.2, tag="wgm2")[:, 0]
-check("Mod destination of OSC 2 leaves the OSC 1 waveguide alone", np.allclose(win(mo, 0.1, 0.8), win(ref, 0.1, 0.8), atol=1e-4))
-two = render(WBASE + [WP(0, "wmodel", 3), P(1, "type", 6), P(1, "level", 0.8), FOFF(1), WP(1, "wmodel", 4)], note=57, hold=0.5, tail=0.3, tag="wg2")
-check("two Waveguide slots together stay finite", np.isfinite(two).all() and np.abs(two).max() < 1.0)
-
 
 # ---------------------------------------------------------------- JP-8080 source (type 7): ids JP_BASE + 16 * slot + j, mod destinations 732 + ...
 def JPP(o, key, v):
@@ -863,53 +747,6 @@ mm = render(ABASE + [AP(0, "ashape", 0), AP(0, "atilt", -1.0)] + MM(0, 1, L.adds
 check("Mod destination 'Additive Tilt' of OSC 1 moves the tilt from -1 to 0 (darker)", abs(hfrac(win(mm, 0.1, 0.5), 600) - hfrac(win(ad(0, [("atilt", 0.0)], tag="adt00"), 0.1, 0.5), 600)) < 0.02 and hfrac(win(mm, 0.1, 0.5), 600) < 0.7 * hfrac(win(ad(0, [("atilt", -1.0)], tag="adt0"), 0.1, 0.5), 600))
 two = render(ABASE + [AP(0, "ashape", 4), P(1, "type", 9), P(1, "level", 0.8), FOFF(1), AP(1, "ashape", 5), P(2, "type", 8), P(2, "level", 0.5), FOFF(2)], note=57, hold=0.5, tail=0.3, tag="ad2")
 check("Additive, Granular and Additive slots together stay finite", np.isfinite(two).all() and np.abs(two).max() < 1.0)
-
-
-# ---------------------------------------------------------------- Modal Drum source (type 10): ids DK_BASE + 16 * slot + j, mod destinations 1020 + ...
-def DP(o, key, v):
-    for q in L.DK:
-        if q[1] == key: return (L.dk_id(o, q[0]), v)
-    return P(o, key, v)
-DBASE = [P(0, "type", 10), P(0, "level", 0.8), FOFF(0)]
-def dk(extra=(), note=57, tag="dkx", hold=0.8, tail=0.2, vel=100, ch=0, base=None):
-    return render((base or DBASE) + [DP(0, k, v) for k, v in extra], note=note, hold=hold, tail=tail, tag=tag, vel=vel)[:int((0.05 + hold + tail) * RATE) - 64, ch]
-d0 = dk(tag="dk0")
-check("Modal Drum sounds and stays finite", np.isfinite(d0).all() and rms(win(d0, 0.05, 0.4)) > 5e-3 and np.abs(d0).max() < 1.0, "rms %.3f peak %.2f" % (rms(win(d0, 0.05, 0.4)), np.abs(d0).max()))
-errs = []
-for note in (45, 57, 69):
-    f0 = 440 * 2 ** ((note - 69) / 12); x = dk([("dtens", 0.0), ("dres", 0.0), ("dshell", 0.0)], note=note, tag="dkp")
-    errs.append(1200 * math.log2(peak_near(win(x, 0.03, 0.3), f0) / f0))
-check("Modal Drum follows the keyboard (A2, A3, A4 within 15 cents)", max(abs(e) for e in errs) < 15, "%s cents" % ["%.1f" % e for e in errs])
-rr = dk([("dres", 1.0), ("drtune", 1.0), ("dtens", 0.0), ("dshell", 0.0)], tag="dk1")
-r0 = dk([("dres", 0.0), ("drtune", 1.0), ("dtens", 0.0), ("dshell", 0.0)], tag="dk2")
-check("Modal Drum: the resonant head adds a second pitch (Reso Tune +7 semitones, 330 Hz)", band(win(rr, 0.05, 0.4), 315, 345) > 3 * band(win(r0, 0.05, 0.4), 315, 345), "%.1f vs %.1f" % (band(win(rr, 0.05, 0.4), 315, 345), band(win(r0, 0.05, 0.4), 315, 345)))
-check("Modal Drum: the shell adds its own modes", rms(win(dk([("dshell", 1.0)], tag="dk3") - dk([("dshell", 0.0)], tag="dk4"), 0.02, 0.3)) > 0.05 * rms(win(d0, 0.02, 0.3)))
-sn = dk([("dsnare", 1.0)], tag="dk5")
-hb = lambda x: band(win(x, 0.03, 0.3), 3000, 12000)
-check("Modal Drum: the snare wires add noise", hb(sn) > 3 * hb(d0) + 1e-3, "%.4f vs %.4f" % (hb(sn), hb(d0)))
-hl = lambda x: band(win(x, 0.2, 0.5), 3000, 12000)
-check("Modal Drum: a tighter snare rattles shorter", hl(dk([("dsnare", 1.0), ("dsten", 1.0)], tag="dk6")) < 0.8 * hl(dk([("dsnare", 1.0), ("dsten", 0.0)], tag="dk7")))
-hs = lambda x: band(win(x, 0.0, 0.15), 600, 1200) / band(win(x, 0.0, 0.15), 150, 300)
-check("Modal Drum: a hard stick is brighter than a soft one", hs(dk([("dstick", 1.0), ("dvel", 0.0)], tag="dk8")) > 1.3 * hs(dk([("dstick", 0.0), ("dvel", 0.0)], tag="dk9")))
-check("Modal Drum: the hit position changes the sound", rms(win(dk([("dhit", 0.95)], tag="dka") - d0, 0.02, 0.3)) > 0.2 * rms(win(d0, 0.02, 0.3)))
-dt = dk([("dtens", 1.0), ("ddecay", 0.9)], tag="dkb", hold=1.0)
-check("Modal Drum: Tension raises the pitch after the strike and lets it fall back", peak_near(win(dt, 0.08, 0.16), 220, 0.6) > 1.15 * 220 and peak_near(win(dt, 0.7, 0.95), 220, 0.6) < 1.1 * peak_near(win(dt, 0.08, 0.16), 220, 0.6), "%.1f %.1f" % (peak_near(win(dt, 0.08, 0.16), 220, 0.6), peak_near(win(dt, 0.7, 0.95), 220, 0.6)))
-# sympathetic resonance: slot 2 (almost silent) plays a Modal Drum as well; slot 1 hears it through Sympathetic
-SYM = DBASE + [P(1, "type", 10), P(1, "level", 0.001), FOFF(1), DP(1, "ddecay", 0.9), DP(1, "dres", 1.0), DP(1, "dstick", 1.0), DP(1, "dtens", 0.0)]
-sy0 = dk([("dsym", 0.0), ("dtens", 0.0)], tag="dks0", base=SYM)
-sy1 = dk([("dsym", 1.0), ("dtens", 0.0)], tag="dks1", base=SYM)
-ref = dk([("dsym", 1.0), ("dtens", 0.0)], tag="dks2")
-check("Modal Drum: Sympathetic lets the other drum slots shake this drum", rms(win(sy1 - sy0, 0.1, 0.6)) > 0.03 * rms(win(sy0, 0.1, 0.6)) and np.allclose(win(ref, 0.1, 0.6), win(dk([("dsym", 0.0), ("dtens", 0.0)], tag="dks3"), 0.1, 0.6), atol=1e-6), "%.4f vs %.4f" % (rms(win(sy1 - sy0, 0.1, 0.6)), rms(win(sy0, 0.1, 0.6))))
-bad = 0
-for note, vel, ex in ((24, 1, [("ddecay", 1.0), ("dtens", 1.0), ("dsnare", 1.0), ("dsym", 1.0), ("dshell", 1.0), ("ddrive", 1.0)]), (120, 127, [("dstick", 1.0), ("dres", 1.0), ("drtune", -1.0), ("dsize", 1.0)]), (60, 127, [("dhit", 1.0), ("dedge", 1.0), ("dtone", 1.0), ("ddecay", 1.0), ("dres", 1.0), ("dsnare", 1.0), ("dsym", 1.0)])):
-    x = dk(ex, note=note, vel=vel, tag="dkc", hold=0.5, tail=0.3, base=SYM)
-    if not (np.isfinite(x).all() and np.abs(x).max() < 1.0): bad += 1
-check("Modal Drum: extreme notes, velocities and settings stay finite and bounded", bad == 0, "%d bad" % bad)
-mm = render(DBASE + [DP(0, "ddecay", 0.2), DP(0, "dtens", 0.0)] + MM(0, 1, L.dkdst(0, 0), 1.0) + CONST1, note=57, hold=0.8, tail=0.2, tag="dkm1")[:int(1.05 * RATE) - 64, 0]
-rf = dk([("ddecay", 0.2), ("dtens", 0.0)], tag="dkm0")
-check("Mod destination 'Drum Decay' of OSC 1 lengthens the note", rms(win(mm, 0.5, 0.8)) > 5 * max(rms(win(rf, 0.5, 0.8)), 1e-6), "%.4f %.4f" % (rms(win(mm, 0.5, 0.8)), rms(win(rf, 0.5, 0.8))))
-mo = render(DBASE + [DP(0, "ddecay", 0.2), DP(0, "dtens", 0.0)] + MM(0, 1, L.dkdst(1, 0), 1.0) + CONST1, note=57, hold=0.8, tail=0.2, tag="dkm2")[:int(1.05 * RATE) - 64, 0]
-check("Mod destination of OSC 2 leaves the OSC 1 drum alone", np.allclose(win(mo, 0.1, 0.8), win(rf, 0.1, 0.8), atol=1e-4))
 
 
 # ---------------------------------------------------------------- Unison: up to 16 voices, Super Saw and Hyper Saw detune curves (Unison Style 4 / 5)

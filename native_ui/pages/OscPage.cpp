@@ -6,11 +6,9 @@
 #include "../NjoPhys.h"
 #include "../NjoKick.h"
 #include "../NjoTer.h"
-#include "../NjoWg.h"
 #include "../NjoJp.h"
 #include "../NjoGr.h"
 #include "../NjoAd.h"
-#include "../NjoDk.h"
 #include "../NjoSp.h"
 #include "../NjoSf.h"
 #include "../NjoBp.h"
@@ -234,14 +232,6 @@ namespace njo
                 owner.addChildComponent (wedit.get());
                 wedit->onClose = [this] { layoutChildren(); };
             }
-            // Waveguide source: its own id block (WG_BASE + 16 * osc + j)
-            for (auto key : wgKeys)
-            {
-                auto w = makeWidget (ctx, wg::wgId (o, wg::key (juce::String (key) == "wgpos" ? "wpos" : key)), true);
-                w->onModDropped = [this] (ParamWidget& pw) { if (owner.onModDropped) owner.onModDropped (pw); };
-                owner.addAndMakeVisible (*w);
-                widgets[key] = std::move (w);
-            }
             // JP-8080 source: its own id block (JP_BASE + 16 * osc + j)
             for (auto key : jpKeys)
             {
@@ -282,13 +272,6 @@ namespace njo
             for (auto key : swKeys)
             {
                 auto w = makeWidget (ctx, sw::swId (o, sw::key (key)), true);
-                w->onModDropped = [this] (ParamWidget& pw) { if (owner.onModDropped) owner.onModDropped (pw); };
-                owner.addAndMakeVisible (*w);
-                widgets[key] = std::move (w);
-            }
-            for (auto key : dkKeys)
-            {
-                auto w = makeWidget (ctx, dk::dkId (o, dk::key (key)), true);
                 w->onModDropped = [this] (ParamWidget& pw) { if (owner.onModDropped) owner.onModDropped (pw); };
                 owner.addAndMakeVisible (*w);
                 widgets[key] = std::move (w);
@@ -380,7 +363,6 @@ namespace njo
         int pnum (const char* key) const { return oscId (o, oscKey (key)); }
         int srcType() const { return juce::jlimit (0, 14, juce::roundToInt (ctx.get (pnum ("type")))); }
         static constexpr const char* terKeys[] = { "tcx", "tcy", "trx", "try", "trot", "tratio", "tphase", "tshape", "tmrate", "tmdep", "tterr2", "tmorph", "tsmooth", "tdrive", "tbits", "tvel" };
-        static constexpr const char* wgKeys[] = { "wmodel", "wdecay", "wtone", "wexc", "wgpos", "wnoise", "wnl", "wstretch", "watk", "wsnare", "wbody", "wbodyf", "wvel", "wdrive", "wglide", "wktrack" };   // "wgpos" = the Waveguide Position (plain "wpos" is the wavetable one)
         static constexpr const char* jpKeys[] = { "jpwave", "jppw", "jppwm", "jppwr", "jpdet", "jpmix", "jpwid", "jpfb", "jpfbc", "jptmd", "jptmr", "jpstilt", "jpspk", "jpnz", "jpdrv", "jpsub" };
         static constexpr const char* wtKeys[] = { "w3m", "w3a", "wmorph", "wtone" };
         static constexpr const char* smKeys[] = { "send", "slps", "slpe", "spp", "sxf", "srev", "sint", "sgain", "svst", "sslice", "swid" };
@@ -390,10 +372,8 @@ namespace njo
         static constexpr const char* swKeys[] = { "swn", "sworder", "swrep", "swwand", "swspd", "swspr", "swtilt", "swstr", "swshim", "swwid" };
         static constexpr const char* bpKeys[] = { "bpscale", "bpreed", "bpdouble", "bpconic", "bpcoup", "bpbore", "bpfluct", "bpair", "bpcolmix", "bpcolf", "bpdrone", "bpchord", "bpkey", "bpstrike", "bpvib", "bpblow" };
         static constexpr const char* sfKeys[] = { "sfgain", "sfvel", "sfatk", "sfdec", "sfsus", "sfrel", "sfloop", "sfpan", "sfstart", "sfdrive" };
-        static constexpr const char* dkKeys[] = { "ddecay", "dtone", "dhit", "dstick", "dedge", "dres", "drtune", "dshell", "ddepth", "dsnare", "dsten", "dsym", "dtens", "dvel", "ddrive", "dsize" };
         static constexpr const char* kickKeys[] = { "kmode", "ksweep", "kstime", "kscurve", "kdec", "ktone", "kclick", "kcltone", "knoise", "kdrive", "kdtype", "ksub", "kpunch", "ktune", "kcldec", "kchar" };
-        static constexpr const char* phyKeys[] = { "phmix", "phhard", "phntim", "phmodA", "phdecA", "phmatA", "phhitA", "phinhA", "phmodB", "phdecB", "phmatB", "phhitB", "phinhB", "phtunB", "phbal", "phser",
-                                                         "jsaw", "jpulse", "jwidth", "jpwm", "jpwmr", "jsub", "jnoise", "jrange", "jdrift", "jcurve", "jptype", "jstype", "jbtype", "jpwms", "jvib" };
+        static constexpr const char* phyKeys[] = { "jsaw", "jpulse", "jwidth", "jpwm", "jpwmr", "jsub", "jnoise", "jrange", "jdrift", "jcurve", "jptype", "jstype", "jbtype", "jpwms", "jvib" };
         SoundMemory::Kind kind() const { return srcType() == 12 ? SoundMemory::SoundFont : srcType() == 1 || srcType() == 8 || srcType() == 11 ? SoundMemory::Sample : SoundMemory::Wavetable; }
 
         // ---- memory / drop zone ----
@@ -526,28 +506,11 @@ namespace njo
             }
         }
 
-        void updateWgLabels()
-        {
-            const int model = juce::jlimit (0, 16, juce::roundToInt (ctx.get (wg::wgId (o, wg::key ("wmodel")))));
-            for (auto key : wgKeys)
-            {
-                const int j = wg::key (juce::String (key) == "wgpos" ? "wpos" : key);
-                if (j < 1) continue;
-                auto* w = W (key);
-                if (w == nullptr) continue;
-                const juce::String lbl (wg::label (model, j));
-                w->setLabelOverride (lbl);
-                w->setAlpha (lbl.isEmpty() ? 0.3f : 1.0f);
-                w->setEnabled (lbl.isNotEmpty());
-            }
-        }
-
         // ---- parameter changes ----
         void paramChanged (int num, float) override
         {
-            if ((num >= gr::GR_BASE + gr::GR_STRIDE * o && num < gr::GR_BASE + gr::GR_STRIDE * (o + 1)) || (num >= ad::AD_BASE + ad::AD_STRIDE * o && num < ad::AD_BASE + ad::AD_STRIDE * (o + 1)) || (num >= dk::DK_BASE + dk::DK_STRIDE * o && num < dk::DK_BASE + dk::DK_STRIDE * (o + 1)) || (num >= sp::SP_BASE + sp::SP_STRIDE * o && num < sp::SP_BASE + sp::SP_STRIDE * (o + 1)) || (num >= sf::SF_BASE + sf::SF_STRIDE * o && num < sf::SF_BASE + sf::SF_STRIDE * (o + 1))) { owner.repaint(); return; }
+            if ((num >= gr::GR_BASE + gr::GR_STRIDE * o && num < gr::GR_BASE + gr::GR_STRIDE * (o + 1)) || (num >= ad::AD_BASE + ad::AD_STRIDE * o && num < ad::AD_BASE + ad::AD_STRIDE * (o + 1)) || (num >= sp::SP_BASE + sp::SP_STRIDE * o && num < sp::SP_BASE + sp::SP_STRIDE * (o + 1)) || (num >= sf::SF_BASE + sf::SF_STRIDE * o && num < sf::SF_BASE + sf::SF_STRIDE * (o + 1))) { owner.repaint(); return; }
             if (num >= jp::JP_BASE + jp::JP_STRIDE * o && num < jp::JP_BASE + jp::JP_STRIDE * (o + 1)) { updateJpLabels(); owner.repaint(); return; }
-            if (num >= wg::WG_BASE + wg::WG_STRIDE * o && num < wg::WG_BASE + wg::WG_STRIDE * (o + 1)) { updateWgLabels(); owner.repaint(); return; }
             if (num >= phys::PHY_BASE + phys::PHY_STRIDE * o && num < phys::PHY_BASE + phys::PHY_STRIDE * (o + 1)) { owner.repaint(); return; }
             int k = num - oscId (o, 0);
             if (k < 0 || k >= OSC_STRIDE) return;
@@ -612,7 +575,7 @@ namespace njo
                 c->setVisible (false);
             for (auto& c : chips) c->setVisible (false);
             const int type = srcType();
-            const bool wt = type == 0, sm = type == 1, tr = type == 2, ph = type == 3 || type == 4 || type == 5 || type == 6 || type == 7 || type == 8 || type == 9 || type == 10 || type == 11 || type == 12 || type == 13 || type == 14, wgf = type == 6, jpf = type == 7, grf = type == 8, adf = type == 9, dkf = type == 10, spf = type == 11, sff = type == 12, bpf = type == 13, swf = type == 14;
+            const bool wt = type == 0, sm = type == 1, tr = type == 2, ph = type == 4 || type == 5 || type == 7 || type == 8 || type == 9 || type == 11 || type == 12 || type == 13 || type == 14, jpf = type == 7, grf = type == 8, adf = type == 9, spf = type == 11, sff = type == 12, bpf = type == 13, swf = type == 14;
             const int cw = owner.getWidth(), ch = owner.getHeight();
             const double col = (cw - 88.0) / 12.0;
             auto span = [&] (int c0, int n) { return juce::Rectangle<int> (juce::roundToInt (c0 * (col + 8)), 0, juce::roundToInt (n * col + (n - 1) * 8), ch); };
@@ -671,17 +634,6 @@ namespace njo
                     for (int r = 0; r < 4; ++r)
                         for (int i = 0; i < 5; ++i)
                             if (rows[r][i] != nullptr) knob (rows[r][i], 13 + juce::roundToInt (fw * (2 * i + 1) / 10), 192 + 56 * r, c, tr);
-                }
-
-                {   // Waveguide: the model selector, then three rows of knobs; labels follow the model, unused knobs are dimmed
-                    put ("wmodel", 13, 146, w - 26, 36, c, wgf);  strip ("wmodel", 13, 146, w - 26, c, false, wgf);
-                    const float fw = (float) (w - 26);
-                    const char* rows[3][5] = { { "wdecay", "wtone", "wexc", "wgpos", "wnoise" }, { "wnl", "wstretch", "watk", "wsnare", "wvel" },
-                                               { "wbody", "wbodyf", "wdrive", "wglide", "wktrack" } };
-                    for (int r = 0; r < 3; ++r)
-                        for (int i = 0; i < 5; ++i)
-                            knob (rows[r][i], 13 + juce::roundToInt (fw * (2 * i + 1) / 10), 192 + 62 * r, c, wgf);
-                    if (wgf) updateWgLabels();
                 }
 
                 {   // JP-8080: the waveform selector, then three rows of knobs; labels follow the waveform, unused knobs are dimmed
@@ -752,13 +704,6 @@ namespace njo
                             if (rows[r][i] != nullptr) knob (rows[r][i], 13 + juce::roundToInt (fw * (2 * i + 1) / 10), 240 + 66 * r, c, sff);
                 }
 
-                {   // Modal Drum: four rows of four knobs
-                    const float fw = (float) (w - 26);
-                    for (int r = 0; r < 4; ++r)
-                        for (int i = 0; i < 4; ++i)
-                            knob (dkKeys[r * 4 + i], 13 + juce::roundToInt (fw * (2 * i + 1) / 8), 150 + 62 * r, c, dkf);
-                }
-
                 // Alpha Juno: wave selectors with their levels, noise / character, pulse width
                 if (type == 4)
                 {
@@ -794,26 +739,6 @@ namespace njo
                     }
                     knob ("ksub", 13 + juce::roundToInt (fwk * 1 / 8), 360, c);
                     knob ("kdrive", 13 + juce::roundToInt (fwk * 3 / 8), 360, c);
-                }
-                // physical: resonators A and B side by side, exciter and balance below
-                if (type == 3)
-                {
-                    const int cw2 = (w - 26 - 8) / 2, xa = 13, xb = 13 + cw2 + 8;
-                    put ("phmodA", xa, 156, cw2, 36, c);  strip ("phmodA", xa, 156, cw2, c, false);
-                    put ("phmodB", xb, 156, cw2, 36, c);  strip ("phmodB", xb, 156, cw2, c, false);
-                    const char* ka[3] = { "phdecA", "phmatA", "phhitA" }; const char* kb[3] = { "phdecB", "phmatB", "phhitB" };
-                    for (int i = 0; i < 3; ++i)
-                    {
-                        knob (ka[i], xa + cw2 * (2 * i + 1) / 6, 200, c);
-                        knob (kb[i], xb + cw2 * (2 * i + 1) / 6, 200, c);
-                    }
-                    knob ("phinhA", xa + cw2 / 6, 258, c);
-                    knob ("phinhB", xb + cw2 / 6, 258, c);
-                    knob ("phtunB", xb + cw2 / 2, 258, c);
-                    const float fw5 = (float) (w - 26);
-                    const char* ke[4] = { "phmix", "phhard", "phntim", "phbal" };
-                    for (int i = 0; i < 4; ++i) knob (ke[i], 13 + juce::roundToInt (fw5 * (2 * i + 1) / 8), 334, c);
-                    put ("phser", 13, 396, w - 26, 31, c);
                 }
             }
             // ---- tune ----
@@ -920,7 +845,7 @@ namespace njo
             // edit buttons: the table editor (filter / distortion pages), the resonator editor (Physical source, resonator page)
             {
                 const bool tbl = (mode == 1 || mode == 2);
-                const bool res = (mode == 3) || (mode == 0 && type == 3);
+                const bool res = (mode == 3);
                 if (mode == 0 && (type == 1 || type == 0) && sedit) { editBtn.setBounds (cardSrc.getRight() - 12 - 96, 6, 96, 18); editBtn.setVisible (true); }
                 else if (tbl) { editBtn.setBounds (cardOut.getRight() - 12 - 84, 6, 84, 18); editBtn.setVisible (true); }
                 else if (res) { auto& cc = mode == 3 ? cardFlt : cardSrc; editBtn.setBounds (cc.getRight() - 12 - 96, 6, 96, 18); editBtn.setVisible (true); }
