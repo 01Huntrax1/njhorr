@@ -232,7 +232,7 @@ ManagerBar::Impl::Impl (ManagerBar& o, Ctx& c, SoundMemory& mem, juce::Component
     : owner (o), ctx (c), memory (mem), host (h), store (c.be.rootFolder())
 {
     // first start: Wavetables/Factory/*.wav, written in the background so the editor opens at once (the marker file is written last)
-    if (! c.be.rootFolder().getChildFile ("Wavetables/Factory/.factory-2").existsAsFile() || ! c.be.rootFolder().getChildFile ("Samples/Factory/.factory-1").existsAsFile())
+    if (! c.be.rootFolder().getChildFile ("Wavetables/Factory/.factory-2").existsAsFile() || ! c.be.rootFolder().getChildFile ("Samples/Factory/.factory-2").existsAsFile())
         juce::Thread::launch ([root = c.be.rootFolder()] { installFactoryWavetables (root); installFactorySamples (root); });   // Samples/Factory/<Folder>/*.wav: synthesised drums, bass, tonal one shots, pads, FX
     installFactoryPresets (c.be.rootFolder());   // first start: Presets/Factory/<Folder>/*.njopreset (a few small files, so not in the background)
     for (auto* b : { &prev, &nameBtn, &next, &save, &vault }) owner.addAndMakeVisible (*b);

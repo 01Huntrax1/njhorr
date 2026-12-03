@@ -5,6 +5,7 @@
 #include <cstdio>
 
 static int fails = 0;
+static const int SAMPLES = 115;   // all factory samples
 #define CHECK(c) do { if (! (c)) { std::printf ("FAIL line %d: %s\n", __LINE__, #c); ++fails; } } while (0)
 
 int main (int argc, char** argv)
@@ -45,7 +46,7 @@ int main (int argc, char** argv)
     // factory samples
     {
         auto samples = njo::makeFactorySamples();
-        CHECK (samples.size() == 47);
+        CHECK (samples.size() == SAMPLES);
         for (auto& f : samples)
         {
             double pk = 0, e = 0; bool finite = true; const size_t n = f.samples.size();
@@ -57,9 +58,15 @@ int main (int argc, char** argv)
             CHECK (finite && pk > 0.6 && pk < 0.95 && rms > 0.01 && sec > 0.1 && sec < 7.0);
             CHECK (tail < 0.02);   // ends silent: no click
         }
-        CHECK (njo::installFactorySamples (root) == 47);
+        CHECK (njo::installFactorySamples (root) == SAMPLES);
         CHECK (root.getChildFile ("Samples/Factory/Drums/Kick/808 Kick.wav").existsAsFile());
         CHECK (njo::installFactorySamples (root) == 0);
+        {   // an installation of the first set (47 samples, marker .factory-1): only the later ones are added, deleted ones stay deleted
+            auto r3 = root.getChildFile ("v1s"); auto d3 = r3.getChildFile ("Samples/Factory"); d3.createDirectory(); d3.getChildFile (".factory-1").replaceWithText ("m");
+            CHECK (njo::installFactorySamples (r3) == SAMPLES - 47);
+            CHECK (! d3.getChildFile ("Drums/Kick/808 Kick.wav").existsAsFile() && d3.getChildFile ("Drums/Kick/Boom Kick.wav").existsAsFile());
+            CHECK (njo::installFactorySamples (r3) == 0);
+        }
     }
     root.deleteRecursively();
     std::printf (fails ? "FAILED\n" : "ALL OK\n");

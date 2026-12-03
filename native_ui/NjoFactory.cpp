@@ -497,6 +497,78 @@ namespace njo
             for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; lfo = 600.0 + 350.0 * std::sin (2 * PI * 0.31 * t) + 200.0 * std::sin (2 * PI * 0.77 * t + 1.0); double l, b, h; f.set (lfo, 2.2); f.run (r.next(), l, b, h); x[i] = (float) (b * (0.6 + 0.4 * std::sin (2 * PI * 0.23 * t))); }
             return finish (x, 0.8);
         }
+
+        Sig clave (double hz, double tau) { Sig x = blank (0.3); for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; x[i] = (float) (std::sin (2 * PI * hz * t) * ex (t, tau)); } return finish (x); }
+
+        Sig conga (double hz)
+        {
+            Sig x = blank (0.6); Rng r; double ph = 0;
+            for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; ph += 2 * PI * hz * (1.0 + 0.25 * ex (t, 0.012)) / SR; x[i] = (float) (std::sin (ph) * ex (t, 0.09) + 0.3 * r.next() * ex (t, 0.003)); }
+            return finish (x);
+        }
+
+        Sig snap()
+        {
+            Sig x = blank (0.25); Rng r; Reso f; f.set (1800, 4.0); double ph = 0;
+            for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; ph += 2 * PI * 900 * (1.0 + 0.5 * ex (t, 0.01)) / SR; double l, b, h; f.run (r.next(), l, b, h); x[i] = (float) (b * ex (t, 0.012) + 0.5 * std::sin (ph) * ex (t, 0.02)); }
+            return finish (x);
+        }
+
+        // coloured noise: 0 white, 1 pink (Paul Kellet), 2 brown
+        Sig colourNoise (int type, double len)
+        {
+            Sig x = blank (len); Rng r; double b0 = 0, b1 = 0, b2 = 0, br = 0;
+            for (auto& v : x)
+            {
+                const double w = r.next();
+                if (type == 0) v = (float) w;
+                else if (type == 1) { b0 = 0.99765 * b0 + w * 0.0990460; b1 = 0.96300 * b1 + w * 0.2965164; b2 = 0.57000 * b2 + w * 1.0526913; v = (float) (b0 + b1 + b2 + w * 0.1848); }
+                else { br = (br + 0.02 * w) / 1.02; v = (float) (br * 3.5); }
+            }
+            return finish (x, 0.8, 0.05);
+        }
+
+        Sig rain (double len)
+        {
+            Sig x = blank (len); Rng r; Reso f; f.set (5200, 0.8); Reso g; g.set (1400, 0.8);
+            for (auto& v : x) { double l, b, h, l2, b2, h2; const double w = r.next(); f.run (w, l, b, h); g.run (w, l2, b2, h2); const double drop = std::abs (r.next()) > 0.9985 ? r.next() * 1.2 : 0.0; v = (float) (0.5 * h + 0.3 * b2 + drop); }
+            return finish (x, 0.8, 0.05);
+        }
+
+        Sig rumble (double len)
+        {
+            Sig x = blank (len); Rng r; Reso f; double lfo = 0;
+            for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; lfo = 70.0 + 30.0 * std::sin (2 * PI * 0.4 * t) + 15.0 * std::sin (2 * PI * 1.3 * t); double l, b, h; f.set (lfo, 1.6); f.run (r.next(), l, b, h); x[i] = (float) (l * (0.7 + 0.3 * std::sin (2 * PI * 0.17 * t))); }
+            return finish (x, 0.85, 0.2);
+        }
+
+        Sig siren (double len)
+        {
+            Sig x = blank (len); double ph = 0;
+            for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR; ph += 2 * PI * (900.0 + 350.0 * std::sin (2 * PI * 1.6 * t)) / SR; x[i] = (float) (std::tanh (2.0 * std::sin (ph)) * std::min (1.0, t * 20.0)); }
+            return finish (x, 0.8);
+        }
+
+        Sig tapeStop (double len)
+        {
+            Sig x = blank (len); double ph = 0;
+            for (size_t i = 0; i < x.size(); ++i) { const double t = (double) i / SR, u = t / len; ph += 2 * PI * 330.0 * std::pow (1.0 - u, 2.0) / SR; x[i] = (float) ((2.0 * std::fmod (ph / (2 * PI), 1.0) - 1.0) * 0.6 + 0.4 * std::sin (ph)); }
+            return finish (x, 0.85, 0.05);
+        }
+
+        Sig glitch (double len)
+        {
+            Sig x = blank (len); Rng r; size_t pos = 0;
+            while (pos < x.size())
+            {
+                const size_t seg = (size_t) (SR * (0.01 + 0.04 * std::abs (r.next()))), reps = 1 + (size_t) (3 * std::abs (r.next())); Sig b (seg);
+                const double hz = 200.0 + 3000.0 * std::abs (r.next()); const bool noisy = r.next() > 0.3;
+                for (size_t i = 0; i < seg; ++i) b[i] = (float) ((noisy ? r.next() : std::sin (2 * PI * hz * (double) i / SR)) * (1.0 - (double) i / (double) seg));
+                for (size_t k = 0; k < reps && pos < x.size(); ++k) for (size_t i = 0; i < seg && pos < x.size(); ++i) x[pos++] = b[i];
+                pos += (size_t) (SR * 0.02 * std::abs (r.next()));
+            }
+            return finish (x, 0.85, 0.02);
+        }
     }
 
     std::vector<FactorySample> makeFactorySamples()
@@ -553,24 +625,99 @@ namespace njo
         add ("FX", "Zap",         laser (2600, 120, 0.25));
         add ("FX", "Wind",        windNoise (6.0));
         add ("FX", "Vinyl Crackle", vinyl (5.0));
+        const size_t firstSet = o.size();   // 47: the first set; later sets are appended
+        (void) firstSet;
+
+        // ---- second set (appended: installations that have the first 47 get these on the next start)
+        add ("Drums/Kick", "Boom Kick",  kick (90, 35, 0.08, 0.7, 1.0, 0.0, 1.8));
+        add ("Drums/Kick", "Tight Kick", kick (260, 60, 0.015, 0.12, 1.8, 0.2, 0.3));
+        add ("Drums/Kick", "Dist Kick",  kick (180, 50, 0.03, 0.3, 4.0, 0.4, 0.6));
+        add ("Drums/Snare", "Rim Snare",   snare (220, 0.5, 0.05, 2500, 0.35));
+        add ("Drums/Snare", "Brush Snare", snare (180, 0.5, 0.2, 900, 0.6));
+        add ("Drums/Snare", "Gated Snare", snare (170, 0.9, 0.1, 1500, 0.25));
+        add ("Drums/Snare", "Lo-Fi Snare", snare (140, 0.6, 0.09, 600, 0.4));
+        add ("Drums/Clap", "Clap Tight", clap (3, 0.06, 1600));
+        add ("Drums/Clap", "Clap Big",   clap (8, 0.3, 800));
+        add ("Drums/Hat", "Hat Short",     hat (0.015, 0.12));
+        add ("Drums/Hat", "Hat Sizzle",    hat (0.35, 1.4, 1.1));
+        add ("Drums/Hat", "Hat Dark",      hat (0.04, 0.25, 0.6));
+        add ("Drums/Hat", "Hat Dark Open", hat (0.2, 0.8, 0.6));
+        add ("Drums/Tom", "Tom Floor",   tom (65));
+        add ("Drums/Tom", "Tom Rack",    tom (140));
+        add ("Drums/Tom", "Tom Electro", tom (200));
+        add ("Drums/Percussion", "Clave",     clave (2500, 0.03));
+        add ("Drums/Percussion", "Woodblock", clave (1100, 0.05));
+        add ("Drums/Percussion", "Conga Low",  conga (190));
+        add ("Drums/Percussion", "Conga High", conga (300));
+        add ("Drums/Percussion", "Bongo",      conga (450));
+        add ("Drums/Percussion", "Triangle",   fmVoice (3100, 2.76, 0.6, 1.0, 1.4, 2.0));
+        add ("Drums/Percussion", "Finger Snap", snap());
+        add ("Drums/Percussion", "Ride",       crash (1.3));
+        add ("Bass", "Long Sub",    bassHit (C3 / 2, 1.4, 0.0, 0.0));
+        add ("Bass", "808 Bass C2", bassHit (midiHz (36), 1.0, 0.15, 0.0));
+        add ("Bass", "Slap Bass",   bassHit (C3, 0.2, 0.6, 4.0));
+        add ("Bass", "Pluck Bass",  pluck (C3, 0.994, 1.0, 2500));
+        add ("Bass", "Acid Pluck",  sawStack (C3, 1, 0, 200, 2500, 0.002, 0.6, 2.2));
+        add ("Tonal", "Pluck C3",   pluck (C3, 0.996, 2.5, 6000));
+        add ("Tonal", "Pluck C5",   pluck (C4 * 2, 0.995, 1.5, 8000));
+        add ("Tonal", "Harp C5",    pluck (C4 * 2, 0.998, 2.5, 5000));
+        add ("Tonal", "Guitar Pluck E2", pluck (82.41, 0.998, 3.0, 3500));
+        add ("Tonal", "Bell C3",    fmVoice (C3, 3.5, 3.0, 1.2, 1.8, 3.0));
+        add ("Tonal", "Bell C5",    fmVoice (C4 * 2, 3.5, 2.5, 1.0, 1.2, 2.2));
+        add ("Tonal", "Church Bell C3", fmVoice (C3, 1.41, 2.5, 2.0, 3.0, 5.0));
+        add ("Tonal", "Vibraphone C4",  fmVoice (C4, 4.0, 0.8, 1.5, 3.0, 4.0));
+        add ("Tonal", "Music Box C5",   fmVoice (C4 * 2, 3.0, 0.5, 0.3, 1.2, 2.2));
+        add ("Tonal", "Xylophone C5",   fmVoice (C4 * 2, 3.9, 1.0, 0.03, 0.3, 0.8));
+        add ("Tonal", "EP Tine C3",     fmVoice (C3, 1.0, 2.2, 0.6, 1.8, 3.0, 0.25));
+        add ("Tonal", "EP Soft C4",     fmVoice (C4, 1.0, 0.8, 0.8, 1.6, 2.4));
+        add ("Tonal", "Clav C4",        fmVoice (C4, 1.0, 3.0, 0.08, 0.6, 1.2, 0.5));
+        add ("Tonal", "Organ Drawbar C3", fmVoice (C3, 1.5, 0.9, 100.0, 100.0, 2.0));
+        add ("Tonal", "Synth Pluck C4", sawStack (C4, 2, 10, 300, 5000, 0.001, 0.8));
+        add ("Tonal", "Saw Lead C4",    sawStack (C4, 3, 12, 2500, 2500, 0.01, 1.5, 0.7));
+        add ("Pads", "Soft Pad C4",   sawStack (C4, 6, 18, 800, 1800, 0.6, 3.5, 0.6));
+        add ("Pads", "Dark Pad C2",   sawStack (midiHz (36), 5, 20, 250, 900, 0.8, 4.0, 0.8));
+        add ("Pads", "Bright Pad C4", sawStack (C4, 7, 28, 1500, 5000, 0.4, 3.0));
+        add ("Pads", "Super Saw C3",  sawStack (C3, 9, 60, 1500, 6000, 0.02, 2.0, 0.6));
+        add ("Pads", "Choir Ah C4",   choir (C4, AH, 3.5));
+        add ("Pads", "Choir Oo C4",   choir (C4, OO, 3.5));
+        add ("Pads", "Male Choir Ah C2", choir (midiHz (36), AH, 4.0));
+        add ("FX/Noise", "White Noise", colourNoise (0, 3.0));
+        add ("FX/Noise", "Pink Noise",  colourNoise (1, 3.0));
+        add ("FX/Noise", "Brown Noise", colourNoise (2, 3.0));
+        add ("FX/Noise", "Rain",        rain (6.0));
+        add ("FX/Noise", "Rumble",      rumble (5.0));
+        add ("FX", "Riser Short",  noiseSweep (1.0, true, 2.5, 300, 8000, true));
+        add ("FX", "Riser Long",   noiseSweep (6.0, true, 3.0, 150, 9000, true));
+        add ("FX", "Downlifter Short", noiseSweep (1.2, false, 2.5, 300, 8000, false));
+        add ("FX", "Sweep Down",   noiseSweep (2.0, false, 6.0, 300, 6000, false));
+        add ("FX", "Sweep Narrow", noiseSweep (2.5, true, 12.0, 200, 7000, false));
+        add ("FX", "Whoosh",       noiseSweep (1.2, true, 1.5, 400, 8000, false));
+        add ("FX", "Boom",         bassHit (45.0, 1.8, 0.3, 0.0));
+        add ("FX", "Laser Down",   laser (6000, 500, 0.8));
+        add ("FX", "Siren",        siren (3.0));
+        add ("FX", "Tape Stop",    tapeStop (1.5));
+        add ("FX", "Glitch",       glitch (1.5));
         return o;
     }
 
     int installFactorySamples (const juce::File& root)
     {
         auto dir = root.getChildFile ("Samples").getChildFile ("Factory");
-        auto marker = dir.getChildFile (".factory-1");
-        if (marker.existsAsFile()) return 0;
+        auto marker = dir.getChildFile (".factory-2"), oldMarker = dir.getChildFile (".factory-1");
+        // the marker says how many samples of the list were installed: later versions append samples and install only those (what you deleted stays deleted)
+        size_t covered = marker.existsAsFile() ? (size_t) marker.loadFileAsString().upToFirstOccurrenceOf ("\n", false, false).getIntValue() : (oldMarker.existsAsFile() ? 47u : 0u);
+        auto all = makeFactorySamples();
+        if (covered >= all.size()) return 0;
         if (! dir.createDirectory()) return 0;
         int n = 0;
-        for (auto& s : makeFactorySamples())
+        for (size_t i = covered; i < all.size(); ++i)
         {
-            auto d = dir.getChildFile (s.folder);
-            auto f = d.getChildFile (s.name + ".wav");
-            if (d.createDirectory() && ! f.existsAsFile() && writeWav (f, s.samples)) ++n;
+            auto d = dir.getChildFile (all[i].folder);
+            auto f = d.getChildFile (all[i].name + ".wav");
+            if (d.createDirectory() && ! f.existsAsFile() && writeWav (f, all[i].samples)) ++n;
         }
         root.getChildFile ("Samples").getChildFile ("User").createDirectory();   // the place for your own files
-        marker.replaceWithText ("factory samples installed; delete this file to install them again\n");
+        marker.replaceWithText (juce::String ((int) all.size()) + "\nnumber of factory samples installed; delete this file to install them again\n");
         return n;
     }
 
