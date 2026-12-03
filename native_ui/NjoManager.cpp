@@ -1107,8 +1107,9 @@ void ManagerBar::Impl::showVaultMenu (int kind, int osc, juce::Component* anchor
 void ManagerBar::Impl::showVaultBrowser (int kind, int osc, juce::Component* anchor)
 {
     libRefresh(); libTarget = osc;
-    njo::pbrowse::Source s; s.key = kind == 0 ? "vault-wt" : "vault-sm"; s.title = kind == 0 ? "Wavetables" : "Samples"; s.root = ctx.be.rootFolder(); s.defaultName = "";
+    njo::pbrowse::Source s; s.key = kind == 0 ? "vault-wt" : "vault-sm"; s.title = kind == 0 ? "Wavetables" : "Samples"; s.root = ctx.be.rootFolder(); s.defaultName = ""; s.tree = true;   // explorer style
     auto alivePtr = alive;
+    s.folders = [this, alivePtr, kind] { return *alivePtr ? folderCache[Store::areaOf (kind)] : std::vector<juce::String>(); };
     s.list = [this, alivePtr, kind] { std::vector<njo::pbrowse::Item> L; if (! *alivePtr) return L; libRefresh();
                                       for (auto& r : lib) if (r.kind == kind) L.push_back ({ r.id, r.label, r.folder, true }); return L; };
     s.apply = [this, alivePtr, osc] (const njo::pbrowse::Item& it) { if (! *alivePtr || it.id.isEmpty()) return false; libLoad (it.id, osc); return true; };

@@ -11,7 +11,7 @@
 
 namespace njo::pbrowse
 {
-    struct Item { juce::String id, name, group; bool user = false; };
+    struct Item { juce::String id, name, group; bool user = false; bool dir = false; };   // dir: a folder row of the explorer view (id "dir:<path>")
 
     struct Source
     {
@@ -27,6 +27,8 @@ namespace njo::pbrowse
         std::function<void()> reveal;
         juce::String moreLabel; std::function<void()> more;      // an extra button (the synth presets: the classic menu with the folder management)                              // open the folder in the file manager
         juce::String defaultName = "My preset";
+        bool tree = false;                                          // explorer style: a folder tree on the left, the folders and files of the folder on the right, a path bar
+        std::function<std::vector<juce::String>()> folders;         // tree: all folders (relative paths with '/'), also the empty ones
         std::function<std::vector<float> (const Item&, int buckets)> peaks;   // optional waveform preview: 2*buckets values (min, max per bucket, -1..1); empty vector = nothing to show
     };
 
@@ -75,7 +77,7 @@ namespace njo::pbrowse
     };
 
     // the views of the left list
-    struct View { enum Kind { All, Favorites, Recent, Group, Tag } kind = All; juce::String arg; };
+    struct View { enum Kind { All, Favorites, Recent, Group, Tag, Folder } kind = All; juce::String arg; };
 
     // the items a view and a search text show; every word of the query must be found in the name, the group or a tag ("#tag" = exactly that tag)
     inline std::vector<Item> filter (const std::vector<Item>& all, const State& st, const juce::String& key, const View& v, const juce::String& query)
@@ -87,6 +89,11 @@ namespace njo::pbrowse
             if (v.kind == View::Favorites && ! st.isFav (key, it.id)) continue;
             if (v.kind == View::Recent) { auto r = st.recent.find (key); if (r == st.recent.end() || ! r->second.contains (it.id)) continue; }
             if (v.kind == View::Group && it.group != v.arg) continue;
+            if (v.kind == View::Folder)   // the files of the folder; a search looks into the whole folder below it
+            {
+                const bool inside = v.arg.isEmpty() || it.group == v.arg || it.group.startsWith (v.arg + "/");
+                if (query.trim().isEmpty() ? it.group != v.arg : ! inside) continue;
+            }
             const auto tg = st.tagsOf (key, it.id);
             if (v.kind == View::Tag && ! tg.contains (v.arg)) continue;
             bool ok = true;
@@ -103,6 +110,30 @@ namespace njo::pbrowse
             auto& r = st.recent.at (key);
             std::stable_sort (out.begin(), out.end(), [&] (const Item& a, const Item& b) { return r.indexOf (a.id) < r.indexOf (b.id); });
         }
+        return out;
+    }
+}
+
+namespace njo::pbrowse
+{
+    inline juce::String leafOf (const juce::String& path) { return path.contains ("/") ? path.fromLastOccurrenceOf ("/", false, false) : path; }
+    inline juce::String parentOf (const juce::String& path) { return path.contains ("/") ? path.upToLastOccurrenceOf ("/", false, false) : juce::String(); }
+
+    // every folder (with the parents of the folders of the items and the folders the source lists), sorted
+    inline juce::StringArray allFolders (const std::vector<Item>& items, const std::vector<juce::String>& extra)
+    {
+        juce::StringArray f;
+        auto addPath = [&f] (juce::String p) { while (p.isNotEmpty()) { f.addIfNotAlreadyThere (p); p = parentOf (p); } };
+        for (auto& it : items) if (! it.dir) addPath (it.group);
+        for (auto& e : extra) addPath (e);
+        f.sort (true); return f;
+    }
+
+    // the folder rows of a folder (explorer view): its direct sub folders, sorted
+    inline std::vector<Item> subFolders (const juce::StringArray& folders, const juce::String& path)
+    {
+        std::vector<Item> out;
+        for (auto& f : folders) if (parentOf (f) == path) out.push_back ({ "dir:" + f, leafOf (f), path, false, true });
         return out;
     }
 }

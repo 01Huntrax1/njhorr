@@ -27,5 +27,18 @@ int main()
     auto root = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("pbrowser_test"); st.save (root);
     State s2; s2.load (root); CHECK (s2.isFav ("seq", "q") && s2.tagsOf (k, "z").size() == 2 && s2.recent[k][0] == "x39" && s2.recent[k].size() == 30);
     root.deleteRecursively();
+    // explorer view (vault): folder tree, sub folder rows
+    {
+        std::vector<Item> v = { { "1", "Kick", "Factory/Drums/Kick", false }, { "2", "Snare", "Factory/Drums", false }, { "3", "Pad", "Factory/Pads", false }, { "4", "Mine", "User", true }, { "5", "Loose", "", true } };
+        auto fs = allFolders (v, { "Empty/Deep" });
+        CHECK (fs.contains ("Factory") && fs.contains ("Factory/Drums") && fs.contains ("Factory/Drums/Kick") && fs.contains ("Empty") && fs.contains ("Empty/Deep") && fs.contains ("User"));
+        CHECK (parentOf ("Factory/Drums") == "Factory" && parentOf ("Factory").isEmpty() && leafOf ("Factory/Drums") == "Drums");
+        CHECK (filter (v, st, k, { View::Folder, "" }, "").size() == 1 && filter (v, st, k, { View::Folder, "" }, "")[0].id == "5");   // only the files of the folder itself
+        CHECK (filter (v, st, k, { View::Folder, "Factory/Drums" }, "").size() == 1);
+        CHECK (filter (v, st, k, { View::Folder, "Factory" }, "").empty());
+        CHECK (filter (v, st, k, { View::Folder, "Factory" }, "k").size() == 1 && filter (v, st, k, { View::Folder, "Factory" }, "pad").size() == 1);   // a search covers the sub folders
+        auto sub = subFolders (fs, "Factory"); CHECK (sub.size() == 2 && sub[0].dir && sub[0].id == "dir:Factory/Drums" && sub[0].name == "Drums");
+        CHECK (subFolders (fs, "").size() == 3);   // Empty, Factory, User
+    }
     std::printf (fails ? "FAILED\n" : "ALL OK\n"); return fails ? 1 : 0;
 }
