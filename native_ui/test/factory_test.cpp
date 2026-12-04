@@ -12,7 +12,7 @@ int main (int argc, char** argv)
 {
     juce::File ref (argc > 1 ? argv[1] : "wavetables/Factory");
     auto tables = njo::makeFactoryWavetables();
-    CHECK (tables.size() == 40);   // 14 of the first version (python reference files) + 26 of the second
+    CHECK (tables.size() == 104);   // 14 of the first version (python reference files) + 26 of the second + 64 of the AKWF collection
     juce::AudioFormatManager fm; fm.registerBasicFormats();
     for (auto& t : tables)
     {
@@ -22,7 +22,8 @@ int main (int argc, char** argv)
             for (size_t i = 0; i < t.samples.size(); ++i) { if (! std::isfinite (t.samples[i])) finite = false; pk = std::max (pk, (double) std::abs (t.samples[i])); }
             for (size_t i = 0; i < 2048 && fr > 1; ++i) diff = std::max (diff, (double) std::abs (t.samples[i] - t.samples[(fr - 1) * 2048 + i]));
             std::printf ("%-18s frames %3d  peak %.3f  first-last %.3f\n", t.name.toRawUTF8(), (int) fr, pk, diff);
-            CHECK (finite && pk > 0.85 && pk < 1.0 && t.samples.size() % 2048 == 0 && fr >= 16 && fr <= 128 && diff > 0.02);   // the frames really change
+            const bool akwf = (&t - &tables[0]) >= 40;   // the AKWF cycles: families of 4 to 32 frames, a few of them hardly change
+            CHECK (finite && pk > 0.85 && pk < 1.0 && t.samples.size() % 2048 == 0 && fr >= (akwf ? 4u : 16u) && fr <= 128 && (akwf || diff > 0.02));   // the frames really change
             continue;
         }
         std::unique_ptr<juce::AudioFormatReader> r (fm.createReaderFor (ref.getChildFile (t.name + ".wav")));
@@ -39,7 +40,7 @@ int main (int argc, char** argv)
     }
 
     auto root = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("njo_factory_test_" + juce::String (juce::Random::getSystemRandom().nextInt()));
-    CHECK (njo::installFactoryWavetables (root) == 40);
+    CHECK (njo::installFactoryWavetables (root) == 104);
     auto dir = root.getChildFile ("Wavetables/Factory");
     CHECK (root.getChildFile ("Wavetables/User").isDirectory());
     CHECK (dir.getChildFile ("Modulated/PWM.wav").existsAsFile() && dir.getChildFile ("Harmonic/Vowels.wav").getSize() == 33 * 2048 * 2 + 44);
@@ -49,14 +50,14 @@ int main (int argc, char** argv)
     {
         auto r2 = root.getChildFile ("v1"); auto d2 = r2.getChildFile ("Wavetables/Factory"); d2.createDirectory();
         d2.getChildFile ("Organ.wav").replaceWithText ("x"); d2.getChildFile ("Saw to Square.wav").replaceWithText ("y"); d2.getChildFile (".factory-1").replaceWithText ("m");
-        CHECK (njo::installFactoryWavetables (r2) == 26);   // the moved files are not new, the 26 of set 2 are
+        CHECK (njo::installFactoryWavetables (r2) == 90);   // the moved files are not new, the 90 of sets 2 and 3 are
         CHECK (d2.getChildFile ("Harmonic/Organ.wav").getSize() == 1 && d2.getChildFile ("Basic/Saw to Square.wav").existsAsFile() && ! d2.getChildFile ("Organ.wav").existsAsFile() && ! d2.getChildFile ("Basic/Sine to Saw.wav").existsAsFile());
     }   // a deleted file stays deleted
     // installation of the first marker (no number): the 26 new tables are added, the deleted PWM stays deleted
     {
         auto r3 = root.getChildFile ("m1"); auto d3 = r3.getChildFile ("Wavetables/Factory"); d3.createDirectory();
         d3.getChildFile (".factory-2").replaceWithText ("factory wavetables installed; delete this file to install them again\n");
-        CHECK (njo::installFactoryWavetables (r3) == 26 && ! d3.getChildFile ("Modulated/PWM.wav").existsAsFile() && d3.getChildFile ("Modulated/Ring Mod.wav").existsAsFile() && d3.getChildFile ("Digital/Noise Cycles.wav").existsAsFile());
+        CHECK (njo::installFactoryWavetables (r3) == 90 && ! d3.getChildFile ("Modulated/PWM.wav").existsAsFile() && d3.getChildFile ("Modulated/Ring Mod.wav").existsAsFile() && d3.getChildFile ("Digital/Noise Cycles.wav").existsAsFile());
         CHECK (njo::installFactoryWavetables (r3) == 0);
     }
     // factory samples

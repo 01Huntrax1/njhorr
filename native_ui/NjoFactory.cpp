@@ -1,5 +1,6 @@
 #include "NjoFactory.h"
 #include "NjoFactoryPresets.h"
+#include "NjoAkwfData.h"
 #include <cmath>
 #include <complex>
 #include <functional>
@@ -261,12 +262,33 @@ namespace njo
             std::vector<Vec> h; for (int i = 0; i < 16; ++i) { std::vector<double> lv; const int n = 4 + i; for (int j = 0; j < n; ++j) lv.push_back (rnd() * 2 - 1); h.push_back (fromWave (cyc2 ([&] (double t, double) { return lv[(size_t) (std::min (0.9999, t / (2 * PI)) * n)]; }, 0))); } add (out, "Glitch Steps", h);
             std::vector<Vec> nz; for (int i = 0; i < 16; ++i) { Vec a ((size_t) H + 1, 0.0), p ((size_t) H + 1, 0.0); for (int k = 1; k < H; ++k) { a[(size_t) k] = 1.0 / std::pow ((double) k, 0.35); p[(size_t) k] = rnd() * 2 * PI; } nz.push_back (frame (a, &p)); } add (out, "Noise Cycles", nz);
         }
+        // ---- set 3: the AKWF collection (CC0), see tools/wavetables/build_akwf.py: cycles of 256 samples (127 harmonics) become frames of 2048 samples
+        {
+            juce::MemoryInputStream mem (akwf::kBlob, (size_t) akwf::kBlobSize, false);
+            juce::GZIPDecompressorInputStream gz (&mem, false, juce::GZIPDecompressorInputStream::gzipFormat);
+            juce::MemoryBlock raw; gz.readIntoMemoryBlock (raw);
+            const auto* d = static_cast<const int16_t*> (raw.getData()); size_t pos = 0; const size_t total = raw.getSize() / sizeof (int16_t);
+            for (int t = 0; t < akwf::kCount; ++t)
+            {
+                std::vector<Vec> f;
+                for (int c = 0; c < akwf::kTables[t].frames && pos + akwf::kCycle <= total; ++c, pos += (size_t) akwf::kCycle)
+                {
+                    std::vector<cd> sp ((size_t) akwf::kCycle); for (int i = 0; i < akwf::kCycle; ++i) sp[(size_t) i] = cd (d[pos + (size_t) i] / 32000.0, 0.0);
+                    fft (sp, -1);
+                    Vec a ((size_t) H + 1, 0.0), p ((size_t) H + 1, 0.0);
+                    for (int k = 1; k < akwf::kCycle / 2; ++k) { a[(size_t) k] = std::abs (sp[(size_t) k]) / (akwf::kCycle / 2.0); p[(size_t) k] = std::arg (sp[(size_t) k]) + PI / 2; }
+                    f.push_back (frame (a, &p));
+                }
+                if (! f.empty()) add (out, akwf::kTables[t].name, f);
+            }
+        }
         return out;
     }
 
     // folder of a factory wavetable inside Wavetables/Factory
     juce::String factoryTableFolder (const juce::String& name)
     {
+        for (int t = 0; t < akwf::kCount; ++t) if (name == akwf::kTables[t].name) return akwf::kTables[t].folder;
         for (auto n : { "PWM", "Hard Sync", "FM Sine", "Resonant Saw", "Ring Mod", "Phase Distortion", "Wavefold", "Bit Crush", "FM 2 to 1", "FM 3 to 1", "Feedback FM", "AM Sweep", "Comb Saw" })
             if (name == n) return "Modulated";
         for (auto n : { "Harmonics", "Odd Harmonics", "Organ", "Vowels", "Formant Sweep", "Even Harmonics", "Spectral Tilt", "Filtered Saw", "Bell Partials", "Harmonic Comb", "Soft Square" })
