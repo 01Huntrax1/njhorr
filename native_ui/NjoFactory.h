@@ -21,4 +21,8 @@ namespace njo
 
     // Writes the factory presets (NjoFactoryPresets.h) into <root>/Presets/Factory/<Folder>/ the first time (marker file .factory-1, like the wavetables). Returns the number of files written.
     int installFactoryPresets (const juce::File& root);
+
+    // Factory SoundFonts: single presets of GeneralUser GS cut into small .sf2 files (NjoSfData.h) -> <root>/SoundFonts/Factory/<Folder>/<Name>.sf2 the first time
+    // (marker .factory-1 holds the count of the list). Returns the number of files written; 0 when the build has no SoundFont data (NJO_NO_SFDATA).
+    int installFactorySoundFonts (const juce::File& root);
 }

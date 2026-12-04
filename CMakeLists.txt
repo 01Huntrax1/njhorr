@@ -87,7 +87,8 @@ target_sources(Njohrr PRIVATE
 
 if (NJOHRR_NATIVE_UI)
     file(GLOB NJO_UI_SOURCES CONFIGURE_DEPENDS native_ui/*.cpp native_ui/pages/*.cpp)
-    target_sources(Njohrr PRIVATE ${NJO_UI_SOURCES})
+    file(GLOB NJO_SF_SOURCES CONFIGURE_DEPENDS native_ui/sfdata/*.cpp)   # the factory SoundFonts (12 MB of data), only in the synth
+    target_sources(Njohrr PRIVATE ${NJO_UI_SOURCES} ${NJO_SF_SOURCES})
     target_compile_definitions(Njohrr PRIVATE NJOHRR_NATIVE_UI=1)
     target_include_directories(Njohrr PRIVATE native_ui)
 else()
@@ -140,7 +141,7 @@ if (NJOHRR_BUILD_FX)
 
     file(GLOB NJO_FX_UI_SOURCES CONFIGURE_DEPENDS native_ui/*.cpp native_ui/pages/*.cpp)
     target_sources(NjohrrFX PRIVATE cmajor_plugin_fx.cpp ${HEADERS} ${NJO_FX_UI_SOURCES})
-    target_compile_definitions(NjohrrFX PRIVATE NJOHRR_NATIVE_UI=1 NJOHRR_FX_ONLY=1)
+    target_compile_definitions(NjohrrFX PRIVATE NJOHRR_NATIVE_UI=1 NJOHRR_FX_ONLY=1 NJO_NO_SFDATA=1)
     target_compile_features(NjohrrFX PRIVATE cxx_std_17)
     target_include_directories(NjohrrFX PRIVATE include include/choc native_ui)
 
@@ -183,7 +184,7 @@ if (NJOHRR_BUILD_MODULAR)
 
     file(GLOB NJO_MOD_UI_SOURCES CONFIGURE_DEPENDS native_ui/*.cpp native_ui/pages/*.cpp)
     target_sources(NjohrrModular PRIVATE cmajor_plugin_mod.cpp ${HEADERS} ${NJO_MOD_UI_SOURCES})
-    target_compile_definitions(NjohrrModular PRIVATE NJOHRR_NATIVE_UI=1 NJOHRR_MODULAR=1)
+    target_compile_definitions(NjohrrModular PRIVATE NJOHRR_NATIVE_UI=1 NJOHRR_MODULAR=1 NJO_NO_SFDATA=1)
     target_compile_features(NjohrrModular PRIVATE cxx_std_17)
     target_include_directories(NjohrrModular PRIVATE include include/choc native_ui)
 

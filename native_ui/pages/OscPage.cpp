@@ -17,6 +17,7 @@
 #include "../NjoWt.h"
 #include "OscDisplays.h"
 #include "Editors.h"
+#include "PresetBrowserUi.h"
 #include "SampleEditor.h"
 #include "WavetableEditor.h"
 #include <array>
@@ -341,7 +342,7 @@ namespace njo
             dz.onClear = [this] { clearMemory(); };
             presetBtn.onClick = [this] { choosePreset(); };
             owner.addChildComponent (presetBtn);
-            vault.onClick = [this] { if (ctx.onOpenVault) ctx.onOpenVault ((int) kind(), o, &vault); };
+            vault.onClick = [this] { if (kind() == SoundMemory::SoundFont) { soundFontVault(); return; } if (ctx.onOpenVault) ctx.onOpenVault ((int) kind(), o, &vault); };
 
             ctx.addListener (this);
             mem.addChangeListener (this);
@@ -453,6 +454,64 @@ namespace njo
                 ctx.status ("LOADED " + s->name);
             }
             refreshDz();
+        }
+
+        // SoundFont vault: <root>/SoundFonts/** (Factory = the installed presets, everything else is yours); explorer view, a click loads the file into this oscillator
+        void soundFontVault()
+        {
+            auto base = ctx.be.rootFolder().getChildFile ("SoundFonts"); base.createDirectory();
+            auto user = [] (const juce::String& rel) { return ! (rel == "Factory" || rel.startsWith ("Factory/")); };
+            njo::pbrowse::Source src; src.key = "vault-sf"; src.title = "SoundFonts"; src.root = ctx.be.rootFolder(); src.defaultName = ""; src.tree = true;
+            src.folders = [base]
+            {
+                std::vector<juce::String> r;
+                for (auto& d : base.findChildFiles (juce::File::findDirectories, true)) r.push_back (d.getRelativePathFrom (base).replace ("\\", "/"));
+                std::sort (r.begin(), r.end()); return r;
+            };
+            src.list = [base, user]
+            {
+                std::vector<njo::pbrowse::Item> L;
+                for (auto& f : base.findChildFiles (juce::File::findFiles, true, "*.sf2"))
+                {
+                    auto rel = f.getRelativePathFrom (base).replace ("\\", "/");
+                    auto folder = rel.contains ("/") ? rel.upToLastOccurrenceOf ("/", false, false) : juce::String();
+                    L.push_back ({ rel, f.getFileNameWithoutExtension(), folder, user (folder.isEmpty() ? juce::String ("x") : folder) });
+                }
+                std::sort (L.begin(), L.end(), [] (auto& a, auto& b) { return a.group == b.group ? a.name.compareNatural (b.name) < 0 : a.group.compareNatural (b.group) < 0; });
+                return L;
+            };
+            juce::Component::SafePointer<OscPage> safe (&owner);
+            src.apply = [safe, base] (const njo::pbrowse::Item& it)
+            {
+                auto f = base.getChildFile (it.id);
+                if (safe == nullptr || ! f.existsAsFile()) return false;
+                safe->impl->loadFile (f); return true;
+            };
+            src.rename = [base] (const njo::pbrowse::Item& it, const juce::String& n)
+            {
+                auto f = base.getChildFile (it.id); auto nn = juce::File::createLegalFileName (n.trim());
+                return nn.isNotEmpty() && f.existsAsFile() && f.moveFileTo (f.getSiblingFile (nn + ".sf2"));
+            };
+            src.remove = [base] (const njo::pbrowse::Item& it) { auto f = base.getChildFile (it.id); return f.existsAsFile() && f.moveToTrash(); };
+            src.move = [base] (const njo::pbrowse::Item& it, const juce::String& folder)
+            {
+                if (folder.contains ("..")) return false;
+                auto f = base.getChildFile (it.id); auto d = folder.isEmpty() ? base : base.getChildFile (folder);
+                return f.existsAsFile() && d.createDirectory() && f.moveFileTo (d.getChildFile (f.getFileName()));
+            };
+            src.reveal = [base] { base.revealToUser(); };
+            src.moreLabel = "ADD..."; src.more = [safe, base]
+            {
+                if (safe == nullptr) return;
+                auto ch = std::make_shared<juce::FileChooser> ("Add SoundFonts to the vault", juce::File(), "*.sf2");
+                ch->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles | juce::FileBrowserComponent::canSelectMultipleItems,
+                                 [ch, base] (const juce::FileChooser& fc)
+                                 {
+                                     auto d = base.getChildFile ("User"); d.createDirectory();
+                                     for (auto& f : fc.getResults()) if (f.existsAsFile()) f.copyFileTo (d.getNonexistentChildFile (f.getFileNameWithoutExtension(), ".sf2"));
+                                 });
+            };
+            njo::pbrowse::open (vault, std::move (src));
         }
 
         void chooseFile()
@@ -589,9 +648,9 @@ namespace njo
                 put ("type", 13, 24, w - 26, 36, c);
                 display.setBounds (c.getX() + 13, c.getY() + 64, w - 26, 71);
                 display.setVisible (true);
-                dz.setBounds (c.getX() + 13, c.getY() + 136, w - 26 - (sff ? 0 : 56), 26);   // the vault has no SoundFont kind: the .sf2 is kept (path + preset + zone table) in the plugin state
+                dz.setBounds (c.getX() + 13, c.getY() + 136, w - 26 - 56, 26);   // the SoundFont vault is the folder <root>/SoundFonts (its own browser); the .sf2 is kept (path + preset + zone table) in the plugin state
                 vault.setBounds (c.getX() + w - 13 - 49, c.getY() + 136, 49, 26);
-                dz.setVisible (wt || sm || grf || spf || sff); vault.setVisible (wt || sm || grf || spf);
+                dz.setVisible (wt || sm || grf || spf || sff); vault.setVisible (wt || sm || grf || spf || sff);
                 presetBtn.setBounds (c.getX() + 13, c.getY() + 166, w - 26, 24); presetBtn.setVisible (sff);
 
                 const int colW = (w - 26 - 7) / 2, x2 = 13 + colW + 7;

@@ -1,6 +1,8 @@
 // Factory wavetables: the C++ generator must match tools/wavetables/build_factory.py (wavetables/Factory/*.wav) and the installer must run once.
 //   g++ ... native_ui/NjoFactory.cpp native_ui/test/factory_test.cpp <juce objects> && ./a.out wavetables/Factory
 #include "../NjoFactory.h"
+#include "../NjoSf2.h"
+#include "../NjoSfData.h"
 #include <juce_audio_formats/juce_audio_formats.h>
 #include <cstdio>
 
@@ -84,6 +86,25 @@ int main (int argc, char** argv)
             CHECK (! d3.getChildFile ("Drums/Kick/808 Kick.wav").existsAsFile() && d3.getChildFile ("Drums/Kick/Boom Kick.wav").existsAsFile());
             CHECK (njo::installFactorySamples (r3) == 0);
         }
+    }
+    {   // factory SoundFonts: every file opens, has one preset that builds; installed once; a smaller marker installs only the rest
+        const int N = njo::sfdata::kFontCount;
+        CHECK (N == 32);
+        CHECK (njo::installFactorySoundFonts (root) == N);
+        CHECK (njo::installFactorySoundFonts (root) == 0);
+        CHECK (root.getChildFile ("SoundFonts/User").isDirectory());
+        int ok = 0;
+        for (int i = 0; i < N; ++i)
+        {
+            auto f = root.getChildFile ("SoundFonts/Factory").getChildFile (njo::sfdata::kFonts[i].folder).getChildFile (juce::String (njo::sfdata::kFonts[i].name) + ".sf2");
+            njo::sf2::File sf; juce::String err; njo::sf2::Built b;
+            if (f.existsAsFile() && sf.open (f, err) && sf.presets().size() == 1 && sf.build (sf.defaultPreset(), b, err) && b.zones > 0 && b.data.size() > 100) ++ok;
+            else std::printf ("bad soundfont %s: %s\n", f.getFullPathName().toRawUTF8(), err.toRawUTF8());
+        }
+        CHECK (ok == N);
+        auto r4 = root.getChildFile ("sf4"); auto d4 = r4.getChildFile ("SoundFonts/Factory"); d4.createDirectory(); d4.getChildFile (".factory-1").replaceWithText ("30\n");
+        CHECK (njo::installFactorySoundFonts (r4) == 2);
+        CHECK (njo::installFactorySoundFonts (r4) == 0);
     }
     root.deleteRecursively();
     std::printf (fails ? "FAILED\n" : "ALL OK\n");

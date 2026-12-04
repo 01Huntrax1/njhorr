@@ -1,4 +1,7 @@
 #include "NjoFactory.h"
+#ifndef NJO_NO_SFDATA
+#include "NjoSfData.h"
+#endif
 #include "NjoFactoryPresets.h"
 #include "NjoAkwfData.h"
 #include <cmath>
@@ -811,5 +814,30 @@ namespace njo
         }
         marker.replaceWithText ("factory presets installed; delete this file to install them again\n");
         return n;
+    }
+
+    int installFactorySoundFonts (const juce::File& root)
+    {
+#ifdef NJO_NO_SFDATA
+        (void) root; return 0;
+#else
+        auto dir = root.getChildFile ("SoundFonts").getChildFile ("Factory");
+        auto marker = dir.getChildFile (".factory-1");
+        const int total = sfdata::kFontCount;
+        const int covered = marker.existsAsFile() ? marker.loadFileAsString().upToFirstOccurrenceOf ("\n", false, false).getIntValue() : 0;
+        if (covered >= total || ! dir.createDirectory()) return 0;
+        int n = 0;
+        for (int i = covered; i < total; ++i)
+        {
+            auto& f = sfdata::kFonts[i];
+            auto d = dir.getChildFile (f.folder);
+            auto file = d.getChildFile (juce::String (f.name) + ".sf2");
+            if (d.createDirectory() && ! file.existsAsFile() && file.replaceWithData (f.data, f.size)) ++n;
+        }
+        root.getChildFile ("SoundFonts").getChildFile ("User").createDirectory();
+        dir.getChildFile ("GeneralUser-GS-License.txt").replaceWithText ("The factory SoundFonts are single presets cut from GeneralUser GS by S. Christian Collins (https://www.schristiancollins.com/generaluser).\nSee licenses/GeneralUser-GS.txt in the source repository for the licence.\n");
+        marker.replaceWithText (juce::String (total) + "\nnumber of factory SoundFonts installed; delete this file to install them again\n");
+        return n;
+#endif
     }
 }
