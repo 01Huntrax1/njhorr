@@ -25,4 +25,8 @@ namespace njo
     // Factory SoundFonts: single presets of GeneralUser GS cut into small .sf2 files (NjoSfData.h) -> <root>/SoundFonts/Factory/<Folder>/<Name>.sf2 the first time
     // (marker .factory-1 holds the count of the list). Returns the number of files written; 0 when the build has no SoundFont data (NJO_NO_SFDATA).
     int installFactorySoundFonts (const juce::File& root);
+
+    // Recorded factory samples: 187 CC0 one shots (kicks, snares, claps, hats, toms, cymbals, percussion, congas, found sounds, ...; NjoRecData.h) -> <root>/Samples/Factory/Recorded/<Category>/<Name>.wav
+    // the first time (marker .factory-1 in that folder holds the count). Returns the number of files written; 0 without the data (NJO_NO_SFDATA).
+    int installFactoryRecordings (const juce::File& root);
 }

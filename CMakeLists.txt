@@ -87,7 +87,7 @@ target_sources(Njohrr PRIVATE
 
 if (NJOHRR_NATIVE_UI)
     file(GLOB NJO_UI_SOURCES CONFIGURE_DEPENDS native_ui/*.cpp native_ui/pages/*.cpp)
-    file(GLOB NJO_SF_SOURCES CONFIGURE_DEPENDS native_ui/sfdata/*.cpp)   # the factory SoundFonts (12 MB of data), only in the synth
+    file(GLOB NJO_SF_SOURCES CONFIGURE_DEPENDS native_ui/sfdata/*.cpp native_ui/recdata/*.cpp)   # the factory SoundFonts and recorded samples (28 MB of data), only in the synth
     target_sources(Njohrr PRIVATE ${NJO_UI_SOURCES} ${NJO_SF_SOURCES})
     target_compile_definitions(Njohrr PRIVATE NJOHRR_NATIVE_UI=1)
     target_include_directories(Njohrr PRIVATE native_ui)

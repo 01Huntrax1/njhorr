@@ -3,6 +3,7 @@
 #include "../NjoFactory.h"
 #include "../NjoSf2.h"
 #include "../NjoSfData.h"
+#include "../NjoRecData.h"
 #include <juce_audio_formats/juce_audio_formats.h>
 #include <cstdio>
 
@@ -105,6 +106,22 @@ int main (int argc, char** argv)
         auto r4 = root.getChildFile ("sf4"); auto d4 = r4.getChildFile ("SoundFonts/Factory"); d4.createDirectory(); d4.getChildFile (".factory-1").replaceWithText ("30\n");
         CHECK (njo::installFactorySoundFonts (r4) == 2);
         CHECK (njo::installFactorySoundFonts (r4) == 0);
+    }
+    {   // recorded factory samples: valid 16 bit mono WAVs, installed once, partial marker
+        const int N = njo::recdata::kRecCount;
+        CHECK (N == 187);
+        CHECK (njo::installFactoryRecordings (root) == N);
+        CHECK (njo::installFactoryRecordings (root) == 0);
+        juce::AudioFormatManager fm; fm.registerBasicFormats(); int ok = 0;
+        for (int i = 0; i < N; ++i)
+        {
+            auto f = root.getChildFile ("Samples/Factory/Recorded").getChildFile (njo::recdata::kRecs[i].folder).getChildFile (juce::String (njo::recdata::kRecs[i].name) + ".wav");
+            std::unique_ptr<juce::AudioFormatReader> rd (f.existsAsFile() ? fm.createReaderFor (f) : nullptr);
+            if (rd && rd->numChannels == 1 && rd->sampleRate == 44100.0 && rd->lengthInSamples > 400 && rd->lengthInSamples < 44100 * 6) ++ok; else std::printf ("bad sample %s\n", f.getFullPathName().toRawUTF8());
+        }
+        CHECK (ok == N);
+        auto r5 = root.getChildFile ("rec5"); auto d5 = r5.getChildFile ("Samples/Factory/Recorded"); d5.createDirectory(); d5.getChildFile (".factory-1").replaceWithText ("180\n");
+        CHECK (njo::installFactoryRecordings (r5) == N - 180);
     }
     root.deleteRecursively();
     std::printf (fails ? "FAILED\n" : "ALL OK\n");

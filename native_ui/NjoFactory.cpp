@@ -1,6 +1,7 @@
 #include "NjoFactory.h"
 #ifndef NJO_NO_SFDATA
 #include "NjoSfData.h"
+#include "NjoRecData.h"
 #endif
 #include "NjoFactoryPresets.h"
 #include "NjoAkwfData.h"
@@ -837,6 +838,30 @@ namespace njo
         root.getChildFile ("SoundFonts").getChildFile ("User").createDirectory();
         dir.getChildFile ("GeneralUser-GS-License.txt").replaceWithText ("The factory SoundFonts are single presets cut from GeneralUser GS by S. Christian Collins (https://www.schristiancollins.com/generaluser).\nSee licenses/GeneralUser-GS.txt in the source repository for the licence.\n");
         marker.replaceWithText (juce::String (total) + "\nnumber of factory SoundFonts installed; delete this file to install them again\n");
+        return n;
+#endif
+    }
+
+    int installFactoryRecordings (const juce::File& root)
+    {
+#ifdef NJO_NO_SFDATA
+        (void) root; return 0;
+#else
+        auto dir = root.getChildFile ("Samples").getChildFile ("Factory").getChildFile ("Recorded");
+        auto marker = dir.getChildFile (".factory-1");
+        const int total = recdata::kRecCount;
+        const int covered = marker.existsAsFile() ? marker.loadFileAsString().upToFirstOccurrenceOf ("\n", false, false).getIntValue() : 0;
+        if (covered >= total || ! dir.createDirectory()) return 0;
+        int n = 0;
+        for (int i = covered; i < total; ++i)
+        {
+            auto& r = recdata::kRecs[i];
+            auto d = dir.getChildFile (r.folder);
+            auto file = d.getChildFile (juce::String (r.name) + ".wav");
+            if (d.createDirectory() && ! file.existsAsFile() && file.replaceWithData (r.data, r.size)) ++n;
+        }
+        dir.getChildFile ("README.txt").replaceWithText ("CC0 / public domain one shots selected from the stargate-sample-pack (https://github.com/stargatedaw/stargate-sample-pack):\nFugue State Audio, Karoryfer Samples, Versilian Studios (VCSL, VSCO-2-CE), microlag, freesound.org CC0 uploads and Stargate DAW.\nTrimmed, converted to mono 16 bit 44.1 kHz and normalised.\n");
+        marker.replaceWithText (juce::String (total) + "\nnumber of recorded factory samples installed; delete this file to install them again\n");
         return n;
 #endif
     }
