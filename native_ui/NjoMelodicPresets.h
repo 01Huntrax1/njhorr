@@ -133,6 +133,32 @@ namespace njo::melpre
         add ("Melodies", "Lead Sighs", "12^~ . . . 10 . . . 7~ . . . 3 . 5 .", 16);
         add ("Melodies", "Lullaby (3 / 4 feel)", "0^ 4 7 0, 4 7", 6);
         add ("Melodies", "Chiptune Hop", "0^ 12 7 12 3 15 10 15 5 17 12 17 -2 10 7 10", 16);
+        // ---- Industrial dance / EBM (written for this synth after the style, no riff of a real track) ----
+        add ("Industrial Dance: Bass", "EBM Rolling Bass", "0^ 0, 0, 0, 0 0, 0, 0, 0^ 0, 0, 0, 0 0, 7, 0,", 16);
+        add ("Industrial Dance: Bass", "Body Pulse Octaves", "0^ . 12 . 0^ . 12 . 0^ . 12 . 0^ . 12 7", 16);
+        add ("Industrial Dance: Bass", "Machine Root and Fifth", "0^ 0, 0, 0, 0^ 0, 7 0, 0^ 0, 0, 0, 0^ 0, 7 5", 16);
+        add ("Industrial Dance: Bass", "Dark Chant Descent", "7^ 7, 7, 7, 5^ 5, 5, 5, 3^ 3, 3, 3, 0^ 0, 0, 0,", 16);
+        add ("Industrial Dance: Bass", "Tritone Hammer", "0^ . . 6 0^ . . 6 0^ . . 7 0^ . . 6", 16);
+        add ("Industrial Dance: Bass", "Phrygian Anvil", "0^ . 1 . 0^ . 1 . 0^ . 3 . 1 . 0 .", 16);
+        add ("Industrial Dance: Bass", "Gated 16th Bass", "0^ 0, 0, . 0^ 0, . 0, 0^ 0, 0, . 0^ . 0, 0,", 16);
+        add ("Industrial Dance: Bass", "Stomp Ratchet Bass", "0^ . 0r2 . 0^ . 0r3 . 0^ . 0r2 . 7^ . 5r4 .", 16);
+        add ("Industrial Dance: Bass", "Sub Slam", "-12^l60 . -12,l60 . -12^l60 . . . -12^l60 . -12,l60 . -7^l60 . -5l60 .", 16);
+        add ("Industrial Dance: Bass", "Probability Grind", "0^ 0,p70 0,p60 0,p80 0^ 0,p60 7p50 0,p70 0^ 0,p70 0,p50 0,p80 3p40 5p40 7p50 0,p70", 16);
+        add ("Industrial Dance: Leads and stabs", "Offbeat Chord Stabs (minor)", ". 0^c4l40 . 0c4l40 . 0^c4l40 . 0c4l40 . 0^c4l40 . 0c4l40 . 3^c3l40 . 3c3l40", 16);
+        add ("Industrial Dance: Leads and stabs", "Hard Fifth Stabs", "0^c2l40 . 0c2l40 . . . 0^c2l40 . 0c2l40 . . 0^c2l40 . . .", 16);
+        add ("Industrial Dance: Leads and stabs", "Dark Octave Lead", "12^ . 12, 10 12^ . 15 . 12^ . 12, 10 7^ . 5 .", 16);
+        add ("Industrial Dance: Leads and stabs", "Tritone Siren", "12^~ . . . 18^~ . . . 12^~ . . . 19^~ . . .", 16);
+        add ("Industrial Dance: Leads and stabs", "Machine Lead Ratchet", "12^ 12,r2 12, 12,r3 15^ 15,r2 15, 15,r4 10^ 10,r2 10, 10,r3 7^ 7,r2 5 7r4", 16);
+        add ("Industrial Dance: Leads and stabs", "Gothic Line", "0^ . 3 . 5^ . 7 . 8^ . 7 . 5^ . 3 .", 16);
+        add ("Industrial Dance: Leads and stabs", "Chant Call", "7^ 7, . 7 10^ 10, . 10 12^ 12, . 12 7^ 7, . 5", 16);
+        add ("Industrial Dance: Leads and stabs", "Anthem Up", "0^ 0, 3 0, 5^ 5, 7 5, 8^ 8, 10 8, 12^ 12, 15 12,", 16);
+        add ("Industrial Dance: Chords", "Dark Triad Drive", bars ({ 0, 0, -2, -4 }, { 4, 4, 3, 3 }, true), 16);
+        add ("Industrial Dance: Chords", "Power Fifth Pulse", bars ({ 0, 0, 3, -2 }, { 2, 2, 2, 2 }, true), 16);
+        add ("Industrial Dance: Chords", "Diminished Menace", bars ({ 0, 1, 0, -1 }, { 8, 4, 8, 4 }), 16);
+        add ("Industrial Dance: Chords", "Phrygian Pulse", bars ({ 0, 1, 0, -2 }, { 4, 3, 4, 3 }, true), 16);
+        add ("Industrial Dance: Long (32 / 64 steps)", "Dark Octave Journey 32", over ({ 0, 0, 3, -2 }, { 0, 0, 12, 0 }, 8), 32);
+        add ("Industrial Dance: Long (32 / 64 steps)", "Machine March 64", over ({ 0, 0, -2, 0, 3, 3, -2, -4 }, { 0, 0, 12, 0, 0, 7, 12, 0 }, 8), 64);
+
         return L;
     }
 }

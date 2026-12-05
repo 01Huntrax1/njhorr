@@ -34,6 +34,15 @@ int main()
     installFactory (root); CHECK (names (root).size() == base + 1);   // a second call leaves the folder alone
     CHECK (remove (root, "My: pattern?") && names (root).size() == base);
     CHECK (! save (root, "  ...", p));
+    CHECK (factoryList().size() == 75 && kFactoryV2 == 52);
+    for (auto& e : factoryList()) if (juce::String (e.name).startsWith ("EBM ")) { Pattern z; CHECK (load (root, e.name, z) && z.len >= 5); }
+    Pattern lm; CHECK (load (root, "EBM Long March 64", lm) && lm.len == 64 && lm.acc[0] == 1 && lm.note[40] == 3);
+    {   // an install of the previous version (marker .factory2): only the 23 new patterns arrive, deleted old ones stay deleted
+        auto r2 = root.getChildFile ("old"); folder (r2).createDirectory(); folder (r2).getChildFile (".factory2").replaceWithText ("2");
+        CHECK (installFactory (r2) == 23); CHECK (names (r2).size() == 23 && names (r2).contains ("EBM Pulse") && ! names (r2).contains ("Acid Classic"));
+        CHECK (installFactory (r2) == 0);
+        auto r3 = root.getChildFile ("fresh"); CHECK (installFactory (r3) == 3 + 75); CHECK (installFactory (r3) == 0);
+    }
     root.deleteRecursively();
     std::printf (fails ? "FAILED\n" : "ALL OK\n");
     return fails ? 1 : 0;

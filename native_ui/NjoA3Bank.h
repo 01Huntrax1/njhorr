@@ -144,26 +144,64 @@ namespace njo::a3
             { "Long Evolve 32", "0 . 0 . 0a . 0 7 0 . 0 . 3a . 5 . 0 . 0 . 0a . 0 10 0 . 12a . 7 . 5 3" },
             { "Long Acid Journey 48", "0 . 0a 12 . 0 10s 0 . 12a . 0 3 . 5s . 0 . 0a 12 . 0 10s 0 . 12a . 0 3 . 7s . 5 . 5a 17 . 5 15s 5 . 17a . 5 3 . 5s . 3 . 3a 15 . 3 12s 3 . 15a . 3 0 . 3s ." },
             { "Long Techno 64", "0 . 0 0a . 0 . 0 0 . 0a . 0 . 0 0 0 . 0 0a . 0 . 0 0 . 7a . 0 . 0 0 . 0 0a . 0 . 0 0 . 0a . 0 . 0 0 0 . 0 0a . 0 . 0 0 . 10a . 12 . 0 3" },
+            // industrial dance / EBM (written for this synth after the style, no riff of a real track)
+            { "EBM Pulse", "0a 0 0 0 0a 0 0 0 0a 0 0 0 0a 0 0 7" },
+            { "EBM Rolling 16", "0a 0 0 0 0a 0 0 0 0a 0 0 0 7a 0 0 0" },
+            { "EBM Octave Hammer", "0a 12 0 12 0a 12 0 12 0a 12 0 12 7a 12 5 12" },
+            { "EBM Dark Steps", "0a 0 0 0 3a 3 3 3 5a 5 5 5 7a 7 7 7" },
+            { "EBM Tritone", "0a . . 6 0a . . 6 0a . . 7 0a . . 6" },
+            { "EBM Phrygian", "0a . 1 . 0a . 1 . 0a . 3 . 1 . 0 ." },
+            { "EBM Gaps", "0a 0 0 . 0a 0 . 0 0a 0 0 . 0a . 0 0" },
+            { "EBM Stomp", "0a . . . 0a . . . 0a . . . 0a . 0 0" },
+            { "EBM Slide Down", "12s 10s 7s 5s 3s 0a . . 12s 10s 7s 5s 3s 0a . ." },
+            { "EBM Slide Up Slam", "0s 3s 5s 7a . 0s 3s 5s 7s 12a . . 0a . . ." },
+            { "EBM Machine 12", "0a 0 12 0 0a 7 0 12 0a 0 3 0" },
+            { "EBM Eight Chant", "0a 0 3 0 5a 5 7 5" },
+            { "EBM Sub Drone Hits", "-12a . . . -12 . . . -12a . . . -7 . -5 ." },
+            { "EBM Accent Roll", "0a 0 0 0a 0 0 0a 0 0 0a 0 0 7a 0 5a 0" },
+            { "EBM Hard Acid", "0a 0s 12a 0 0a 7s 10a 0 0a 0s 12a 0 3a 5s 7a 0" },
+            { "EBM Siren Slides", "12s 12s 18s 18s 12s 12s 19s 19s 12s 12s 17s 17s 12s 12s 18 ." },
+            { "EBM Gothic Walk", "0a . 3 . 5a . 7 . 8a . 7 . 5a . 3 ." },
+            { "EBM Chant Burst", "0a 0 0 0 . . . . 0a 0 0 0 . . . ." },
+            { "EBM Syncopated 3-3-2", "0a . . 0 . . 0a . 7a . . 0 . . 5 ." },
+            { "EBM Detune Walker", "0a 0 1 0 0a 3 1 0 0a 0 6 0 3a 1 0 -2" },
+            { "EBM Breakdown", "0a . . . . . . . 0a . . . 7a . 5a ." },
+            { "EBM Stutter 32", "0a 0 0 0 0a 0 0 0 0a 0 0 0 0a 0 3 5 0a 0 0 0 0a 0 0 0 7a 0 0 0 5a 0 3 0" },
+            { "EBM Long March 64", "0a 0 0 0 0a 0 0 0 0a 0 0 0 0a 0 0 0 0a 0 0 0 0a 0 0 0 0a 0 0 0 7a 0 5a 0 0a 0 0 0 0a 0 0 0 3a 3 3 3 5a 5 7a 7 0a 0 0 0 0a 0 0 0 0a 0 12 0 7a 5 3a 0" },
         };
         return L;
     }
 
-    // factory patterns: written once per version (marker file), existing files with the same name are never overwritten, so the folder stays the user's own
-    inline void installFactory (const juce::File& root)
+    // factory patterns: the first start writes them all, later versions only the entries added at the end of the list (marker .factory3 holds the number of entries that were
+    // installed; the older marker .factory2 = the first 52 entries). Existing files with the same name are never overwritten and deleted files stay deleted.
+    constexpr int kFactoryV2 = 52;
+    inline int installFactory (const juce::File& root)
     {
         auto dir = folder (root);
-        auto marker = dir.getChildFile (".factory2");
-        if (marker.existsAsFile()) return;
+        auto m3 = dir.getChildFile (".factory3"), m2 = dir.getChildFile (".factory2");
+        const int total = (int) factoryList().size();
+        int covered = m3.existsAsFile() ? m3.loadFileAsString().getIntValue() : (m2.existsAsFile() ? kFactoryV2 : -1);
+        if (covered >= total) return 0;
         dir.createDirectory();
         auto put = [&] (const juce::String& name, const Pattern& p) { auto f = dir.getChildFile (name + ".n303"); if (! f.existsAsFile()) f.replaceWithText (toText (p)); };
-        put ("Acid Classic", fromArrays ({ 0, 0, 12, 0, 0, 10, 0, 7, 0, 12, 0, 0, 3, 5, 0, 0 }, { 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0 }, { 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0 }, { 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0 }, 16));
-        put ("Octave Bounce", fromArrays ({ 0, 12, 0, 12, 0, 12, 0, 12, 0, 12, 0, 12, 0, 12, 7, 12 }, { 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 }, { 0 }, { 1 }, 16));
-        put ("Slide Line 32", fromArrays ({ 0, 3, 5, 7, 10, 12, 10, 7, 5, 3, 0, -5, -7, -5, 0, 12, 0, 7, 12, 19, 12, 10, 7, 5, 3, 5, 7, 3, 0, -2, -5, -12 },
-                                         { 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0 },
-                                         { 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0 },
-                                         { 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0 }, 32));
-        for (auto& e : factoryList()) put (e.name, fromTokens (e.steps));
-        marker.replaceWithText ("2");
+        int n = 0;
+        if (covered < 0)
+        {
+            put ("Acid Classic", fromArrays ({ 0, 0, 12, 0, 0, 10, 0, 7, 0, 12, 0, 0, 3, 5, 0, 0 }, { 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0 }, { 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0 }, { 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0 }, 16));
+            put ("Octave Bounce", fromArrays ({ 0, 12, 0, 12, 0, 12, 0, 12, 0, 12, 0, 12, 0, 12, 7, 12 }, { 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 }, { 0 }, { 1 }, 16));
+            put ("Slide Line 32", fromArrays ({ 0, 3, 5, 7, 10, 12, 10, 7, 5, 3, 0, -5, -7, -5, 0, 12, 0, 7, 12, 19, 12, 10, 7, 5, 3, 5, 7, 3, 0, -2, -5, -12 },
+                                             { 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0 },
+                                             { 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0 },
+                                             { 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0 }, 32));
+            n += 3; covered = 0;
+        }
+        for (int i = covered; i < total; ++i)
+        {
+            auto& e = factoryList()[(size_t) i]; auto f = dir.getChildFile (juce::String (e.name) + ".n303");
+            if (! f.existsAsFile()) { f.replaceWithText (toText (fromTokens (e.steps))); ++n; }
+        }
+        m3.replaceWithText (juce::String (total));
+        return n;
     }
 
     inline juce::StringArray names (const juce::File& root)

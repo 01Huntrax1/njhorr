@@ -8,7 +8,7 @@ int main()
     using namespace njo::melpre;
     auto p = parse ("g", "n", "0^ . -5c4l390 7r3p50 12~ 3,", 0);
     CHECK (p.len == 6 && p.vel[0] == 127 && p.gate[1] == 0 && p.note[2] == -5 && p.chord[2] == 4 && p.length[2] == 390 && p.ratchet[3] == 3 && p.prob[3] == 50 && p.length[4] == 150 && p.vel[5] == 70 && p.note[6] == 0);
-    auto L = all(); CHECK (L.size() >= 60);
+    auto L = all(); CHECK (L.size() >= 85); int ind = 0; for (auto& e : L) ind += e.group.startsWith ("Industrial Dance"); CHECK (ind >= 20);
     juce::StringArray names;
     for (auto& e : L)
     {
