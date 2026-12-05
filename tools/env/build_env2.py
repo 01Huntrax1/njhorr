@@ -44,6 +44,22 @@ CODE = r'''    // ENV2-BEGIN
         return (float (exp (-k * q)) - float (exp (-k))) / (1.0f - float (exp (-k)));
     }
 
+    // exact one-pole step 1 - exp (-x) (x = 5 dt / time): series for small x, exp otherwise
+    float envCoef (float x)
+    {
+        if (x >= 0.25f)
+            return 1.0f - float (exp (-x));
+
+        return x * (1.0f - x * (0.5f - x * (0.16666667f - x * 0.041666668f)));
+    }
+
+    // Exponential fall from level l0 towards `tgt` that arrives exactly after the set time: the curve runs 5 time constants (to 0.7 % of the distance) and the
+    // target of the one-pole sits 0.68 % of the distance behind `tgt`; the caller snaps to `tgt` when it is crossed.
+    float envTarget (float tgt, float l0)
+    {
+        return tgt - (l0 - tgt) * 0.0067837f;
+    }
+
     // true while every extra of envelope k is at its default
     void xeRefresh (int k)
     {
@@ -64,17 +80,35 @@ CODE = r'''    // ENV2-BEGIN
         // all extras at their defaults: exactly the old envelope (cheap path)
         if (xeSimple.at (k))
         {
-            voices.at (vi).exPrev.at (k) = 0;
+            // the stage marker is st + 8 here, so switching to the extras re-initialises the stage; exL = level at the start of the stage
+            if (voices.at (vi).exPrev.at (k) != st + 8)
+            {
+                voices.at (vi).exPrev.at (k) = st + 8;
+                voices.at (vi).exL.at (k)    = lv;
+            }
 
             if (st == 1)
             {
-                o.lv = lv + dt / max (a * 0.001f, 0.0005f);
+                o.lv = lv + dt / max (a * 0.001f, 0.0001f);
                 if (o.lv >= 1.0f) { o.lv = 1.0f; o.st = 2; }
             }
             else if (st == 2)
-                o.lv = lv + (sus - lv) * clamp (dt * 5.0f / (max (d, 1.0f) * 0.001f), 0.0f, 0.99f);
+            {
+                if (lv > sus)
+                {
+                    o.lv = lv + (envTarget (sus, voices.at (vi).exL.at (k)) - lv) * envCoef (dt * 5.0f / (max (d, 0.1f) * 0.001f));
+                    if (o.lv <= sus)
+                        o.lv = sus;
+                }
+                else
+                    o.lv = lv + (sus - lv) * envCoef (dt * 5.0f / (max (d, 0.1f) * 0.001f));
+            }
             else
-                o.lv = lv - lv * clamp (dt * 5.0f / (max (r, 1.0f) * 0.001f), 0.0f, 0.99f);
+            {
+                o.lv = lv + (envTarget (0.0f, voices.at (vi).exL.at (k)) - lv) * envCoef (dt * 5.0f / (max (r, 0.1f) * 0.001f));
+                if (o.lv <= 0.0f)
+                    o.lv = 0.0f;
+            }
 
             return o;
         }
@@ -124,7 +158,7 @@ CODE = r'''    // ENV2-BEGIN
                     voices.at (vi).exT.at (k) = t + dt;
                 else
                 {
-                    float q = voices.at (vi).exQ.at (k) + dt / max (a * ts * 0.001f, 0.0005f);
+                    float q = voices.at (vi).exQ.at (k) + dt / max (a * ts * 0.001f, 0.0001f);
 
                     if (q >= 1.0f)
                     {
@@ -175,10 +209,21 @@ CODE = r'''    // ENV2-BEGIN
         else if (st == 2)
         {
             if (dc == 0.0f && ! isLoop)
-                o.lv = lv + (susE - lv) * clamp (dt * 5.0f / (max (d * ts, 1.0f) * 0.001f), 0.0f, 0.99f);
+            {
+                float k5 = envCoef (dt * 5.0f / (max (d * ts, 0.1f) * 0.001f));
+
+                if (lv > susE)
+                {
+                    o.lv = lv + (envTarget (susE, voices.at (vi).exL.at (k)) - lv) * k5;
+                    if (o.lv <= susE)
+                        o.lv = susE;
+                }
+                else
+                    o.lv = lv + (susE - lv) * k5;
+            }
             else
             {
-                float q = voices.at (vi).exQ.at (k) + dt / max (d * ts * 0.001f, 0.0005f);
+                float q = voices.at (vi).exQ.at (k) + dt / max (d * ts * 0.001f, 0.0001f);
                 voices.at (vi).exQ.at (k) = min (q, 1.0f);
                 o.lv = susE + (voices.at (vi).exL.at (k) - susE) * envFall (q, dc);
 
@@ -201,10 +246,14 @@ CODE = r'''    // ENV2-BEGIN
         else
         {
             if (rc == 0.0f)
-                o.lv = lv - lv * clamp (dt * 5.0f / (max (r * ts, 1.0f) * 0.001f), 0.0f, 0.99f);
+            {
+                o.lv = lv + (envTarget (0.0f, voices.at (vi).exL.at (k)) - lv) * envCoef (dt * 5.0f / (max (r * ts, 0.1f) * 0.001f));
+                if (o.lv <= 0.0f)
+                    o.lv = 0.0f;
+            }
             else
             {
-                float q = voices.at (vi).exQ.at (k) + dt / max (r * ts * 0.001f, 0.0005f);
+                float q = voices.at (vi).exQ.at (k) + dt / max (r * ts * 0.001f, 0.0001f);
                 voices.at (vi).exQ.at (k) = min (q, 1.0f);
                 o.lv = voices.at (vi).exL.at (k) * envFall (q, rc);
             }

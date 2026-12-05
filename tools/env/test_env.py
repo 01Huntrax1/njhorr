@@ -67,4 +67,15 @@ nl = render(MB + route(11) + menv(10, 150, 0.0, 200), hold=1.2, tag="nl"); tn2 =
 check("Mod env Loop: keeps cycling while the note is held (without loop it ends at 0)", tl[-40:].max() > 0.3 * tl.max() and tn2[-40:].max() < 0.1 * max(tn2.max(), 1e-9) + 1e-6, "%.3f %.3f" % (tl[-40:].max(), tn2[-40:].max()))
 v1 = render(MB + route(11) + menv(10, 300, 1.0, 200) + [X(0, VEL, 1.0)], vel=40, tag="v1"); v2 = render(MB + route(11) + menv(10, 300, 1.0, 200) + [X(0, VEL, 1.0)], vel=127, tag="v2")
 check("Mod env Velocity 1.0: harder notes give a higher peak", track(v2, 0.1, 0.5).max() > 1.5 * track(v1, 0.1, 0.5).max())
+# exact times: the release reaches silence after the set time, the decay reaches the sustain level after the set time and stays there
+for rel in (100, 400, 1000):
+    r = render(BASE + AMP(2, 200, 1.0, rel), hold=0.5, tail=rel / 1000.0 + 0.6, tag="rt"); t = track(r, 0.55, 0.55 + rel / 1000.0 + 0.5, 0.002)
+    i = int(np.argmax(t < 0.003 * t.max())); tr = i * 0.002
+    check("Release %d ms ends at %d ms (+-12 %%)" % (rel, rel), 0.88 * rel / 1000.0 <= tr <= 1.12 * rel / 1000.0 + 0.01, "%.3f s" % tr)
+W = 10 / 440.0   # ten periods of the test note: no ripple in the rms track
+for dec in (150, 400):
+    r = render(BASE + AMP(2, dec, 0.4, 200), hold=1.5, tag="dt"); t = track(r, 0.05, 1.5, W); s0 = t[int(1.0 / W):].mean()
+    j = int(np.argmax(t < 1.01 * s0)); td = j * W
+    check("Decay %d ms is at the sustain level (+-1 %%) after about %d ms" % (dec, dec), 0.75 * dec / 1000.0 <= td <= 1.05 * dec / 1000.0 + W, "%.3f s" % td)
+    check("Decay %d ms: flat sustain afterwards" % dec, np.ptp(t[int(0.8 / W):]) < 0.005 * s0 + 1e-6, "%.5f of %.3f" % (np.ptp(t[int(0.8 / W):]), s0))
 print("failures:", failures); sys.exit(1 if failures else 0)

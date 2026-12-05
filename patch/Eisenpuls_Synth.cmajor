@@ -609,9 +609,9 @@ processor Eisenpuls_Synth
     input event float param1036 [[ name: "OSC 1 Filter EG Int", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1037 [[ name: "OSC 1 Filter Velocity", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1038 [[ name: "OSC 1 Filter EG Attack", min: 0.0, max: 5000.0, init: 0.0, unit: "ms" ]];
-    input event float param1039 [[ name: "OSC 1 Filter EG Decay", min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param1039 [[ name: "OSC 1 Filter EG Decay", min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param1040 [[ name: "OSC 1 Filter EG Sustain", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param1041 [[ name: "OSC 1 Filter EG Release", min: 5.0, max: 5000.0, init: 250.0, unit: "ms" ]];
+    input event float param1041 [[ name: "OSC 1 Filter EG Release", min: 1.0, max: 5000.0, init: 250.0, unit: "ms" ]];
     input event float param1042 [[ name: "OSC 1 Distortion Type", min: 0.0, max: 7.0, init: 0.0, step: 1.0 ]];
     input event float param1043 [[ name: "OSC 1 Distortion Drive", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param1044 [[ name: "OSC 1 Distortion Mix", min: 0.0, max: 1.0, init: 1.0 ]];
@@ -663,9 +663,9 @@ processor Eisenpuls_Synth
     input event float param1100 [[ name: "OSC 2 Filter EG Int", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1101 [[ name: "OSC 2 Filter Velocity", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1102 [[ name: "OSC 2 Filter EG Attack", min: 0.0, max: 5000.0, init: 0.0, unit: "ms" ]];
-    input event float param1103 [[ name: "OSC 2 Filter EG Decay", min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param1103 [[ name: "OSC 2 Filter EG Decay", min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param1104 [[ name: "OSC 2 Filter EG Sustain", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param1105 [[ name: "OSC 2 Filter EG Release", min: 5.0, max: 5000.0, init: 250.0, unit: "ms" ]];
+    input event float param1105 [[ name: "OSC 2 Filter EG Release", min: 1.0, max: 5000.0, init: 250.0, unit: "ms" ]];
     input event float param1106 [[ name: "OSC 2 Distortion Type", min: 0.0, max: 7.0, init: 0.0, step: 1.0 ]];
     input event float param1107 [[ name: "OSC 2 Distortion Drive", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param1108 [[ name: "OSC 2 Distortion Mix", min: 0.0, max: 1.0, init: 1.0 ]];
@@ -717,9 +717,9 @@ processor Eisenpuls_Synth
     input event float param1164 [[ name: "OSC 3 Filter EG Int", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1165 [[ name: "OSC 3 Filter Velocity", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1166 [[ name: "OSC 3 Filter EG Attack", min: 0.0, max: 5000.0, init: 0.0, unit: "ms" ]];
-    input event float param1167 [[ name: "OSC 3 Filter EG Decay", min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param1167 [[ name: "OSC 3 Filter EG Decay", min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param1168 [[ name: "OSC 3 Filter EG Sustain", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param1169 [[ name: "OSC 3 Filter EG Release", min: 5.0, max: 5000.0, init: 250.0, unit: "ms" ]];
+    input event float param1169 [[ name: "OSC 3 Filter EG Release", min: 1.0, max: 5000.0, init: 250.0, unit: "ms" ]];
     input event float param1170 [[ name: "OSC 3 Distortion Type", min: 0.0, max: 7.0, init: 0.0, step: 1.0 ]];
     input event float param1171 [[ name: "OSC 3 Distortion Drive", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param1172 [[ name: "OSC 3 Distortion Mix", min: 0.0, max: 1.0, init: 1.0 ]];
@@ -771,9 +771,9 @@ processor Eisenpuls_Synth
     input event float param1228 [[ name: "OSC 4 Filter EG Int", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1229 [[ name: "OSC 4 Filter Velocity", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1230 [[ name: "OSC 4 Filter EG Attack", min: 0.0, max: 5000.0, init: 0.0, unit: "ms" ]];
-    input event float param1231 [[ name: "OSC 4 Filter EG Decay", min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param1231 [[ name: "OSC 4 Filter EG Decay", min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param1232 [[ name: "OSC 4 Filter EG Sustain", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param1233 [[ name: "OSC 4 Filter EG Release", min: 5.0, max: 5000.0, init: 250.0, unit: "ms" ]];
+    input event float param1233 [[ name: "OSC 4 Filter EG Release", min: 1.0, max: 5000.0, init: 250.0, unit: "ms" ]];
     input event float param1234 [[ name: "OSC 4 Distortion Type", min: 0.0, max: 7.0, init: 0.0, step: 1.0 ]];
     input event float param1235 [[ name: "OSC 4 Distortion Drive", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param1236 [[ name: "OSC 4 Distortion Mix", min: 0.0, max: 1.0, init: 1.0 ]];
@@ -825,9 +825,9 @@ processor Eisenpuls_Synth
     input event float param1292 [[ name: "OSC 5 Filter EG Int", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1293 [[ name: "OSC 5 Filter Velocity", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1294 [[ name: "OSC 5 Filter EG Attack", min: 0.0, max: 5000.0, init: 0.0, unit: "ms" ]];
-    input event float param1295 [[ name: "OSC 5 Filter EG Decay", min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param1295 [[ name: "OSC 5 Filter EG Decay", min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param1296 [[ name: "OSC 5 Filter EG Sustain", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param1297 [[ name: "OSC 5 Filter EG Release", min: 5.0, max: 5000.0, init: 250.0, unit: "ms" ]];
+    input event float param1297 [[ name: "OSC 5 Filter EG Release", min: 1.0, max: 5000.0, init: 250.0, unit: "ms" ]];
     input event float param1298 [[ name: "OSC 5 Distortion Type", min: 0.0, max: 7.0, init: 0.0, step: 1.0 ]];
     input event float param1299 [[ name: "OSC 5 Distortion Drive", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param1300 [[ name: "OSC 5 Distortion Mix", min: 0.0, max: 1.0, init: 1.0 ]];
@@ -879,9 +879,9 @@ processor Eisenpuls_Synth
     input event float param1356 [[ name: "OSC 6 Filter EG Int", min: -1.0, max: 1.0, init: 0.0 ]];
     input event float param1357 [[ name: "OSC 6 Filter Velocity", min: 0.0, max: 1.0, init: 0.0 ]];
     input event float param1358 [[ name: "OSC 6 Filter EG Attack", min: 0.0, max: 5000.0, init: 0.0, unit: "ms" ]];
-    input event float param1359 [[ name: "OSC 6 Filter EG Decay", min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param1359 [[ name: "OSC 6 Filter EG Decay", min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param1360 [[ name: "OSC 6 Filter EG Sustain", min: 0.0, max: 1.0, init: 0.0 ]];
-    input event float param1361 [[ name: "OSC 6 Filter EG Release", min: 5.0, max: 5000.0, init: 250.0, unit: "ms" ]];
+    input event float param1361 [[ name: "OSC 6 Filter EG Release", min: 1.0, max: 5000.0, init: 250.0, unit: "ms" ]];
     input event float param1362 [[ name: "OSC 6 Distortion Type", min: 0.0, max: 7.0, init: 0.0, step: 1.0 ]];
     input event float param1363 [[ name: "OSC 6 Distortion Drive", min: 0.0, max: 1.0, init: 0.3 ]];
     input event float param1364 [[ name: "OSC 6 Distortion Mix", min: 0.0, max: 1.0, init: 1.0 ]];
@@ -1269,9 +1269,9 @@ processor Eisenpuls_Synth
 
     // ---------------- AMP EG ----------------
     input event float param18 [[ name: "Amp Attack",                   min: 0.0,   max: 2000.0, init: 2.0,   unit: "ms" ]];
-    input event float param19 [[ name: "Amp Decay",                    min: 10.0,  max: 4000.0, init: 500.0, unit: "ms" ]];
+    input event float param19 [[ name: "Amp Decay",                    min: 1.0,  max: 4000.0, init: 500.0, unit: "ms" ]];
     input event float param20 [[ name: "Amp Sustain",                  min: 0.0,   max: 1.0,    init: 0.8   ]];
-    input event float param21 [[ name: "Amp Release",                  min: 5.0,   max: 4000.0, init: 250.0, unit: "ms" ]];
+    input event float param21 [[ name: "Amp Release",                  min: 1.0,   max: 4000.0, init: 250.0, unit: "ms" ]];
     input event float param22 [[ name: "Velocity Sens",                min: 0.0,   max: 1.0,    init: 0.6   ]];
 
     // ---------------- MOD / LFO ----------------
@@ -1341,45 +1341,45 @@ processor Eisenpuls_Synth
 
     // ---------------- MOD PAGE: 10 ENVELOPES (per voice, ADSR) ----------------
     input event float param267 [[ name: "Mod Env 1 Attack",   min: 0.0,  max: 5000.0, init: 10.0,  unit: "ms" ]];
-    input event float param268 [[ name: "Mod Env 1 Decay",    min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param268 [[ name: "Mod Env 1 Decay",    min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param269 [[ name: "Mod Env 1 Sustain",  min: 0.0,  max: 1.0,    init: 0.5   ]];
-    input event float param270 [[ name: "Mod Env 1 Release",  min: 5.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param270 [[ name: "Mod Env 1 Release",  min: 1.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param271 [[ name: "Mod Env 2 Attack",   min: 0.0,  max: 5000.0, init: 10.0,  unit: "ms" ]];
-    input event float param272 [[ name: "Mod Env 2 Decay",    min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param272 [[ name: "Mod Env 2 Decay",    min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param273 [[ name: "Mod Env 2 Sustain",  min: 0.0,  max: 1.0,    init: 0.5   ]];
-    input event float param274 [[ name: "Mod Env 2 Release",  min: 5.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param274 [[ name: "Mod Env 2 Release",  min: 1.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param275 [[ name: "Mod Env 3 Attack",   min: 0.0,  max: 5000.0, init: 10.0,  unit: "ms" ]];
-    input event float param276 [[ name: "Mod Env 3 Decay",    min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param276 [[ name: "Mod Env 3 Decay",    min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param277 [[ name: "Mod Env 3 Sustain",  min: 0.0,  max: 1.0,    init: 0.5   ]];
-    input event float param278 [[ name: "Mod Env 3 Release",  min: 5.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param278 [[ name: "Mod Env 3 Release",  min: 1.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param279 [[ name: "Mod Env 4 Attack",   min: 0.0,  max: 5000.0, init: 10.0,  unit: "ms" ]];
-    input event float param280 [[ name: "Mod Env 4 Decay",    min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param280 [[ name: "Mod Env 4 Decay",    min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param281 [[ name: "Mod Env 4 Sustain",  min: 0.0,  max: 1.0,    init: 0.5   ]];
-    input event float param282 [[ name: "Mod Env 4 Release",  min: 5.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param282 [[ name: "Mod Env 4 Release",  min: 1.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param283 [[ name: "Mod Env 5 Attack",   min: 0.0,  max: 5000.0, init: 10.0,  unit: "ms" ]];
-    input event float param284 [[ name: "Mod Env 5 Decay",    min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param284 [[ name: "Mod Env 5 Decay",    min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param285 [[ name: "Mod Env 5 Sustain",  min: 0.0,  max: 1.0,    init: 0.5   ]];
-    input event float param286 [[ name: "Mod Env 5 Release",  min: 5.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param286 [[ name: "Mod Env 5 Release",  min: 1.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param287 [[ name: "Mod Env 6 Attack",   min: 0.0,  max: 5000.0, init: 10.0,  unit: "ms" ]];
-    input event float param288 [[ name: "Mod Env 6 Decay",    min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param288 [[ name: "Mod Env 6 Decay",    min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param289 [[ name: "Mod Env 6 Sustain",  min: 0.0,  max: 1.0,    init: 0.5   ]];
-    input event float param290 [[ name: "Mod Env 6 Release",  min: 5.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param290 [[ name: "Mod Env 6 Release",  min: 1.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param291 [[ name: "Mod Env 7 Attack",   min: 0.0,  max: 5000.0, init: 10.0,  unit: "ms" ]];
-    input event float param292 [[ name: "Mod Env 7 Decay",    min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param292 [[ name: "Mod Env 7 Decay",    min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param293 [[ name: "Mod Env 7 Sustain",  min: 0.0,  max: 1.0,    init: 0.5   ]];
-    input event float param294 [[ name: "Mod Env 7 Release",  min: 5.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param294 [[ name: "Mod Env 7 Release",  min: 1.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param295 [[ name: "Mod Env 8 Attack",   min: 0.0,  max: 5000.0, init: 10.0,  unit: "ms" ]];
-    input event float param296 [[ name: "Mod Env 8 Decay",    min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param296 [[ name: "Mod Env 8 Decay",    min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param297 [[ name: "Mod Env 8 Sustain",  min: 0.0,  max: 1.0,    init: 0.5   ]];
-    input event float param298 [[ name: "Mod Env 8 Release",  min: 5.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param298 [[ name: "Mod Env 8 Release",  min: 1.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param299 [[ name: "Mod Env 9 Attack",   min: 0.0,  max: 5000.0, init: 10.0,  unit: "ms" ]];
-    input event float param300 [[ name: "Mod Env 9 Decay",    min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param300 [[ name: "Mod Env 9 Decay",    min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param301 [[ name: "Mod Env 9 Sustain",  min: 0.0,  max: 1.0,    init: 0.5   ]];
-    input event float param302 [[ name: "Mod Env 9 Release",  min: 5.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param302 [[ name: "Mod Env 9 Release",  min: 1.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param303 [[ name: "Mod Env 10 Attack",  min: 0.0,  max: 5000.0, init: 10.0,  unit: "ms" ]];
-    input event float param304 [[ name: "Mod Env 10 Decay",   min: 10.0, max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param304 [[ name: "Mod Env 10 Decay",   min: 1.0, max: 5000.0, init: 300.0, unit: "ms" ]];
     input event float param305 [[ name: "Mod Env 10 Sustain", min: 0.0,  max: 1.0,    init: 0.5   ]];
-    input event float param306 [[ name: "Mod Env 10 Release", min: 5.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
+    input event float param306 [[ name: "Mod Env 10 Release", min: 1.0,  max: 5000.0, init: 300.0, unit: "ms" ]];
 
     // ---------------- MOD PAGE: MOD MATRIX (10 slots) ----------------
     // Source: 0 Off, 1-10 LFO 1-10, 11-20 Env 1-10, 21 Velocity, 22 Key, 23 Random (per note)
@@ -26842,6 +26842,22 @@ processor Eisenpuls_Synth
         return (float (exp (-k * q)) - float (exp (-k))) / (1.0f - float (exp (-k)));
     }
 
+    // exact one-pole step 1 - exp (-x) (x = 5 dt / time): series for small x, exp otherwise
+    float envCoef (float x)
+    {
+        if (x >= 0.25f)
+            return 1.0f - float (exp (-x));
+
+        return x * (1.0f - x * (0.5f - x * (0.16666667f - x * 0.041666668f)));
+    }
+
+    // Exponential fall from level l0 towards `tgt` that arrives exactly after the set time: the curve runs 5 time constants (to 0.7 % of the distance) and the
+    // target of the one-pole sits 0.68 % of the distance behind `tgt`; the caller snaps to `tgt` when it is crossed.
+    float envTarget (float tgt, float l0)
+    {
+        return tgt - (l0 - tgt) * 0.0067837f;
+    }
+
     // true while every extra of envelope k is at its default
     void xeRefresh (int k)
     {
@@ -26862,17 +26878,35 @@ processor Eisenpuls_Synth
         // all extras at their defaults: exactly the old envelope (cheap path)
         if (xeSimple.at (k))
         {
-            voices.at (vi).exPrev.at (k) = 0;
+            // the stage marker is st + 8 here, so switching to the extras re-initialises the stage; exL = level at the start of the stage
+            if (voices.at (vi).exPrev.at (k) != st + 8)
+            {
+                voices.at (vi).exPrev.at (k) = st + 8;
+                voices.at (vi).exL.at (k)    = lv;
+            }
 
             if (st == 1)
             {
-                o.lv = lv + dt / max (a * 0.001f, 0.0005f);
+                o.lv = lv + dt / max (a * 0.001f, 0.0001f);
                 if (o.lv >= 1.0f) { o.lv = 1.0f; o.st = 2; }
             }
             else if (st == 2)
-                o.lv = lv + (sus - lv) * clamp (dt * 5.0f / (max (d, 1.0f) * 0.001f), 0.0f, 0.99f);
+            {
+                if (lv > sus)
+                {
+                    o.lv = lv + (envTarget (sus, voices.at (vi).exL.at (k)) - lv) * envCoef (dt * 5.0f / (max (d, 0.1f) * 0.001f));
+                    if (o.lv <= sus)
+                        o.lv = sus;
+                }
+                else
+                    o.lv = lv + (sus - lv) * envCoef (dt * 5.0f / (max (d, 0.1f) * 0.001f));
+            }
             else
-                o.lv = lv - lv * clamp (dt * 5.0f / (max (r, 1.0f) * 0.001f), 0.0f, 0.99f);
+            {
+                o.lv = lv + (envTarget (0.0f, voices.at (vi).exL.at (k)) - lv) * envCoef (dt * 5.0f / (max (r, 0.1f) * 0.001f));
+                if (o.lv <= 0.0f)
+                    o.lv = 0.0f;
+            }
 
             return o;
         }
@@ -26922,7 +26956,7 @@ processor Eisenpuls_Synth
                     voices.at (vi).exT.at (k) = t + dt;
                 else
                 {
-                    float q = voices.at (vi).exQ.at (k) + dt / max (a * ts * 0.001f, 0.0005f);
+                    float q = voices.at (vi).exQ.at (k) + dt / max (a * ts * 0.001f, 0.0001f);
 
                     if (q >= 1.0f)
                     {
@@ -26973,10 +27007,21 @@ processor Eisenpuls_Synth
         else if (st == 2)
         {
             if (dc == 0.0f && ! isLoop)
-                o.lv = lv + (susE - lv) * clamp (dt * 5.0f / (max (d * ts, 1.0f) * 0.001f), 0.0f, 0.99f);
+            {
+                float k5 = envCoef (dt * 5.0f / (max (d * ts, 0.1f) * 0.001f));
+
+                if (lv > susE)
+                {
+                    o.lv = lv + (envTarget (susE, voices.at (vi).exL.at (k)) - lv) * k5;
+                    if (o.lv <= susE)
+                        o.lv = susE;
+                }
+                else
+                    o.lv = lv + (susE - lv) * k5;
+            }
             else
             {
-                float q = voices.at (vi).exQ.at (k) + dt / max (d * ts * 0.001f, 0.0005f);
+                float q = voices.at (vi).exQ.at (k) + dt / max (d * ts * 0.001f, 0.0001f);
                 voices.at (vi).exQ.at (k) = min (q, 1.0f);
                 o.lv = susE + (voices.at (vi).exL.at (k) - susE) * envFall (q, dc);
 
@@ -26999,10 +27044,14 @@ processor Eisenpuls_Synth
         else
         {
             if (rc == 0.0f)
-                o.lv = lv - lv * clamp (dt * 5.0f / (max (r * ts, 1.0f) * 0.001f), 0.0f, 0.99f);
+            {
+                o.lv = lv + (envTarget (0.0f, voices.at (vi).exL.at (k)) - lv) * envCoef (dt * 5.0f / (max (r * ts, 0.1f) * 0.001f));
+                if (o.lv <= 0.0f)
+                    o.lv = 0.0f;
+            }
             else
             {
-                float q = voices.at (vi).exQ.at (k) + dt / max (r * ts * 0.001f, 0.0005f);
+                float q = voices.at (vi).exQ.at (k) + dt / max (r * ts * 0.001f, 0.0001f);
                 voices.at (vi).exQ.at (k) = min (q, 1.0f);
                 o.lv = voices.at (vi).exL.at (k) * envFall (q, rc);
             }

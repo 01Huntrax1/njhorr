@@ -45,6 +45,8 @@ namespace njo
 
         juce::String name() const { return shortName.isNotEmpty() ? shortName : label; }
         bool isLog() const { return unit == "Hz" && min > 0; }
+        // envelope / delay times (Attack, Decay, Release, Delay, Hold in ms, range >= 2 s): cubic taper, so the first part of the knob is the short times (1 ms steps)
+        bool isTime() const { return unit == "ms" && min >= 0.0 && max >= 2000.0 && (label.endsWith ("Attack") || label.endsWith ("Decay") || label.endsWith ("Release") || label.endsWith ("Delay") || label.endsWith ("Hold")); }
         bool isSquared() const { return min == -4.0 && max == 4.0; }   // the +-400 % amount of a mod matrix slot: fine steps near 0
         double range() const { return max > min ? max - min : 1.0; }
         double toNorm (double v) const;      // 0..1 (log taper for Hz parameters)

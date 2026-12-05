@@ -726,9 +726,9 @@ const OSC_SPEC_ROWS = [
     [1036, "OSC 1 Filter EG Int", -1, 1, 0, "", "sld", null, 1, "EG Int", null],
     [1037, "OSC 1 Filter Velocity", 0, 1, 0, "", "sld", null, 1, "Velocity", null],
     [1038, "OSC 1 Filter EG Attack", 0, 5000, 0, "ms", "sld", null, 1, "Attack", null],
-    [1039, "OSC 1 Filter EG Decay", 10, 5000, 300, "ms", "sld", null, 1, "Decay", null],
+    [1039, "OSC 1 Filter EG Decay", 1, 5000, 300, "ms", "sld", null, 1, "Decay", null],
     [1040, "OSC 1 Filter EG Sustain", 0, 1, 0, "", "sld", null, 1, "Sustain", null],
-    [1041, "OSC 1 Filter EG Release", 5, 5000, 250, "ms", "sld", null, 1, "Release", null],
+    [1041, "OSC 1 Filter EG Release", 1, 5000, 250, "ms", "sld", null, 1, "Release", null],
     [1042, "OSC 1 Distortion Type", 0, 7, 0, "", "sel", ["Off", "Soft", "Tube", "Hard", "Fold", "Sine", "Crunch", "Wavedistortion"], 1, "Type", null],
     [1043, "OSC 1 Distortion Drive", 0, 1, 0.3, "", "sld", null, 1, "Drive", null],
     [1044, "OSC 1 Distortion Mix", 0, 1, 1, "", "sld", null, 1, "Mix", null],
@@ -1315,9 +1315,9 @@ const OSC_SPEC_ROWS = [
     [1100, "OSC 2 Filter EG Int", -1, 1, 0, "", "sld", null, 1, "EG Int", null],
     [1101, "OSC 2 Filter Velocity", 0, 1, 0, "", "sld", null, 1, "Velocity", null],
     [1102, "OSC 2 Filter EG Attack", 0, 5000, 0, "ms", "sld", null, 1, "Attack", null],
-    [1103, "OSC 2 Filter EG Decay", 10, 5000, 300, "ms", "sld", null, 1, "Decay", null],
+    [1103, "OSC 2 Filter EG Decay", 1, 5000, 300, "ms", "sld", null, 1, "Decay", null],
     [1104, "OSC 2 Filter EG Sustain", 0, 1, 0, "", "sld", null, 1, "Sustain", null],
-    [1105, "OSC 2 Filter EG Release", 5, 5000, 250, "ms", "sld", null, 1, "Release", null],
+    [1105, "OSC 2 Filter EG Release", 1, 5000, 250, "ms", "sld", null, 1, "Release", null],
     [1106, "OSC 2 Distortion Type", 0, 7, 0, "", "sel", ["Off", "Soft", "Tube", "Hard", "Fold", "Sine", "Crunch", "Wavedistortion"], 1, "Type", null],
     [1107, "OSC 2 Distortion Drive", 0, 1, 0.3, "", "sld", null, 1, "Drive", null],
     [1108, "OSC 2 Distortion Mix", 0, 1, 1, "", "sld", null, 1, "Mix", null],
@@ -1379,9 +1379,9 @@ const OSC_SPEC_ROWS = [
     [1164, "OSC 3 Filter EG Int", -1, 1, 0, "", "sld", null, 1, "EG Int", null],
     [1165, "OSC 3 Filter Velocity", 0, 1, 0, "", "sld", null, 1, "Velocity", null],
     [1166, "OSC 3 Filter EG Attack", 0, 5000, 0, "ms", "sld", null, 1, "Attack", null],
-    [1167, "OSC 3 Filter EG Decay", 10, 5000, 300, "ms", "sld", null, 1, "Decay", null],
+    [1167, "OSC 3 Filter EG Decay", 1, 5000, 300, "ms", "sld", null, 1, "Decay", null],
     [1168, "OSC 3 Filter EG Sustain", 0, 1, 0, "", "sld", null, 1, "Sustain", null],
-    [1169, "OSC 3 Filter EG Release", 5, 5000, 250, "ms", "sld", null, 1, "Release", null],
+    [1169, "OSC 3 Filter EG Release", 1, 5000, 250, "ms", "sld", null, 1, "Release", null],
     [1170, "OSC 3 Distortion Type", 0, 7, 0, "", "sel", ["Off", "Soft", "Tube", "Hard", "Fold", "Sine", "Crunch", "Wavedistortion"], 1, "Type", null],
     [1171, "OSC 3 Distortion Drive", 0, 1, 0.3, "", "sld", null, 1, "Drive", null],
     [1172, "OSC 3 Distortion Mix", 0, 1, 1, "", "sld", null, 1, "Mix", null],
@@ -1443,9 +1443,9 @@ const OSC_SPEC_ROWS = [
     [1228, "OSC 4 Filter EG Int", -1, 1, 0, "", "sld", null, 1, "EG Int", null],
     [1229, "OSC 4 Filter Velocity", 0, 1, 0, "", "sld", null, 1, "Velocity", null],
     [1230, "OSC 4 Filter EG Attack", 0, 5000, 0, "ms", "sld", null, 1, "Attack", null],
-    [1231, "OSC 4 Filter EG Decay", 10, 5000, 300, "ms", "sld", null, 1, "Decay", null],
+    [1231, "OSC 4 Filter EG Decay", 1, 5000, 300, "ms", "sld", null, 1, "Decay", null],
     [1232, "OSC 4 Filter EG Sustain", 0, 1, 0, "", "sld", null, 1, "Sustain", null],
-    [1233, "OSC 4 Filter EG Release", 5, 5000, 250, "ms", "sld", null, 1, "Release", null],
+    [1233, "OSC 4 Filter EG Release", 1, 5000, 250, "ms", "sld", null, 1, "Release", null],
     [1234, "OSC 4 Distortion Type", 0, 7, 0, "", "sel", ["Off", "Soft", "Tube", "Hard", "Fold", "Sine", "Crunch", "Wavedistortion"], 1, "Type", null],
     [1235, "OSC 4 Distortion Drive", 0, 1, 0.3, "", "sld", null, 1, "Drive", null],
     [1236, "OSC 4 Distortion Mix", 0, 1, 1, "", "sld", null, 1, "Mix", null],
@@ -1507,9 +1507,9 @@ const OSC_SPEC_ROWS = [
     [1292, "OSC 5 Filter EG Int", -1, 1, 0, "", "sld", null, 1, "EG Int", null],
     [1293, "OSC 5 Filter Velocity", 0, 1, 0, "", "sld", null, 1, "Velocity", null],
     [1294, "OSC 5 Filter EG Attack", 0, 5000, 0, "ms", "sld", null, 1, "Attack", null],
-    [1295, "OSC 5 Filter EG Decay", 10, 5000, 300, "ms", "sld", null, 1, "Decay", null],
+    [1295, "OSC 5 Filter EG Decay", 1, 5000, 300, "ms", "sld", null, 1, "Decay", null],
     [1296, "OSC 5 Filter EG Sustain", 0, 1, 0, "", "sld", null, 1, "Sustain", null],
-    [1297, "OSC 5 Filter EG Release", 5, 5000, 250, "ms", "sld", null, 1, "Release", null],
+    [1297, "OSC 5 Filter EG Release", 1, 5000, 250, "ms", "sld", null, 1, "Release", null],
     [1298, "OSC 5 Distortion Type", 0, 7, 0, "", "sel", ["Off", "Soft", "Tube", "Hard", "Fold", "Sine", "Crunch", "Wavedistortion"], 1, "Type", null],
     [1299, "OSC 5 Distortion Drive", 0, 1, 0.3, "", "sld", null, 1, "Drive", null],
     [1300, "OSC 5 Distortion Mix", 0, 1, 1, "", "sld", null, 1, "Mix", null],
@@ -1571,9 +1571,9 @@ const OSC_SPEC_ROWS = [
     [1356, "OSC 6 Filter EG Int", -1, 1, 0, "", "sld", null, 1, "EG Int", null],
     [1357, "OSC 6 Filter Velocity", 0, 1, 0, "", "sld", null, 1, "Velocity", null],
     [1358, "OSC 6 Filter EG Attack", 0, 5000, 0, "ms", "sld", null, 1, "Attack", null],
-    [1359, "OSC 6 Filter EG Decay", 10, 5000, 300, "ms", "sld", null, 1, "Decay", null],
+    [1359, "OSC 6 Filter EG Decay", 1, 5000, 300, "ms", "sld", null, 1, "Decay", null],
     [1360, "OSC 6 Filter EG Sustain", 0, 1, 0, "", "sld", null, 1, "Sustain", null],
-    [1361, "OSC 6 Filter EG Release", 5, 5000, 250, "ms", "sld", null, 1, "Release", null],
+    [1361, "OSC 6 Filter EG Release", 1, 5000, 250, "ms", "sld", null, 1, "Release", null],
     [1362, "OSC 6 Distortion Type", 0, 7, 0, "", "sel", ["Off", "Soft", "Tube", "Hard", "Fold", "Sine", "Crunch", "Wavedistortion"], 1, "Type", null],
     [1363, "OSC 6 Distortion Drive", 0, 1, 0.3, "", "sld", null, 1, "Drive", null],
     [1364, "OSC 6 Distortion Mix", 0, 1, 1, "", "sld", null, 1, "Mix", null],
@@ -3253,9 +3253,9 @@ const SPECS = (() => {
         [4,  "Legato",       0, 1, 1, "", "btn", ["Off", "On"]],
         [3,  "Glide",        0, 1000, 0, "ms", "sld"],
         [18, "Attack",       0, 2000, 2, "ms", "sld"],
-        [19, "Decay",        10, 4000, 500, "ms", "sld"],
+        [19, "Decay",        1, 4000, 500, "ms", "sld"],
         [20, "Sustain",      0, 1, 0.8, "", "sld"],
-        [21, "Release",      5, 4000, 250, "ms", "sld"],
+        [21, "Release",      1, 4000, 250, "ms", "sld"],
         [22, "Velocity",     0, 1, 0.6, "", "sld"],
         [28, "Synth Drive",  0, 1, 0.1, "", "sld"],
         [29, "Synth Pan",    -1, 1, 0, "", "sld"],
@@ -3281,9 +3281,9 @@ const SPECS = (() => {
     for (let i = 0; i < 10; i++) {
         const b = 267 + 4 * i;
         L.push([b,     "Env " + (i + 1) + " Attack",  0, 5000, 10, "ms", "sld"]);
-        L.push([b + 1, "Env " + (i + 1) + " Decay",   10, 5000, 300, "ms", "sld"]);
+        L.push([b + 1, "Env " + (i + 1) + " Decay",   1, 5000, 300, "ms", "sld"]);
         L.push([b + 2, "Env " + (i + 1) + " Sustain", 0, 1, 0.5, "", "sld"]);
-        L.push([b + 3, "Env " + (i + 1) + " Release", 5, 5000, 300, "ms", "sld"]);
+        L.push([b + 3, "Env " + (i + 1) + " Release", 1, 5000, 300, "ms", "sld"]);
     }
     for (let i = 0; i < 10; i++) {   // Freq modulators: rate, transpose, retrig, loop
         const b = FRQ_BASE + 4 * i;
