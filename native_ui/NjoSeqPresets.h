@@ -131,6 +131,60 @@ namespace njo::seqpre
         arp ("Octave Jumps (Bass)", { 0, 0, 12, 0, 0, 12, 0, 10, 0, 0, 12, 0, 7, 0, 12, 10 });
         arp ("Root and Seventh", { 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 7, 10 });
 
+        // ---- Industrial dance / EBM: relentless 16th basses, gated stabs, chant rhythms, filter and distortion pushes (written for this synth after the style, no riff of a real track) ----
+        auto ind = [&] (const char* g, const char* name, std::vector<int> semis, int dir = -1)
+        {
+            const int n = (int) semis.size();
+            add (g, name, juce::jmin (16, n), [semis] (int k) { return semis[(size_t) k] / 12.0f; }, dir, 0);
+        };
+        const char* IB = "Industrial Dance: Bass pitch (semitones / 12)";
+        ind (IB, "EBM Root and Fifth", { 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 7, 0 });
+        ind (IB, "Body Pulse", { 0, 0, 12, 0, 0, 0, 12, 0, 0, 0, 12, 0, 0, 0, 12, 7 });
+        ind (IB, "Minor Drive", { 0, 0, 3, 0, 0, 0, 5, 0, 0, 0, 3, 0, 0, 0, 7, 5 });
+        ind (IB, "Dark Climb", { 0, 0, 0, 0, 3, 3, 3, 3, 5, 5, 5, 5, 7, 7, 7, 7 });
+        ind (IB, "Descending Chant", { 7, 7, 7, 7, 5, 5, 5, 5, 3, 3, 3, 3, 0, 0, 0, 0 });
+        ind (IB, "Tritone Menace", { 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 0, 6 });
+        ind (IB, "Phrygian Stomp", { 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 3, 0, 1, 0, 0, 0 });
+        ind (IB, "Octave Hammer", { 0, 12, 0, 12, 0, 12, 0, 12, 0, 12, 0, 12, 7, 12, 5, 12 });
+        ind (IB, "Fifth Stab", { 0, 7, 0, 7, 0, 7, 0, 7, 3, 10, 3, 10, 5, 12, 5, 12 });
+        ind (IB, "Stutter Climb", { 0, 0, 0, 0, 0, 0, 3, 3, 0, 0, 0, 0, 0, 0, 5, 7 });
+        ind (IB, "Twelve-Step Industrial", { 0, 0, 12, 0, 0, 7, 0, 0, 12, 0, 3, 0 });
+        ind (IB, "Mid-Tempo Dread", { 0, 0, 0, 0, 0, 0, 3, 0 });
+        ind (IB, "Up and Down Chant", { 0, 3, 5, 3, 0, 3, 5, 7, 0, 3, 5, 3, 0, 3, 2, 0 });
+        ind (IB, "Hi-Energy Octaves", { 0, 12, 12, 0, 12, 12, 0, 12, 0, 12, 12, 0, 12, 12, 7, 12 });
+        ind (IB, "Machine Minor Third", { 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 5, 3 });
+        ind (IB, "Slow Burn Seven", { 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 7, 10 });
+        ind (IB, "Spiral Down", { 12, 10, 7, 5, 3, 0, 3, 5, 12, 10, 8, 5, 3, 0, 3, 5 });
+        ind (IB, "Noise Walker", { 0, 0, 1, 0, 3, 0, 1, 0, 0, 0, 6, 0, 3, 0, 1, 0 });
+        const char* IG = "Industrial Dance: Gates and rhythms";
+        pat (IG, "EBM Drive", "x.xxx.xxx.xxx.xx");
+        pat (IG, "Chant Bursts", "xxxx....xxxx....");
+        pat (IG, "Stomp and Roll", "x.......x.....xx");
+        pat (IG, "Relentless 16ths", "xxxxxxxxxxxxxxxx");
+        pat (IG, "Gap in the Third", "xxx.xxx.xxxx.xx.");
+        pat (IG, "Offbeat Slam", "..x...x...x...xx");
+        pat (IG, "Syncopated Hammer", "x.xx.x.xx.xx.x.x");
+        pat (IG, "Eight Step Chant", "x.x.x.xx");
+        pat (IG, "Kick Anvil", "x..x..x...x..x..");
+        pat (IG, "Marching Machine", "x.x.xx.xx.x.xx.x");
+        pat (IG, "Accented Roll", "xooxooxooxooxoox", true);
+        pat (IG, "Accented Pulse", "xoxoxoxoxoxoxoxx", true);
+        pat (IG, "Ghost Notes", "x-o-x-o-x-o-x-ox", true);
+        pat (IG, "Gated Stab Eighths", "xx.xx.xx.xx.xx.x");
+        pat (IG, "Breakdown Hits", "x...x...x.x.x...");
+        pat (IG, "Triplet Drive (12)", "xxx.xx.xxx.x");
+        const char* IM = "Industrial Dance: Modulation";
+        add (IM, "Hard Pump (sidechain)", 16, [] (int k) { return (k % 4) == 0 ? 0.0f : std::pow ((k % 4) / 3.0f, 0.6f); });
+        add (IM, "Filter Chant", 16, [] (int k) { static const float c[8] = { 0.25f, 0.25f, 0.9f, 0.3f, 0.25f, 0.6f, 0.9f, 0.4f }; return c[k % 8]; });
+        add (IM, "Distortion Slam", 16, [] (int k) { return (k % 8) < 2 ? 1.0f : 0.25f + 0.05f * (k % 8); });
+        add (IM, "Snare Roll Build", 16, [] (int k) { return k < 8 ? 0.0f : std::pow ((k - 8) / 7.0f, 1.3f); });
+        add (IM, "Reverse Hit", 16, [] (int k) { return std::pow (k / 15.0f, 3.0f); });
+        add (IM, "Stutter Gate 16th", 16, [] (int k) { return (k & 1) ? 0.0f : 1.0f; });
+        add (IM, "Acid-Industrial Accent", 16, [] (int k) { static const float c[16] = { 1, 0.3f, 0.5f, 0.3f, 0.9f, 0.3f, 0.5f, 0.7f, 1, 0.3f, 0.5f, 0.3f, 0.9f, 0.5f, 0.7f, 0.3f }; return c[k]; });
+        add (IM, "Cutoff Climb and Reset", 8, [] (int k) { return 0.2f + 0.8f * k / 7.0f; });
+        add (IM, "Siren Steps", 16, [=] (int k) { return 0.5f + 0.5f * std::sin (2 * pi * (k % 8) / 8.0f + (k >= 8 ? pi : 0.0f)); });
+        add (IM, "Clang Decay", 16, [] (int k) { return (k % 4) == 0 ? 1.0f - 0.15f * (k / 4) : 0.0f; });
+
         // ---- Modulation shapes (filter, volume, wobble) ----
         add ("Modulation", "Pumping (sidechain)", 16, [] (int k) { return (k % 4) / 3.0f * 0.9f + 0.1f; });
         add ("Modulation", "Pumping Fast", 8, [] (int k) { return (k % 2) ? 1.0f : 0.1f; });
@@ -149,6 +203,7 @@ namespace njo::seqpre
         for (auto& p : L)
         {
             if (p.name == "Pumping (sidechain)" || p.name == "Pumping Fast") for (int k = 0; k < 16; ++k) p.shape[(size_t) k] = 2;   // ramp up inside each step
+            if (p.name == "Hard Pump (sidechain)" || p.name == "Clang Decay") for (int k = 0; k < 16; ++k) p.shape[(size_t) k] = p.name == "Clang Decay" ? 7 : 2;
             if (p.name == "Dub Chop" || p.name == "Techno Kick Fill") for (int k = 0; k < 16; ++k) p.shape[(size_t) k] = 7;           // decay
         }
         return L;
