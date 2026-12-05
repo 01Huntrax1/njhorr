@@ -804,16 +804,19 @@ namespace njo
     {
         auto dir = root.getChildFile ("Presets").getChildFile ("Factory");
         auto marker = dir.getChildFile (".factory-1");
-        if (marker.existsAsFile()) return 0;
-        if (! dir.createDirectory()) return 0;
+        const int total = (int) std::size (kFactoryPresets);
+        // the marker holds the number of list entries that were installed; the first version wrote no number (= the first 13 presets)
+        const int covered = marker.existsAsFile() ? (marker.loadFileAsString().trim().getIntValue() > 0 ? marker.loadFileAsString().upToFirstOccurrenceOf ("\n", false, false).getIntValue() : 13) : 0;
+        if (covered >= total || ! dir.createDirectory()) return 0;
         int n = 0;
-        for (auto& p : kFactoryPresets)
+        for (int i = covered; i < total; ++i)
         {
+            auto& p = kFactoryPresets[i];
             auto d = dir.getChildFile (p.folder);
             auto f = d.getChildFile (juce::String (p.name) + ".njopreset");
             if (d.createDirectory() && ! f.existsAsFile() && f.replaceWithText (p.json)) ++n;
         }
-        marker.replaceWithText ("factory presets installed; delete this file to install them again\n");
+        marker.replaceWithText (juce::String (total) + "\nnumber of factory presets installed; delete this file to install them again\n");
         return n;
     }
 

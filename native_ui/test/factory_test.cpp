@@ -4,6 +4,7 @@
 #include "../NjoSf2.h"
 #include "../NjoSfData.h"
 #include "../NjoRecData.h"
+#include "../NjoFactoryPresets.h"
 #include <juce_audio_formats/juce_audio_formats.h>
 #include <cstdio>
 
@@ -122,6 +123,14 @@ int main (int argc, char** argv)
         CHECK (ok == N);
         auto r5 = root.getChildFile ("rec5"); auto d5 = r5.getChildFile ("Samples/Factory/Recorded"); d5.createDirectory(); d5.getChildFile (".factory-1").replaceWithText ("180\n");
         CHECK (njo::installFactoryRecordings (r5) == N - 180);
+    }
+    {   // factory presets: all installed once; the first version's marker (no number) installs only the ones after the first 13
+        const int N = (int) std::size (njo::kFactoryPresets);
+        CHECK (N == 62);
+        CHECK (njo::installFactoryPresets (root) == N);
+        CHECK (njo::installFactoryPresets (root) == 0);
+        auto r6 = root.getChildFile ("pre6"); auto d6 = r6.getChildFile ("Presets/Factory"); d6.createDirectory(); d6.getChildFile (".factory-1").replaceWithText ("factory presets installed; delete this file to install them again\n");
+        CHECK (njo::installFactoryPresets (r6) == N - 13);
     }
     root.deleteRecursively();
     std::printf (fails ? "FAILED\n" : "ALL OK\n");
