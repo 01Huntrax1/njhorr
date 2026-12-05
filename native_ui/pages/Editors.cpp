@@ -1,6 +1,7 @@
 #include "../NjoFft.h"
 #include "Editors.h"
 #include "PresetBrowserUi.h"
+#include "../NjoTableVault.h"
 #include "OscDisplays.h"
 #include "../NjoPhys.h"
 #include "../NjoTableOps.h"
@@ -113,6 +114,21 @@ namespace njo
                          else if (r == 4) { const int id = rangePid; ctx.begin (id); ctx.set (id, rangeNorm ? 7.0f / 12.0f : 9.0f); ctx.end (id); owner.repaint(); }
                          else if (r == 2) defaultTable();
                      });
+            add (0, "VAULT", [this] { vault(); }, false);
+        }
+
+        // Table vault: <root>/Tables/<Wavefilter|Shaper|FilterTable|EqTable>/** as an explorer; a click loads the file as this table, SAVE AS writes the table as a wav
+        void vault()
+        {
+            flush();
+            const char* sub = kind == SoundMemory::FilterTable ? "Wavefilter" : kind == SoundMemory::ShaperTable ? "Shaper" : kind == SoundMemory::FtTable ? "FilterTable" : "EqTable";
+            juce::Component::SafePointer<juce::Component> sp (&owner);
+            njo::tablevault::Hooks h;
+            h.load = [this, sp] (const juce::File& f) { if (sp == nullptr) return false; loadFile (f); return true; };
+            h.current = [this] { flush(); return njo::tablevault::expandFrames (d, 512, 4096, false); };
+            auto src = njo::tablevault::makeSource (ctx.be.rootFolder(), sub, juce::String (sub) + " table vault", juce::String ("vault-") + sub, h);
+            src.snapshot = [this, sp] { auto keep = d; return std::function<void()> ([this, sp, keep] { if (sp != nullptr) { d = keep; cur = juce::jlimit (0, frames() - 1, cur); setPos(); touch(); commit(); } }); };
+            njo::pbrowse::open (owner, std::move (src));
         }
 
         // Wavefilter only: tools along the frequency axis (512 points over Range octaves, the cutoff in the middle) and on the gain (v = 2 g - 1)

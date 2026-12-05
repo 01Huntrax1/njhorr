@@ -15,6 +15,7 @@
 #include "InspPanel.h"
 #include "MidiFxEditors.h"
 #include "PresetBrowserUi.h"
+#include "../NjoTableVault.h"
 #include "../NjoMfx.h"
 
 namespace njo
@@ -501,7 +502,7 @@ namespace njo
                 g.setColour (ink); g.setFont (font (9.0f, true)); g.drawText (text, getLocalBounds(), juce::Justification::centred);
             }
             void mouseDown (const juce::MouseEvent&) override { if (click) click(); }
-        } presetBtn, editTab, formulaTab;
+        } presetBtn, editTab, formulaTab, vaultTab;
         std::unique_ptr<LfoTableEditor> tabEd;
         std::unique_ptr<LfoFormulaEditor> fmlEd;
 
@@ -556,6 +557,29 @@ namespace njo
             else shapes (ctx).reset (i);
             for (auto* a : gAll) a->refreshAll();
             ctx.status ("LFO PRESET LOADED: " + f.getFileNameWithoutExtension().toUpperCase());
+        }
+        // LFO table vault: <root>/Tables/LFO/** as an explorer; a click loads the file as the table of the selected LFO, SAVE AS writes its frames as a wav
+        void tableVault()
+        {
+            const int li = ctx.selectedLfo;
+            njo::tablevault::Hooks h;
+            h.load = [this, li] (const juce::File& f)
+            {
+                if (! ctx.lfoTables) ctx.lfoTables = std::make_shared<LfoTables> (ctx);
+                juce::String msg; const bool ok = ctx.lfoTables->importFile (li, f, msg);
+                if (ok) ctx.set (lfoWaveParam (li), (float) LFO_TABLE);
+                ctx.status ("LFO " + juce::String (li + 1) + ": " + msg);
+                for (auto* a : gAll) a->refreshAll();
+                return ok;
+            };
+            h.current = [this, li]
+            {
+                std::vector<float> v; if (! ctx.lfoTables) ctx.lfoTables = std::make_shared<LfoTables> (ctx);
+                for (int k = 0; k < ctx.lfoTables->count (li); ++k) { auto& fr = ctx.lfoTables->frame (li, k); v.insert (v.end(), fr.begin(), fr.end()); }
+                return njo::tablevault::expandFrames (v, LfoTables::points, 2048, true);
+            };
+            auto src = njo::tablevault::makeSource (ctx.be.rootFolder(), "LFO", "LFO table vault", "vault-LFO", h); src.defaultName = "My LFO table";
+            njo::pbrowse::open (vaultTab, std::move (src));
         }
         void presetMenu()
         {
@@ -624,6 +648,7 @@ namespace njo
             tabEd->onClose = [this] { refreshAll(); };
             fmlEd = std::make_unique<LfoFormulaEditor> (ctx); owner.addChildComponent (*fmlEd);
             formulaTab.text = "FORMULA"; formulaTab.click = [this] { fmlEd->setBounds (owner.getLocalBounds()); fmlEd->open(); fmlEd->toFront (true); }; owner.addAndMakeVisible (formulaTab);
+            vaultTab.text = "VAULT"; vaultTab.click = [this] { tableVault(); }; owner.addAndMakeVisible (vaultTab);
             fmlEd->onClose = [this] { refreshAll(); };
             presetBtn.text = "LFO PRESETS"; presetBtn.click = [this] { presetMenu(); }; owner.addAndMakeVisible (presetBtn);
             tableBtn.ctx = &ctx; tableBtn.changed = [this] { for (auto* a : gAll) a->refreshAll(); };
@@ -845,6 +870,7 @@ namespace njo
             I.lfoCv.setBounds (c.withTrimmedBottom (2));
             I.editTab.setBounds (I.lfoCv.getRight() - 96, I.lfoCv.getY() + 6, 90, 20);
             I.formulaTab.setBounds (I.lfoCv.getRight() - 96 - 94, I.lfoCv.getY() + 6, 90, 20);
+            I.vaultTab.setBounds (I.lfoCv.getRight() - 96 - 188, I.lfoCv.getY() + 6, 90, 20);
             if (I.tabEd) I.tabEd->setBounds (getLocalBounds());
             if (I.fmlEd) I.fmlEd->setBounds (getLocalBounds());
         }
