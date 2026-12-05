@@ -105,6 +105,10 @@ for cat, pat, mx, lim, pre in SEL:
         while k in seen: k = (cat, (name + " %d" % n).lower()); n += 1
         seen.add(k); name = name if n == 2 else name + " %d" % (n - 1)
         rows.append((cat, name, wav(y)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import synth909
+for name, x in synth909.render_all():   # our own 909-style sounds (appended last, so the list of an older install keeps its order)
+    rows.append(("909 Style", name, wav(x.astype(np.float64))))
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
 total = 0; per = 0; fn = 0; out = None; table = []
 for i, (cat, name, data) in enumerate(rows):

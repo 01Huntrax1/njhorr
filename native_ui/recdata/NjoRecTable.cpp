@@ -189,6 +189,32 @@ namespace njo::recdata
     extern const unsigned char r184[];
     extern const unsigned char r185[];
     extern const unsigned char r186[];
+    extern const unsigned char r187[];
+    extern const unsigned char r188[];
+    extern const unsigned char r189[];
+    extern const unsigned char r190[];
+    extern const unsigned char r191[];
+    extern const unsigned char r192[];
+    extern const unsigned char r193[];
+    extern const unsigned char r194[];
+    extern const unsigned char r195[];
+    extern const unsigned char r196[];
+    extern const unsigned char r197[];
+    extern const unsigned char r198[];
+    extern const unsigned char r199[];
+    extern const unsigned char r200[];
+    extern const unsigned char r201[];
+    extern const unsigned char r202[];
+    extern const unsigned char r203[];
+    extern const unsigned char r204[];
+    extern const unsigned char r205[];
+    extern const unsigned char r206[];
+    extern const unsigned char r207[];
+    extern const unsigned char r208[];
+    extern const unsigned char r209[];
+    extern const unsigned char r210[];
+    extern const unsigned char r211[];
+    extern const unsigned char r212[];
     const Rec kRecs[] = {
         { "Kicks", "FSA Distkit Kick", r000, 81708 },
         { "Kicks", "FSA Sdbkit Kick", r001, 17362 },
@@ -377,6 +403,32 @@ namespace njo::recdata
         { "FX", "Zap2 v1", r184, 176444 },
         { "FX", "Alien1 Ff", r185, 176444 },
         { "FX", "Microlag Alien Shotgun G", r186, 176444 },
+        { "909 Style", "Kick", r187, 61782 },
+        { "909 Style", "Kick Long", r188, 88244 },
+        { "909 Style", "Kick Short", r189, 30912 },
+        { "909 Style", "Kick Hard", r190, 61782 },
+        { "909 Style", "Kick Deep", r191, 88244 },
+        { "909 Style", "Kick Punch", r192, 44144 },
+        { "909 Style", "Snare", r193, 44144 },
+        { "909 Style", "Snare Tight", r194, 26504 },
+        { "909 Style", "Snare Snappy", r195, 44144 },
+        { "909 Style", "Snare Tonal", r196, 44144 },
+        { "909 Style", "Snare Loose", r197, 61782 },
+        { "909 Style", "Rim Shot", r198, 10628 },
+        { "909 Style", "Clap", r199, 39734 },
+        { "909 Style", "Clap Tight", r200, 26504 },
+        { "909 Style", "Clap Wide", r201, 52964 },
+        { "909 Style", "Tom Low", r202, 52964 },
+        { "909 Style", "Tom Mid", r203, 52964 },
+        { "909 Style", "Tom High", r204, 52964 },
+        { "909 Style", "Tom Low Long", r205, 79424 },
+        { "909 Style", "Hat Closed", r206, 17684 },
+        { "909 Style", "Hat Closed Tight", r207, 17684 },
+        { "909 Style", "Hat Pedal", r208, 17684 },
+        { "909 Style", "Hat Open", r209, 79424 },
+        { "909 Style", "Hat Open Long", r210, 79424 },
+        { "909 Style", "Crash", r211, 194084 },
+        { "909 Style", "Ride", r212, 141164 },
     };
-    const int kRecCount = 187;
+    const int kRecCount = 213;
 }

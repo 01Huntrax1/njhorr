@@ -110,7 +110,7 @@ int main (int argc, char** argv)
     }
     {   // recorded factory samples: valid 16 bit mono WAVs, installed once, partial marker
         const int N = njo::recdata::kRecCount;
-        CHECK (N == 187);
+        CHECK (N == 213);
         CHECK (njo::installFactoryRecordings (root) == N);
         CHECK (njo::installFactoryRecordings (root) == 0);
         juce::AudioFormatManager fm; fm.registerBasicFormats(); int ok = 0;
