@@ -4,6 +4,7 @@
 #include "../NjoEnv2.h"
 #include "../NjoLfoTable.h"
 #include "LfoTableEditor.h"
+#include "LfoFormulaEditor.h"
 #include "../NjoLfo2.h"
 #include "../NjoLfo.h"
 #include "../NjoFreq.h"
@@ -500,8 +501,9 @@ namespace njo
                 g.setColour (ink); g.setFont (font (9.0f, true)); g.drawText (text, getLocalBounds(), juce::Justification::centred);
             }
             void mouseDown (const juce::MouseEvent&) override { if (click) click(); }
-        } presetBtn, editTab;
+        } presetBtn, editTab, formulaTab;
         std::unique_ptr<LfoTableEditor> tabEd;
+        std::unique_ptr<LfoFormulaEditor> fmlEd;
 
         // ---- user LFO presets: <root>/LfoPresets/<name>.njolfo (every parameter of one LFO + its drawn shape)
         juce::File presetDir() const { return ctx.be.rootFolder().getChildFile ("LfoPresets"); }
@@ -620,6 +622,9 @@ namespace njo
             tabEd = std::make_unique<LfoTableEditor> (ctx); owner.addChildComponent (*tabEd);
             editTab.text = "EDIT TABLE"; editTab.click = [this] { tabEd->setBounds (owner.getLocalBounds()); tabEd->open(); tabEd->toFront (false); }; owner.addChildComponent (editTab);
             tabEd->onClose = [this] { refreshAll(); };
+            fmlEd = std::make_unique<LfoFormulaEditor> (ctx); owner.addChildComponent (*fmlEd);
+            formulaTab.text = "FORMULA"; formulaTab.click = [this] { fmlEd->setBounds (owner.getLocalBounds()); fmlEd->open(); fmlEd->toFront (true); }; owner.addAndMakeVisible (formulaTab);
+            fmlEd->onClose = [this] { refreshAll(); };
             presetBtn.text = "LFO PRESETS"; presetBtn.click = [this] { presetMenu(); }; owner.addAndMakeVisible (presetBtn);
             tableBtn.ctx = &ctx; tableBtn.changed = [this] { for (auto* a : gAll) a->refreshAll(); };
             owner.addAndMakeVisible (tableBtn);
@@ -839,7 +844,9 @@ namespace njo
             }
             I.lfoCv.setBounds (c.withTrimmedBottom (2));
             I.editTab.setBounds (I.lfoCv.getRight() - 96, I.lfoCv.getY() + 6, 90, 20);
+            I.formulaTab.setBounds (I.lfoCv.getRight() - 96 - 94, I.lfoCv.getY() + 6, 90, 20);
             if (I.tabEd) I.tabEd->setBounds (getLocalBounds());
+            if (I.fmlEd) I.fmlEd->setBounds (getLocalBounds());
         }
         // control column
         {
